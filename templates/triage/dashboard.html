@@ -13,10 +13,11 @@
     </p>
     <h1 class="display-6 fw-bold mb-2">{{ cant_count|add:na_count }} of {{ total_genes }} gene results cannot be concluded</h1>
     <p class="text-muted">Every gene gets a verdict. Anything we cannot conclude is logged with the reason and the test that settles it.</p>
-    <div class="small text-muted">
+    <div class="small text-muted mb-3">
       <div><strong>VCF SHA-256:</strong> <code>{{ case.vcf_sha256|slice:":16"|default:"-" }}</code></div>
       <div><strong>PGx SHA-256:</strong> <code>{{ case.pgx_sha256|slice:":16"|default:"-" }}</code></div>
     </div>
+    <a href="{% url 'triage:upload' %}" class="btn btn-dark">+ Upload New VCF / PharmGx Report</a>
   </div>
   <div class="col-lg-6">
     <div class="meter mb-2">
