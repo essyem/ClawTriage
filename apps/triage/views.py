@@ -93,6 +93,14 @@ def dashboard(request):
     bucket_filter = request.GET.get('bucket', '')
     drug_filter = request.GET.get('drug_verdict', '')
 
+    if not case and not case_id:
+        from pathlib import Path
+        from django.conf import settings
+        from apps.triage.management.commands.seed_demo_case import SIM_VCF
+        pgx_path = Path(settings.BASE_DIR) / 'doc' / 'output' / 'pharmgx_20261205_080421' / 'report.md'
+        pgx_text = pgx_path.read_text(encoding='utf-8') if pgx_path.exists() else ''
+        case = _save_case_from_texts(SIM_VCF, pgx_text)
+
     if not case:
         return render(request, 'triage/dashboard.html', {'case': None})
 
