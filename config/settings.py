@@ -25,8 +25,9 @@ SECRET_KEY = 'django-insecure-5ohcny!y4+y3y#&ix6qphit)htth+!6l0ci+x-*+fg(ghid(t3
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
-CSRF_TRUSTED_ORIGINS = ['https://triage.hawwawellness.com', 'http://triage.hawwawellness.com']
+ALLOWED_HOSTS = ['triage.hawwawellness.com', 'localhost', '127.0.0.1']
+
+CSRF_TRUSTED_ORIGINS = ['https://triage.hawwawellness.com']
 
 
 # Application definition

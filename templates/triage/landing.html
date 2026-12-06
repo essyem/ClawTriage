@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newborn Gene Triage — Clinical Genomic Sign-Out</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #0b0e14);
+      --ink: light-dark(#0b0b10, #eef0f4);
+      --mut: light-dark(#596070, #9aa1ad);
+      --line: light-dark(#e3e5ea, #252a34);
+      --sur: light-dark(#f5f6f8, #141820);
+      --dark: light-dark(#1d2230, #d4d8e2);
+      --amb: light-dark(#b06500, #f0a43a);
+      --red: light-dark(#c0182f, #ff6275);
+      --blue: light-dark(#0a5cff, #76a2ff);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 Inter, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 36px); }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font: 700 20px/1 "Space Grotesk", sans-serif;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 3px;
+      background: var(--red); display: inline-block;
+    }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14.5px; font-weight: 500; }
+    nav a { color: var(--mut); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+
+    .hero {
+      padding: clamp(40px, 7vw, 84px) 0 clamp(32px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: clamp(24px, 5vw, 56px);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font: 600 12.5px/1 Inter, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amb);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font: 700 clamp(34px, 4.8vw, 56px)/1.05 "Space Grotesk", sans-serif;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+    }
+    .lead {
+      font-size: clamp(17px, 1.5vw, 19px);
+      color: var(--mut);
+      margin: 0 0 28px;
+      max-width: 52ch;
+    }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      font: 600 15px Inter, sans-serif;
+      padding: 12px 20px;
+      border-radius: 9px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: var(--bg);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .card {
+      background: var(--sur);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .meter-label {
+      font: 700 14px "Space Grotesk", sans-serif;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .meter {
+      display: flex;
+      height: 48px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .meter span {
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font: 700 16px "Space Grotesk", sans-serif;
+    }
+    .m-can { background: var(--dark); color: var(--bg); width: 52%; }
+    .m-cant { background: var(--amb); color: #fff; width: 28%; }
+    .m-na {
+      background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--amb) 40%, transparent) 0 4px, transparent 4px 9px);
+      color: var(--ink);
+      width: 20%;
+      border-left: 1px solid var(--amb);
+    }
+    .buckets { display: grid; gap: 12px; font-size: 14px; }
+    .buckets div { display: flex; gap: 10px; align-items: flex-start; }
+    .sw { width: 12px; height: 12px; border-radius: 3px; margin-top: 5px; flex: none; }
+    .s-ok { background: var(--dark); }
+    .s-unc { background: var(--amb); }
+    .s-na {
+      background: repeating-linear-gradient(45deg, var(--amb) 0 2px, transparent 2px 5px);
+      border: 1px solid var(--amb);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding: 28px 0 56px;
+      border-top: 1px solid var(--line);
+    }
+    .feat {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .feat h3 {
+      font: 700 18px "Space Grotesk", sans-serif;
+      margin: 0 0 8px;
+    }
+    .feat p { margin: 0 0 14px; color: var(--mut); font-size: 14.5px; }
+    .feat a { font: 600 14px Inter, sans-serif; color: var(--blue); text-decoration: none; }
+    .feat a:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 36px;
+      font-size: 13.5px;
+      color: var(--mut);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/"><span class="brand-dot"></span>Newborn Gene Triage</a>
+      <nav>
+        <a href="/report/">Interactive Report</a>
+        <a href="/portal/">Clinician Portal</a>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/upload/">Upload Case</a>
+        <a href="/audit/">Audit Log</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Clinical Genomic Sign-Out</span>
+        <h1>Every gene gets a verdict. Every gap gets a next step.</h1>
+        <p class="lead">
+          Newborn Gene Triage separates what sequencing can conclude from what it cannot—flagging unphased variants, low coverage, method blind spots, and pharmacogenomic conflicts before they reach the clinic.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/report/">Open Interactive Report</a>
+          <a class="btn" href="/portal/">Clinician Portal</a>
+          <a class="btn" href="/upload/">Upload VCF / PharmGx</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="meter-label">
+          <span>The Triage Meter</span>
+          <span style="color:var(--mut);font-weight:400">3-bucket sign-out</span>
+        </div>
+        <div class="meter" role="img" aria-label="Triage meter: Can conclude, Cannot conclude, Could not be assessed">
+          <span class="m-can">Can conclude</span>
+          <span class="m-cant">Open</span>
+          <span class="m-na">N/A</span>
+        </div>
+        <div class="buckets">
+          <div><span class="sw s-ok"></span><span><b>Can conclude:</b> Positive genotype, carrier, no finding, or a medication call that stands.</span></div>
+          <div><span class="sw s-unc"></span><span><b>Cannot conclude:</b> Unphased variants, uncertain significance, failed QC, or conflicting report.</span></div>
+          <div><span class="sw s-na"></span><span><b>Could not be assessed:</b> Low coverage or method blind spots (e.g. SMN1, CYP21A2, HBA1/2) — never read as normal.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="feat">
+        <h3>Interactive Triage Report</h3>
+        <p>Explore the simulated newborn panel (NB-SIM-0042) and ClawBio PharmGx audit, adjust coverage/DP/GQ thresholds live, or upload your own VCF.</p>
+        <a href="/report/">Launch /report/ →</a>
+      </div>
+      <div class="feat">
+        <h3>Clinician Portal</h3>
+        <p>Full sign-out sheet with gene-by-gene verdicts, open-questions register, drug-by-drug CPIC audit, and one-page handover summary.</p>
+        <a href="/portal/">Open /portal/ →</a>
+      </div>
+      <div class="feat">
+        <h3>Case Dashboard &amp; Audit</h3>
+        <p>Manage persisted cases in the Django backend, upload new VCF or PharmGx files, and inspect the full clinical audit trail.</p>
+        <a href="/dashboard/">Go to /dashboard/ →</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>ClawTriage · Newborn Panel &amp; PharmGx Triage</span>
+      <span>For research and teaching only. Not for clinical decisions.</span>
+    </footer>
+  </div>
+</body>
+</html>

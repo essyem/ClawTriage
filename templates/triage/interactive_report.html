@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Newborn Gene Triage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE clinical work, explained plainly: a newborn's gene results signed out by a careful reviewer
+   IDEA the lab sign-out sheet: every gene gets a verdict, and every open question is written down with the test that would close it
+   PICTURE the triage meter: one bar across all genes split into can conclude / cannot conclude / could not be assessed, beside "why not" bars
+   COLOUR white / ink; dark = can conclude, amber solid = cannot conclude, amber hatched = could not be assessed; red only for positive findings, blue for carriers
+   TYPE Space Grotesk 700 titles + Inter text
+   LAYOUT answer + meter first; gene board with sticky detail; register; drug audit; how it works. Phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0b0b10,#e8eaee);--mut:light-dark(#596070,#9aa1ad);--line:light-dark(#e3e5ea,#272c35);--sur:light-dark(#f5f6f8,#161a21);--red:light-dark(#c0182f,#ff6275);--blue:light-dark(#0a5cff,#76a2ff);--amb:light-dark(#a86200,#f0a43a);--gry:light-dark(#9aa0aa,#5d6470);--dark:light-dark(#1d2230,#c9ced8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.2vw,48px) max(5vw,16px);max-width:1340px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,48px)}h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:6px}h3{font-size:20px}
+p{margin:.4em 0}.mut{color:var(--mut)}.sm{font-size:13.5px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.say{margin-top:16px;display:grid;gap:10px}
+.say div{padding:10px 14px;border-radius:8px;background:var(--sur);font-size:15px}
+.say b{font-family:"Space Grotesk",sans-serif}
+.meter{display:flex;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.meter span{display:flex;align-items:flex-end;padding:8px 10px;font:700 22px/1 "Space Grotesk",sans-serif;white-space:nowrap;overflow:hidden}
+.m-can{background:var(--dark);color:var(--bg)}.m-cant{background:var(--amb);color:#fff}.m-na{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--amb) 45%,transparent) 0 4px,transparent 4px 9px);color:var(--ink);border-left:1px solid var(--amb)}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 22px;font-size:13.5px}
+.legend b{display:block;font:700 15px "Space Grotesk",sans-serif}
+.why{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2em;gap:8px 10px;align-items:center;font-size:14px}
+.why i{display:block;height:16px;border-radius:3px;background:var(--amb)}.why .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.s-pos{background:var(--red)}.s-car{background:var(--blue)}.s-nf{background:var(--dark)}.s-ok{background:var(--dark)}.s-phase,.s-disp{background:var(--bg);border:2px dashed var(--amb)}.s-unc{background:var(--amb)}.s-na{background:repeating-linear-gradient(45deg,var(--amb) 0 2px,transparent 2px 5px);border:1px solid var(--amb)}.s-over{background:var(--red)}.s-nog{background:var(--gry)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:12px 14px;background:var(--sur);border-radius:10px}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:14px;white-space:nowrap}
+.ctl input[type=range]{width:100px;accent-color:var(--ink)}
+.ctl output{font-variant-numeric:tabular-nums;font-weight:600;min-width:2.6em}
+.btn{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--ink)}.btn:focus-visible,.row:focus-visible,.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--mut);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.grp{font:700 15px "Space Grotesk",sans-serif;padding:16px 6px 6px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.grp span{font:400 13.5px Inter,sans-serif;color:var(--mut)}
+.row{display:grid;grid-template-columns:5.8em minmax(0,1.2fr) minmax(90px,1fr) 10.5em;gap:12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.row:hover{background:var(--sur)}.row[aria-selected=true]{background:var(--sur);box-shadow:inset 3px 0 0 var(--ink)}
+.g{font:700 15px "Space Grotesk",sans-serif}.about{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv{position:relative;height:12px;background:var(--sur);border-radius:3px}
+.cv i{position:absolute;inset:0 auto 0 0;background:var(--dark);border-radius:3px}
+.cv i.low{background:repeating-linear-gradient(45deg,var(--amb) 0 3px,transparent 3px 6px);border:1px solid var(--amb)}
+.cv em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}
+.ev{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.det{position:sticky;top:12px;border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.det h4{font:600 14px Inter,sans-serif;margin:16px 0 6px;color:var(--mut)}
+.det ul{margin:0;padding-left:18px}.det li{margin:4px 0}
+.cc{border-left:3px solid var(--amb);padding:6px 10px;margin:8px 0;background:color-mix(in srgb,var(--amb) 7%,transparent);border-radius:0 6px 6px 0}
+.cc b{display:block}.cc span{display:block;font-size:13.5px;color:var(--mut)}.cc i{display:block;font-size:13.5px;font-style:normal}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:0 6px;border-radius:4px;background:color-mix(in srgb,var(--amb) 18%,transparent);margin-bottom:2px}
+.pills{display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-size:12.5px;padding:1px 7px;border-radius:99px;white-space:nowrap;border:1px solid var(--line)}
+.p-ok{border-color:var(--dark)}.p-over{border-color:var(--red);color:var(--red)}.p-disp{border:1.5px dashed var(--amb)}.p-cant{background:color-mix(in srgb,var(--amb) 22%,transparent);border-color:var(--amb)}.p-na{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--amb) 25%,transparent) 0 3px,transparent 3px 6px);border-color:var(--amb)}.p-nog{border-color:var(--gry);color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px}
+.fs{position:relative;padding:14px 22px 14px 16px;border-top:3px solid var(--ink);font-size:14.5px}
+.fs b{display:block;font:700 17px "Space Grotesk",sans-serif;margin-bottom:4px}
+.fs:not(:last-child)::after{content:"";position:absolute;right:6px;top:-9px;border:7px solid transparent;border-left-color:var(--ink)}
+.chk{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.chk b{font:700 16px "Space Grotesk",sans-serif}.bad{color:var(--red)}.good{color:var(--dark)}
+pre{overflow-x:auto;background:var(--sur);padding:12px;border-radius:8px;font-size:12.5px;line-height:1.45;max-height:380px}
+code{overflow-wrap:anywhere}
+details summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+.err{color:var(--red);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.apphd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px}
+.apphd b{font:700 20px "Space Grotesk",sans-serif}
+.nav{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:14px}.nav a{color:var(--ink);text-underline-offset:3px}
+.case{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--sur)}
+.tab{font:600 15px Inter,sans-serif;padding:0 18px;min-height:46px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);cursor:pointer}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}.tab:focus-visible{outline:2px solid var(--blue)}
+.pane{padding:18px}
+.fh{font:700 16px "Space Grotesk",sans-serif;margin:20px 0 8px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fh:first-child{margin-top:0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px}
+.fld{display:grid;gap:4px;font-size:13.5px;font-weight:600}
+.case input[type=text],.case input[type=number],.case select{font:16px Inter,sans-serif;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px;width:100%}
+.case input:focus-visible,.case select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.covgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2em,1fr));gap:8px}
+.covgrid label{display:grid;gap:2px;font:700 13px "Space Grotesk",sans-serif}
+.vtab td{padding:4px;border:0}.vtab input,.vtab select{min-width:5.5em}
+.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}.primary:hover{opacity:.9}
+.chkl{display:flex;gap:8px;align-items:center;font-size:14.5px;margin-top:10px}
+.chkl input{width:18px;height:18px}
+.sumdoc{border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,36px);max-width:900px;background:var(--bg)}
+.sumdoc h3{font-size:18px;margin:22px 0 6px}.sumdoc h3:first-child{margin-top:0}
+.sumdoc ul{margin:0;padding-left:20px}.sumdoc li{margin:3px 0}
+.bl{font-size:18px;padding:12px 16px;border-radius:8px;background:var(--sur);margin:10px 0}
+.kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:4px 18px;font-size:14px;color:var(--mut)}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:18px;margin-top:22px;font-size:14px}.sign span{display:block;border-bottom:1px solid var(--ink);height:28px}
+.man{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:18px 32px;margin-top:14px}
+.man section{border-top:2px solid var(--ink);padding-top:10px;font-size:14.5px}
+.man h3{font-size:17px;margin-bottom:6px}
+.man dl{margin:0}.man dt{font-weight:600;margin-top:8px;display:flex;gap:6px;align-items:center}.man dd{margin:2px 0 0;color:var(--mut)}
+@media(max-width:900px){.main,.top,.two{grid-template-columns:minmax(0,1fr)}.det{position:static}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:5.2em minmax(0,1fr);gap:4px 10px}.row .evw{grid-column:1/3}.row .stc{grid-column:2}.legend{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.fs::after{display:none}.why{grid-template-columns:minmax(0,9em) minmax(0,1fr) 2em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:12.5px}}
+</style></head><body>
+
+<section class="band" style="padding-bottom:0">
+  <div class="apphd"><b>Newborn Gene Triage</b><nav class="nav"><a href="/">Dashboard</a><a href="#result">Report</a><a href="#open">Open questions</a><a href="#summary">End summary</a><a href="#manual">How to read it</a></nav></div>
+  <div class="case">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" type="button" data-t="demo" aria-selected="true">Demo case</button>
+      <button class="tab" role="tab" type="button" data-t="form" aria-selected="false">Enter details</button>
+      <button class="tab" role="tab" type="button" data-t="up" aria-selected="false">Upload a file</button>
+    </div>
+    <div class="pane" id="p-demo">
+      <p style="margin-top:0">The report below shows a <b>simulated newborn (NB-SIM-0042)</b> with 15 variants across a 22-gene screening panel, plus the ClawBio PharmGx report from the hackathon. Edit it, or enter a new case from scratch.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="reset" type="button">Show demo report</button><button class="btn primary" id="demoF2" type="button">Edit this case in the form</button></div>
+    </div>
+    <div class="pane" id="p-form" hidden>
+      <form id="cf" novalidate>
+        <div class="fh">1 · Sample</div>
+        <div class="fgrid">
+          <label class="fld" for="fId">Sample ID<input type="text" id="fId" autocomplete="off" placeholder="e.g. NB-2026-0113"></label>
+          <label class="fld" for="fSex">Reported sex<select id="fSex"><option value="M">Male</option><option value="F">Female</option><option value="">Not stated</option></select></label>
+          <label class="fld" for="fType">Sample type<select id="fType"><option>DBS</option><option>Cord blood</option><option>Venous blood</option><option>Saliva</option></select></label>
+          <label class="fld" for="fCont">Contamination (%)<input type="number" id="fCont" step="0.1" min="0" max="100" placeholder="e.g. 0.4"></label>
+        </div>
+        <div class="fh">2 · Coverage: % of each gene read at least 20 times <button type="button" class="btn" id="covAll">Set all to 99%</button></div>
+        <p class="mut sm" style="margin-top:0">Leave a gene blank if unknown. With no variant and no coverage it is reported as "could not be assessed", never as normal.</p>
+        <div class="covgrid" id="covgrid"></div>
+        <div class="fh">3 · Variants found</div>
+        <div class="scroll"><table class="stack vtab" id="vtab"><thead><tr><th>Gene</th><th>Variant (c.)</th><th>Protein (p.)</th><th>Copies</th><th>Classification</th><th>Depth</th><th>Quality</th><th>Note</th><th></th></tr></thead><tbody></tbody></table></div>
+        <button type="button" class="btn" id="addV" style="margin-top:8px">+ Add variant</button>
+        <div class="fh">4 · Medication genes (optional)</div>
+        <p class="mut sm" style="margin-top:0">Type results from a pharmacogenomic test (e.g. CYP2D6 · *2/*41 · Intermediate Metabolizer), or tick the box to use the ClawBio demo report.</p>
+        <div class="scroll"><table class="stack vtab" id="mtab"><thead><tr><th>Gene</th><th>Diplotype</th><th>Phenotype</th><th></th></tr></thead><tbody></tbody></table></div>
+        <button type="button" class="btn" id="addM" style="margin-top:8px">+ Add medication gene</button>
+        <label class="chkl" for="fPgx"><input type="checkbox" id="fPgx"> Include the ClawBio demo report instead (it comes from a different person, so the sample check will flag it)</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px"><button class="btn primary" type="submit">Generate report</button><button type="button" class="btn" id="demoF">Fill with demo case</button><button type="button" class="btn" id="clearF">Clear form</button><span id="fmsg" class="sm" role="status"></span></div>
+      </form>
+    </div>
+    <div class="pane" id="p-up" hidden>
+      <p style="margin-top:0">Upload a newborn panel <b>VCF</b> (.vcf or .vcf.gz) or a <b>ClawBio PharmGx report</b> (.md / .txt). The type is detected automatically; load one of each to combine them.</p>
+      <label class="btn primary" for="file">Choose file<input type="file" id="file" accept=".vcf,.gz,.md,.txt" hidden></label>
+    </div>
+  </div>
+</section>
+
+<section class="band top" id="result">
+  <div>
+    <p class="mut sm" id="meta">Newborn gene triage</p>
+    <h1 id="headline">Newborn gene triage</h1>
+    <p class="mut" style="margin-top:10px">Every gene gets a verdict. Anything we cannot conclude is written down with the reason and the test that would settle it.</p>
+    <div class="say" id="say"></div>
+  </div>
+  <div>
+    <div class="meter" id="meter" role="img"></div>
+    <div class="legend">
+      <div><span class="sw s-ok"></span> <b>Can conclude</b>A clear result: positive, carrier, no finding, or a drug call that stands.</div>
+      <div><span class="sw s-unc"></span> <b>Cannot conclude</b>Data exist but don't settle it: unphased variants, uncertain variants, failed QC, conflicting report.</div>
+      <div><span class="sw s-na"></span> <b>Could not be assessed</b>The method can't see it, coverage is too low, or the gene wasn't tested.</div>
+    </div>
+    <h3 style="font-size:17px;margin-bottom:10px">Why things cannot be concluded</h3>
+    <div class="why" id="why"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="ctl">
+    <label for="tCov">Coverage ≥20× <input type="range" id="tCov" min="80" max="100" step="0.5" value="95"><output id="oCov">95%</output></label>
+    <label for="tDp">Min. DP <input type="range" id="tDp" min="5" max="50" value="20"><output id="oDp">20</output></label>
+    <label for="tGq">Min. GQ <input type="range" id="tGq" min="10" max="60" value="30"><output id="oGq">30</output></label>
+    <div class="srcs" id="srcs"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="main">
+    <div id="board" role="listbox" aria-label="Genes"></div>
+    <aside class="det" id="det" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="band" id="open">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between">
+    <div><h2>What cannot be concluded</h2><p class="mut" id="regsub"></p></div>
+    <button class="btn" id="copy" type="button">Copy as a table</button>
+  </div>
+  <div class="scroll"><table class="stack" id="reg"><thead><tr><th>Gene</th><th>Reason</th><th>Cannot conclude</th><th>Why</th><th>Next step</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band two" id="pgxband">
+  <div id="drugcol">
+    <h2>Medication safety: drug-by-drug</h2>
+    <p class="mut sm" id="dsub"></p>
+    <div class="chips" id="dchips"></div>
+    <div class="scroll" style="max-height:620px;overflow-y:auto"><table class="stack" id="drugs"><thead><tr><th>Drug</th><th>Gene</th><th>Report</th><th>Audit</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div>
+    <h2>Report integrity checks</h2>
+    <p class="mut sm">Does each input agree with itself, and with the other?</p>
+    <div id="checks"></div>
+  </div>
+</section>
+
+<section class="band" id="summary">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:14px">
+    <div><h2>End summary</h2><p class="mut">A one-page hand-over built from everything above. It updates with every change.</p></div>
+    <button class="btn primary" id="copySum" type="button">Copy summary text</button>
+  </div>
+  <article class="sumdoc" id="sumdoc"></article>
+</section>
+
+<section class="band" id="manual">
+  <h2>How to read this report</h2>
+  <p class="mut">A short manual for clinicians, genetic counsellors and anyone reviewing the result. Read it top to bottom once; after that the colours do the work.</p>
+  <div class="man">
+    <section><h3>1 · Start with the headline</h3><p>It says how many gene results <b>cannot</b> be concluded. That number is the point of the tool: it tells you how much of the result you can rely on, and how much still needs work.</p><p>The bar below it splits every gene into three buckets. The "why" bars say what is causing the gaps.</p></section>
+    <section><h3>2 · The three buckets</h3><dl>
+      <dt><span class="sw s-ok"></span>Can conclude</dt><dd>A clear answer. Still check the details: a carrier result has its own open question.</dd>
+      <dt><span class="sw s-unc"></span>Cannot conclude</dt><dd>We have data, but it does not settle the question. Something specific is needed: parents' samples, a repeat test, an enzyme assay.</dd>
+      <dt><span class="sw s-na"></span>Could not be assessed</dt><dd>We could not look. <b>This is not the same as normal.</b> Never report these genes as negative.</dd></dl></section>
+    <section><h3>3 · Screening gene verdicts</h3><dl>
+      <dt><span class="sw s-pos"></span>Positive genotype</dt><dd>Both copies affected (or the single X copy in a boy). Confirm with the biochemical test named in the gene panel.</dd>
+      <dt><span class="sw s-phase"></span>Phase unknown</dt><dd>Two different disease variants, but we don't know if they sit on the same copy or on different copies. Treat as a possible positive until the parents are tested.</dd>
+      <dt><span class="sw s-car"></span>Carrier</dt><dd>One copy affected; usually healthy. A second, hidden variant is not ruled out.</dd>
+      <dt><span class="sw s-unc"></span>Uncertain</dt><dd>A variant of unknown meaning, or a call that failed quality checks.</dd>
+      <dt><span class="sw s-na"></span>Not assessable</dt><dd>Too little of the gene was read, or the method cannot read this gene (SMN1, CYP21A2, HBA1/2).</dd>
+      <dt><span class="sw s-nf"></span>No finding</dt><dd>Gene well read and nothing found. Lowers risk; does not remove it.</dd></dl></section>
+    <section><h3>4 · Medication gene verdicts</h3><dl>
+      <dt><span class="sw s-ok"></span>Call stands</dt><dd>The report's metabolizer status matches the genotype under current CPIC rules.</dd>
+      <dt><span class="sw s-disp"></span>Call disputed</dt><dd>The report contradicts its own genotype or current CPIC scoring.</dd>
+      <dt><span class="sw s-unc"></span>Indeterminate</dt><dd>Key variants missing or phase unknown.</dd>
+      <dt><span class="sw s-na"></span>Not tested</dt><dd>Gene not on the panel, e.g. MT-RNR1 (gentamicin deafness) or G6PD.</dd>
+      <dt><span class="sw s-over"></span>Overstated drug call</dt><dd>The report's advice is stronger than the guideline (e.g. "avoid" where CPIC says "lower dose").</dd>
+      <dt><span class="sw s-nog"></span>Weak evidence</dt><dd>No guideline supports the advice given.</dd></dl></section>
+    <section><h3>5 · Reason tags</h3><dl>
+      <dt>Phase unknown</dt><dd>Which parent's copy a variant is on.</dd>
+      <dt>Uncertain variant</dt><dd>Science doesn't yet know if this change causes disease.</dd>
+      <dt>Failed quality check</dt><dd>Too few reads or low confidence: a blurry photo.</dd>
+      <dt>Low coverage</dt><dd>Part of the gene was not read well enough.</dd>
+      <dt>Method cannot see it</dt><dd>Twin genes, deletions or copy number, invisible to this test.</dd>
+      <dt>Second variant not excluded</dt><dd>A carrier could still have a hidden second variant.</dd>
+      <dt>Not tested</dt><dd>Not on the panel at all.</dd>
+      <dt>Report conflict</dt><dd>The input contradicts itself or another input.</dd>
+      <dt>Genotype ≠ phenotype</dt><dd>Genes give risk; only tests on the baby show what is happening now.</dd></dl></section>
+    <section><h3>6 · The gene board and detail panel</h3><p>Each row is one gene. The <b>bar</b> shows how much of it was read at least 20 times (scale 50–100%); the <b>red tick</b> is the pass mark; a <b>striped</b> bar means below it. Click a row: the panel lists <b>what we can say</b>, <b>what we cannot conclude</b> (each with a reason tag and a <b>Next</b> step), and the raw variant calls.</p></section>
+    <section><h3>7 · Worked example: PAH (PKU)</h3><p>Two disease-causing PAH variants, both read clearly. Verdict: <b>Phase unknown</b>. If they are on different copies the baby has PKU; if on the same copy, the baby is a carrier. <b>Next:</b> test the parents and check blood phenylalanine now, without waiting.</p></section>
+    <section><h3>8 · What this report is not</h3><p>It is not a diagnosis and does not replace the newborn blood-spot screen. Genes outside the panel, large deletions and repeat expansions are not covered. Every result is read alongside the baby's biochemistry and clinical picture, and signed off by a qualified reviewer.</p></section>
+  </div>
+</section>
+
+<section class="band">
+  <h2>How it works</h2>
+  <div class="flow">
+    <div class="fs"><b>1 · Load</b>A newborn gene-panel VCF (with coverage) and, optionally, a ClawBio PharmGx report. The file type is detected automatically.</div>
+    <div class="fs"><b>2 · Check quality</b>Sample identity and sex, coverage per gene, read depth and quality per variant, and whether the report agrees with itself.</div>
+    <div class="fs"><b>3 · Apply rules</b>Screening genes by inheritance (two copies = positive, one = carrier). Medication genes re-scored against current CPIC activity-score ranges.</div>
+    <div class="fs"><b>4 · State what's open</b>Every unresolved question is logged with a reason and the test that settles it: parental phasing, Sanger, MLPA, enzyme assay.</div>
+  </div>
+  <details style="margin-top:22px"><summary>Rules in full</summary>
+    <div class="scroll"><table><thead><tr><th>Situation</th><th>Verdict</th><th>Bucket</th></tr></thead><tbody>
+      <tr><td>Two copies of a pathogenic variant (or one on the X in a boy)</td><td>Positive genotype</td><td>Can conclude</td></tr>
+      <tr><td>One pathogenic variant, gene well covered</td><td>Carrier</td><td>Can conclude (second variant still open)</td></tr>
+      <tr><td>No variant, ≥ threshold of the gene read at 20×</td><td>No finding</td><td>Can conclude</td></tr>
+      <tr><td>Two different pathogenic variants, phase unknown</td><td>Phase unknown</td><td>Cannot conclude</td></tr>
+      <tr><td>Uncertain variant, failed QC call, or impossible genotype</td><td>Uncertain</td><td>Cannot conclude</td></tr>
+      <tr><td>Coverage below threshold, or a gene the method cannot read (SMN1, CYP21A2, HBA1/2)</td><td>Not assessable</td><td>Could not be assessed</td></tr>
+      <tr><td>Medication gene call matches its activity score</td><td>Call stands</td><td>Can conclude</td></tr>
+      <tr><td>Report phenotype contradicts the genotype or current CPIC scoring</td><td>Call disputed</td><td>Cannot conclude</td></tr>
+      <tr><td>Medication gene marked indeterminate (missing SNPs, phase)</td><td>Indeterminate</td><td>Cannot conclude</td></tr>
+      <tr><td>Medication gene not on the panel (HLA, G6PD, MT-RNR1)</td><td>Not tested</td><td>Could not be assessed</td></tr>
+    </tbody></table></div>
+  </details>
+  <details><summary>Input formats</summary>
+    <p class="sm"><b>VCF:</b> one sample; INFO <code>GENE</code>, <code>HGVSc</code>, <code>HGVSp</code>, <code>CLNSIG</code>, <code>GNOMAD_AF</code>, optional <code>NOTE</code>; FORMAT <code>GT:DP:GQ:AD</code>; headers <code>##SAMPLE_META=&lt;ID=…,ReportedSex=M|F,Contamination=…,SampleType=DBS&gt;</code> and one <code>##PANEL_COVERAGE=&lt;Gene=PAH,MeanDP=142,Pct20x=99.6&gt;</code> per gene. Gzipped files work.</p>
+    <p class="sm"><b>ClawBio report:</b> the Markdown output of <code>python pharmgx_reporter.py --input &lt;file&gt; --output report</code>, read from its Gene Profiles, Detected Variants and Complete Drug Recommendations tables.</p>
+  </details>
+  <details><summary>Demo inputs</summary><p class="sm mut">The newborn VCF is simulated: real, well-known variants at illustrative positions. The ClawBio report is your hackathon file, run on ClawBio's 23-SNP demo patient. In real use both files would come from the same baby.</p><pre id="rawv"></pre><pre id="rawp"></pre></details>
+  <p class="sm mut" style="margin-top:14px">For research and teaching only. Not for clinical decisions. Drug rules follow CPIC guidelines as summarised here; check against cpicpgx.org.</p>
+</section>
+
+<script type="text/plain" id="simvcf">##fileformat=VCFv4.2
+##reference=GRCh38
+##source=simulated_nbs_panel_v1
+##SAMPLE_META=<ID=NB-SIM-0042,ReportedSex=M,Contamination=0.004,SampleType=DBS,GestationalAgeWeeks=39>
+##PANEL_COVERAGE=<Gene=PAH,MeanDP=142,Pct20x=99.6>
+##PANEL_COVERAGE=<Gene=ACADM,MeanDP=155,Pct20x=100>
+##PANEL_COVERAGE=<Gene=ACADVL,MeanDP=131,Pct20x=98.9>
+##PANEL_COVERAGE=<Gene=GALT,MeanDP=118,Pct20x=97.8>
+##PANEL_COVERAGE=<Gene=BTD,MeanDP=127,Pct20x=99.1>
+##PANEL_COVERAGE=<Gene=CFTR,MeanDP=139,Pct20x=99.3>
+##PANEL_COVERAGE=<Gene=HBB,MeanDP=160,Pct20x=100>
+##PANEL_COVERAGE=<Gene=HBA1/HBA2,MeanDP=48,Pct20x=71.2>
+##PANEL_COVERAGE=<Gene=GAA,MeanDP=112,Pct20x=96.5>
+##PANEL_COVERAGE=<Gene=IDUA,MeanDP=61,Pct20x=82.4>
+##PANEL_COVERAGE=<Gene=ABCD1,MeanDP=88,Pct20x=93.0>
+##PANEL_COVERAGE=<Gene=IL2RG,MeanDP=104,Pct20x=100>
+##PANEL_COVERAGE=<Gene=ADA,MeanDP=121,Pct20x=98.2>
+##PANEL_COVERAGE=<Gene=G6PD,MeanDP=97,Pct20x=99.0>
+##PANEL_COVERAGE=<Gene=SMN1,MeanDP=22,Pct20x=64.0>
+##PANEL_COVERAGE=<Gene=CYP21A2,MeanDP=19,Pct20x=58.5>
+##PANEL_COVERAGE=<Gene=MMUT,MeanDP=133,Pct20x=99.5>
+##PANEL_COVERAGE=<Gene=IVD,MeanDP=128,Pct20x=98.7>
+##PANEL_COVERAGE=<Gene=GCDH,MeanDP=70,Pct20x=88.9>
+##PANEL_COVERAGE=<Gene=SLC22A5,MeanDP=136,Pct20x=99.4>
+##PANEL_COVERAGE=<Gene=FAH,MeanDP=129,Pct20x=99.2>
+##PANEL_COVERAGE=<Gene=TSHR,MeanDP=117,Pct20x=97.0>
+##INFO=<ID=GENE,Number=1,Type=String,Description="Gene symbol">
+##INFO=<ID=HGVSc,Number=1,Type=String,Description="HGVS coding">
+##INFO=<ID=HGVSp,Number=1,Type=String,Description="HGVS protein">
+##INFO=<ID=CLNSIG,Number=1,Type=String,Description="ClinVar-style classification">
+##INFO=<ID=GNOMAD_AF,Number=1,Type=Float,Description="Population allele frequency">
+##INFO=<ID=NOTE,Number=1,Type=String,Description="Curator note">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NB-SIM-0042
+chr1	75761161	.	A	G	760	PASS	GENE=ACADM;HGVSc=c.985A>G;HGVSp=p.Lys329Glu;CLNSIG=Pathogenic;GNOMAD_AF=0.0051	GT:DP:GQ:AD	0/1:96:99:50,46
+chr3	15645186	.	G	C	990	PASS	GENE=BTD;HGVSc=c.1330G>C;HGVSp=p.Asp444His;CLNSIG=Pathogenic;GNOMAD_AF=0.039;NOTE=Partial-deficiency_allele:_homozygotes_usually_keep_about_50%_enzyme_activity_and_are_often_asymptomatic	GT:DP:GQ:AD	1/1:77:99:0,77
+chr4	996520	.	G	A	610	PASS	GENE=IDUA;HGVSc=c.1081G>A;HGVSp=p.Ala361Thr;CLNSIG=Benign;GNOMAD_AF=0.08	GT:DP:GQ:AD	0/1:31:99:16,15
+chr5	132369211	.	C	T	940	PASS	GENE=SLC22A5;HGVSc=c.135C>T;HGVSp=p.(=);CLNSIG=Likely_benign;GNOMAD_AF=0.12	GT:DP:GQ:AD	1/1:70:99:0,70
+chr6	49436522	.	T	C	999	PASS	GENE=MMUT;HGVSc=c.2011A>G;HGVSp=p.Ile671Val;CLNSIG=Benign;GNOMAD_AF=0.21	GT:DP:GQ:AD	0/1:89:99:44,45
+chr7	117548628	.	TG	T	410	PASS	GENE=CFTR;HGVSc=c.1210-34TG[11]T[5];HGVSp=.;CLNSIG=Conflicting_classifications;GNOMAD_AF=0.05;NOTE=5T_variant_of_varying_clinical_consequence:_penetrance_depends_on_the_TG_repeat_and_what_is_in_cis	GT:DP:GQ:AD	0/1:64:72:35,29
+chr7	117559591	.	CTTT	C	880	PASS	GENE=CFTR;HGVSc=c.1521_1523del;HGVSp=p.Phe508del;CLNSIG=Pathogenic;GNOMAD_AF=0.0072	GT:DP:GQ:AD	0/1:110:99:57,53
+chr9	34648167	.	A	G	48	LowQual	GENE=GALT;HGVSc=c.563A>G;HGVSp=p.Gln188Arg;CLNSIG=Pathogenic;GNOMAD_AF=0.0031	GT:DP:GQ:AD	0/1:12:25:8,4
+chr11	5227002	.	T	A	700	PASS	GENE=HBB;HGVSc=c.20A>T;HGVSp=p.Glu7Val;CLNSIG=Pathogenic;GNOMAD_AF=0.0025	GT:DP:GQ:AD	0/1:101:99:52,49
+chr12	102840507	.	G	A	900	PASS	GENE=PAH;HGVSc=c.1222C>T;HGVSp=p.Arg408Trp;CLNSIG=Pathogenic;GNOMAD_AF=0.00027	GT:DP:GQ:AD	0/1:88:99:45,43
+chr12	102852890	.	C	T	820	PASS	GENE=PAH;HGVSc=c.1066-11G>A;HGVSp=.;CLNSIG=Pathogenic;GNOMAD_AF=0.00041	GT:DP:GQ:AD	0/1:74:99:36,38
+chr17	80104542	.	T	G	650	PASS	GENE=GAA;HGVSc=c.-32-13T>G;HGVSp=.;CLNSIG=Pathogenic;GNOMAD_AF=0.0035;NOTE=Late-onset_Pompe_allele:_age_of_onset_and_severity_cannot_be_predicted	GT:DP:GQ:AD	0/1:83:99:41,42
+chrX	71110488	.	C	T	120	PASS	GENE=IL2RG;HGVSc=c.854C>T;HGVSp=p.Ala285Val;CLNSIG=Uncertain_significance;GNOMAD_AF=0.00002	GT:DP:GQ:AD	0/1:40:61:31,9
+chrX	153763492	.	G	A	510	PASS	GENE=ABCD1;HGVSc=c.1202G>A;HGVSp=p.Arg401Gln;CLNSIG=Uncertain_significance;GNOMAD_AF=0.00001	GT:DP:GQ:AD	1:58:99:0,58
+chrX	154532439	.	G	A	1500	PASS	GENE=G6PD;HGVSc=c.563C>T;HGVSp=p.Ser188Phe;CLNSIG=Pathogenic;GNOMAD_AF=0.0021	GT:DP:GQ:AD	1:92:99:0,92</script>
+<script type="text/plain" id="report"># ClawBio PharmGx Report
+
+**Date**: 2026-12-05 08:04 UTC
+**Input**: `demo_patient.txt`
+**Format detected**: 23andme
+**Checksum (SHA-256)**: `ffe44b340edfbb21abf648f00c2ce68715f5c9453a590caef753bc25e316c5cc`
+**Total SNPs in file**: 23
+**Pharmacogenomic SNPs found**: 23/32
+**Genes profiled**: 13
+**Drugs assessed**: 59
+
+---
+
+## DATA QUALITY WARNING
+
+**5 gene(s) have unmapped diplotypes**: CYP2C19, DPYD, TPMT, UGT1A1, NUDT15. These diplotypes could not be matched to a known phenotype. Clinical pharmacogenomic testing is recommended.
+
+**Gene-Specific Limitations:**
+
+- CYP2D6: Copy number variation (gene deletion CYP2D6*5, duplication CYP2D6*1xN/*2xN, hybrid alleles CYP2D6*13/*36) cannot be detected from DTC genotyping data. Phenotype assignment may be incomplete. Clinical-grade CYP2D6 testing includes CNV analysis.
+- CYP3A5: The CYP3A5*7 allele (rs41303343) is an insertion/deletion variant. DTC genotyping platforms use proxy SNP calls that may not accurately detect this allele.
+- UGT1A1: The UGT1A1*28 allele (rs8175347) is a TA-repeat polymorphism that cannot be reliably genotyped by SNP arrays. If rs8175347 is present in the input, the reported genotype is a proxy SNP call and may not reflect true TA repeat count.
+
+---
+
+## Panel Limitations
+
+This report uses **SNP-based genotyping only** from a panel of 32 pharmacogenomic variants. The following cannot be detected:
+
+- **Copy number variants (CNVs)**: Gene deletions (e.g. CYP2D6\*5) and duplications (e.g. CYP2D6\*1xN, \*2xN)
+- **Structural variants**: CYP2D6-CYP2D7 hybrid alleles (e.g. \*13, \*36)
+- **Repeat polymorphisms**: UGT1A1\*28 (TA7 repeat in rs8175347)
+- **HLA typing**: HLA-B\*57:01 (abacavir hypersensitivity)
+- **Mitochondrial variants**: MT-RNR1 m.1555A>G (aminoglycoside ototoxicity)
+- **G6PD deficiency**: G6PD A- and Mediterranean variants
+
+For CYP2D6, a result of 'Normal Metabolizer' does NOT rule out gene deletions or duplications that alter metabolizer status. Clinical-grade CYP2D6 testing includes CNV analysis.
+
+## Genes Not Assessed by This Panel
+
+The following clinically relevant pharmacogenomic genes are **not included** in this panel. Consider targeted testing if indicated:
+
+| Gene | Clinical Relevance | CPIC Guideline |
+|------|-------------------|----------------|
+| HLA-B\*57:01 | Abacavir hypersensitivity | CPIC Abacavir (2014, updated 2020) |
+| HLA-B\*58:01 | Allopurinol hypersensitivity (SJS/TEN) | CPIC Allopurinol (Hershfield 2013, updated 2015) |
+| G6PD | Rasburicase, chloroquine contraindication | CPIC G6PD (2014) |
+| MT-RNR1 | Aminoglycoside ototoxicity | FDA label |
+| HLA-A\*31:01 | Carbamazepine hypersensitivity | CPIC Carbamazepine (2017) |
+| CYP2B6 | Efavirenz metabolism | CPIC Efavirenz (2019) |
+
+---
+
+## Drug Response Summary
+
+| Category | Count |
+|----------|-------|
+| Standard dosing | 17 |
+| Use with caution | 24 |
+| Avoid / use alternative | 1 |
+| Insufficient data | 17 |
+
+### Actionable Alerts
+
+**AVOID / USE ALTERNATIVE:**
+
+- **Warfarin** (Coumadin) [CYP2C9+VKORC1]
+
+**USE WITH CAUTION:**
+
+- **Codeine** (Tylenol w/ Codeine) [CYP2D6]
+- **Tramadol** (Ultram) [CYP2D6]
+- **Hydrocodone** (Vicodin) [CYP2D6]
+- **Tamoxifen** (Nolvadex) [CYP2D6]
+- **Amitriptyline** (Elavil) [CYP2D6]
+- **Nortriptyline** (Pamelor) [CYP2D6]
+- **Desipramine** (Norpramin) [CYP2D6]
+- **Imipramine** (Tofranil) [CYP2D6]
+- **Doxepin** (Sinequan) [CYP2D6]
+- **Trimipramine** (Surmontil) [CYP2D6]
+- **Clomipramine** (Anafranil) [CYP2D6]
+- **Risperidone** (Risperdal) [CYP2D6]
+- **Haloperidol** (Haldol) [CYP2D6]
+- **Phenytoin** (Dilantin) [CYP2C9]
+- **Celecoxib** (Celebrex) [CYP2C9]
+- **Flurbiprofen** (Ansaid) [CYP2C9]
+- **Piroxicam** (Feldene) [CYP2C9]
+- **Meloxicam** (Mobic) [CYP2C9]
+- **Efavirenz** (Sustiva) [CYP2B6]
+- **Methotrexate** (Rheumatrex / Trexall) [MTHFR]
+- **Ibuprofen** (Advil / Motrin) [CYP2C9]
+- **Naproxen** (Aleve / Naprosyn) [CYP2C9]
+- **Propafenone** (Rythmol) [CYP2D6]
+- **Methadone** (Dolophine) [CYP2B6]
+
+---
+
+## Gene Profiles
+
+| Gene | Full Name | Diplotype | Phenotype |
+|------|-----------|-----------|-----------|
+| CYP2C19 | Cytochrome P450 2C19 | Indeterminate (phase ambiguity: *2(rs4244285) + *17(rs12248560)) | Indeterminate (phase ambiguity: *2(rs4244285) + *17(rs12248560)) |
+| CYP2D6 | Cytochrome P450 2D6 | *2/*41 | Intermediate Metabolizer |
+| CYP2C9 | Cytochrome P450 2C9 | *1/*2 | Intermediate Metabolizer |
+| VKORC1 | Vitamin K Epoxide Reductase | TT | High Warfarin Sensitivity |
+| SLCO1B1 | Solute Carrier Organic Anion Transporter 1B1 | TT | Normal Function |
+| DPYD | Dihydropyrimidine Dehydrogenase | Normal/Normal (2/3 SNPs tested) | Indeterminate (incomplete coverage: 2/3 SNPs tested) |
+| TPMT | Thiopurine S-Methyltransferase | *1/*1 (2/3 SNPs tested) | Indeterminate (incomplete coverage: 2/3 SNPs tested) |
+| UGT1A1 | UDP-Glucuronosyltransferase 1A1 | Indeterminate (rs8175347 not tested) | Indeterminate (rs8175347 not tested) |
+| CYP3A5 | Cytochrome P450 3A5 | *3/*3 | CYP3A5 Non-expressor |
+| CYP2B6 | Cytochrome P450 2B6 | *1/*9 | Intermediate Metabolizer |
+| NUDT15 | Nudix Hydrolase 15 | *1/*1 (1/2 SNPs tested) | Indeterminate (incomplete coverage: 1/2 SNPs tested) |
+| CYP1A2 | Cytochrome P450 1A2 | *1/*1F | Normal Metabolizer |
+| MTHFR | Methylenetetrahydrofolate Reductase | 677CC/1298AC | Reduced MTHFR enzyme activity (677CT) |
+| HLA-B | HLA-B*57:01 | Not assessed | Indeterminate (not in panel) |
+| MT-RNR1 | MT-RNR1 (mitochondrial) | Not assessed | Indeterminate (not in panel) |
+| G6PD | Glucose-6-Phosphate Dehydrogenase | Not assessed | Indeterminate (not in panel) |
+| HLA-A | HLA-A*31:01 | Not assessed | Indeterminate (not in panel) |
+
+## Detected Variants
+
+| rsID | Gene | Star Allele | Genotype | Effect |
+|------|------|-------------|----------|--------|
+| rs762551 | CYP1A2 | *1F | AC | increased_function |
+| rs2069514 | CYP1A2 | *1C | GG | decreased_function |
+| rs3745274 | CYP2B6 | *9 | GT | decreased_function |
+| rs4244285 | CYP2C19 | *2 | AG | no_function |
+| rs4986893 | CYP2C19 | *3 | GG | no_function |
+| rs12248560 | CYP2C19 | *17 | CT | increased_function |
+| rs1799853 | CYP2C9 | *2 | CT | decreased_function |
+| rs1057910 | CYP2C9 | *3 | AA | decreased_function |
+| rs3892097 | CYP2D6 | *4 | CC | no_function |
+| rs16947 | CYP2D6 | *2 | AG | normal_function |
+| rs1065852 | CYP2D6 | *10 | CC | decreased_function |
+| rs28371725 | CYP2D6 | *41 | CT | decreased_function |
+| rs776746 | CYP3A5 | *3 | GG | no_function |
+| rs3918290 | DPYD | *2A | CC | no_function |
+| rs67376798 | DPYD | D949V | TT | decreased_function |
+| rs1801133 | MTHFR | 677T | GG | decreased_function |
+| rs1801131 | MTHFR | 1298C | GT | decreased_function |
+| rs116855232 | NUDT15 | *3 | CC | no_function |
+| rs4149056 | SLCO1B1 | *5 | TT | decreased_function |
+| rs1800460 | TPMT | *3B | CC | no_function |
+| rs1142345 | TPMT | *3C | AA | no_function |
+| rs4148323 | UGT1A1 | *6 | GG | decreased_function |
+| rs9923231 | VKORC1 | -1639G>A | TT | decreased_expression |
+
+---
+
+## Complete Drug Recommendations
+
+| Drug | Brand | Class | Gene | Status |
+|------|-------|-------|------|--------|
+| Warfarin | Coumadin | Anticoagulant | CYP2C9+VKORC1 | AVOID |
+| Amitriptyline | Elavil | Tricyclic Antidepressant | CYP2D6 | CAUTION |
+| Celecoxib | Celebrex | NSAID | CYP2C9 | CAUTION |
+| Clomipramine | Anafranil | Tricyclic Antidepressant | CYP2D6 | CAUTION |
+| Codeine | Tylenol w/ Codeine | Opioid Analgesic | CYP2D6 | CAUTION |
+| Desipramine | Norpramin | Tricyclic Antidepressant | CYP2D6 | CAUTION |
+| Doxepin | Sinequan | Tricyclic Antidepressant | CYP2D6 | CAUTION |
+| Efavirenz | Sustiva | Antiretroviral | CYP2B6 | CAUTION |
+| Flurbiprofen | Ansaid | NSAID | CYP2C9 | CAUTION |
+| Haloperidol | Haldol | Antipsychotic | CYP2D6 | CAUTION |
+| Hydrocodone | Vicodin | Opioid Analgesic | CYP2D6 | CAUTION |
+| Ibuprofen | Advil / Motrin | NSAID | CYP2C9 | CAUTION |
+| Imipramine | Tofranil | Tricyclic Antidepressant | CYP2D6 | CAUTION |
+| Meloxicam | Mobic | NSAID | CYP2C9 | CAUTION |
+| Methadone | Dolophine | Opioid Analgesic | CYP2B6 | CAUTION |
+| Methotrexate | Rheumatrex / Trexall | DMARD / Antineoplastic | MTHFR | CAUTION |
+| Naproxen | Aleve / Naprosyn | NSAID | CYP2C9 | CAUTION |
+| Nortriptyline | Pamelor | Tricyclic Antidepressant | CYP2D6 | CAUTION |
+| Phenytoin | Dilantin | Antiepileptic | CYP2C9 | CAUTION |
+| Piroxicam | Feldene | NSAID | CYP2C9 | CAUTION |
+| Propafenone | Rythmol | Antiarrhythmic | CYP2D6 | CAUTION |
+| Risperidone | Risperdal | Antipsychotic | CYP2D6 | CAUTION |
+| Tamoxifen | Nolvadex | SERM (Oncology) | CYP2D6 | CAUTION |
+| Tramadol | Ultram | Opioid Analgesic | CYP2D6 | CAUTION |
+| Trimipramine | Surmontil | Tricyclic Antidepressant | CYP2D6 | CAUTION |
+| Atazanavir | Reyataz | Antiretroviral | UGT1A1 | INDETERMINATE - INSUFFICIENT DATA |
+| Azathioprine | Imuran | Immunosuppressant | TPMT | INDETERMINATE - INSUFFICIENT DATA |
+| Capecitabine | Xeloda | Antineoplastic | DPYD | INDETERMINATE - INSUFFICIENT DATA |
+| Citalopram | Celexa | SSRI Antidepressant | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Clopidogrel | Plavix | Antiplatelet Agent | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Dexlansoprazole | Dexilant | Proton Pump Inhibitor | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Escitalopram | Lexapro | SSRI Antidepressant | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Esomeprazole | Nexium | Proton Pump Inhibitor | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Fluorouracil | 5-FU | Antineoplastic | DPYD | INDETERMINATE - INSUFFICIENT DATA |
+| Irinotecan | Camptosar | Antineoplastic | UGT1A1 | INDETERMINATE - INSUFFICIENT DATA |
+| Lansoprazole | Prevacid | Proton Pump Inhibitor | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Mercaptopurine | Purinethol | Immunosuppressant | TPMT | INDETERMINATE - INSUFFICIENT DATA |
+| Omeprazole | Prilosec | Proton Pump Inhibitor | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Pantoprazole | Protonix | Proton Pump Inhibitor | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Sertraline | Zoloft | SSRI Antidepressant | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Thioguanine | Tabloid | Immunosuppressant | TPMT | INDETERMINATE - INSUFFICIENT DATA |
+| Voriconazole | Vfend | Antifungal | CYP2C19 | INDETERMINATE - INSUFFICIENT DATA |
+| Aripiprazole | Abilify | Antipsychotic | CYP2D6 | STANDARD |
+| Atomoxetine | Strattera | ADHD Medication | CYP2D6 | STANDARD |
+| Atorvastatin | Lipitor | Statin | SLCO1B1 | STANDARD |
+| Bupropion | Wellbutrin / Zyban | Antidepressant / Smoking Cessation | CYP2B6 | STANDARD |
+| Clozapine | Clozaril | Antipsychotic | CYP1A2 | STANDARD |
+| Dextromethorphan | Robitussin DM | Antitussive | CYP2D6 | STANDARD |
+| Diclofenac | Voltaren | NSAID | CYP2C9 | STANDARD |
+| Fluoxetine | Prozac | SSRI Antidepressant | CYP2D6 | STANDARD |
+| Metoprolol | Lopressor | Beta-Blocker | CYP2D6 | STANDARD |
+| Ondansetron | Zofran | Antiemetic | CYP2D6 | STANDARD |
+| Oxycodone | OxyContin | Opioid Analgesic | CYP2D6 | STANDARD |
+| Paroxetine | Paxil | SSRI Antidepressant | CYP2D6 | STANDARD |
+| Pravastatin | Pravachol | Statin | SLCO1B1 | STANDARD |
+| Rosuvastatin | Crestor | Statin | SLCO1B1 | STANDARD |
+| Simvastatin | Zocor | Statin | SLCO1B1 | STANDARD |
+| Tacrolimus | Prograf | Immunosuppressant | CYP3A5 | STANDARD |
+| Venlafaxine | Effexor | SNRI Antidepressant | CYP2D6 | STANDARD |
+
+---
+
+## Disclaimer
+
+This report is for **research and educational purposes only**. It is NOT a diagnostic device and should NOT be used to make medication decisions without consulting a qualified healthcare professional.
+
+Pharmacogenomic recommendations are based on CPIC guidelines (cpicpgx.org). DTC genetic tests have limitations: they may not detect all relevant variants, and results should be confirmed by clinical-grade testing before clinical use.
+
+## Methods
+
+- **Tool**: ClawBio PharmGx Reporter v0.2.0
+- **SNP panel**: 31 pharmacogenomic variants across 12 genes
+- **Star allele calling**: Simplified DTC-compatible algorithm (single-SNP per allele)
+- **Phenotype assignment**: CPIC-based diplotype-to-phenotype mapping
+- **Drug guidelines**: 51 drugs from CPIC (cpicpgx.org), simplified for DTC context
+
+## Reproducibility
+
+```bash
+python pharmgx_reporter.py --input demo_patient.txt --output report
+```
+
+**Input checksum**: `ffe44b340edfbb21abf648f00c2ce68715f5c9453a590caef753bc25e316c5cc`
+
+## References
+
+- Corpas, M. (2026). ClawBio. https://github.com/ClawBio/ClawBio
+- CPIC. Clinical Pharmacogenetics Implementation Consortium. https://cpicpgx.org/
+- Caudle, K.E. et al. (2014). Standardizing terms for clinical pharmacogenetic test results. Genet Med, 16(9), 655-663.
+- PharmGKB. https://www.pharmgkb.org/
+</script>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kv=(s,sep)=>{const o={};for(const p of s.split(sep)){const i=p.indexOf('=');if(i>0)o[p.slice(0,i).trim()]=p.slice(i+1).trim();else if(p)o[p.trim()]=true}return o};
+
+/* ---------- newborn screening panel ---------- */
+const KB=[
+['PAH','Phenylketonuria (PKU)','AR','Blood phenylalanine'],
+['ACADM','MCAD deficiency','AR','Acylcarnitines (C8)'],
+['ACADVL','VLCAD deficiency','AR','Acylcarnitines (C14:1)'],
+['GALT','Classic galactosemia','AR','GALT enzyme activity'],
+['BTD','Biotinidase deficiency','AR','Serum biotinidase activity'],
+['CFTR','Cystic fibrosis','AR','IRT, then sweat chloride'],
+['HBB','Sickle cell disease / β-thalassemia','AR','Hb HPLC or electrophoresis'],
+['HBA1/HBA2','α-thalassemia','AR','Hb HPLC, gap-PCR / MLPA',{what:'α-globin gene deletions (−α3.7, −−SEA and others)',why:'α-thalassemia is mostly caused by deletions in a duplicated region. Short-read variant calling cannot count gene copies.',next:'Gap-PCR or MLPA; Hb Bart’s on the screen'}],
+['GAA','Pompe disease','AR','GAA enzyme activity'],
+['IDUA','MPS I','AR','IDUA enzyme activity'],
+['ABCD1','X-linked adrenoleukodystrophy','XL','C26:0-lysophosphatidylcholine'],
+['IL2RG','X-linked SCID','XL','TREC assay, lymphocyte subsets'],
+['ADA','ADA-SCID','AR','TREC, ADA activity'],
+['G6PD','G6PD deficiency','XL','G6PD enzyme activity'],
+['SMN1','Spinal muscular atrophy','AR','SMN1 exon 7 copy number (qPCR / MLPA)',{what:'SMN1 exon 7 deletion (causes ≈95% of SMA)',why:'SMN2 is nearly identical to SMN1, so reads map ambiguously and copy number is not called',next:'SMN1 qPCR or MLPA, with SMN2 copy number'}],
+['CYP21A2','Congenital adrenal hyperplasia','AR','17-OHP, then CYP21A2 long-range PCR',{what:'CYP21A2 deletions, gene conversions and chimeras',why:'The pseudogene CYP21A1P is ~98% identical. Most disease alleles come from it and are invisible to short reads.',next:'17-OHP (second-tier LC-MS/MS); long-range PCR or long-read sequencing'}],
+['MMUT','Methylmalonic acidemia','AR','Acylcarnitines (C3), urine organic acids'],
+['IVD','Isovaleric acidemia','AR','Acylcarnitines (C5)'],
+['GCDH','Glutaric acidemia type I','AR','Acylcarnitines (C5DC)'],
+['SLC22A5','Carnitine uptake defect','AR','Free carnitine (C0)'],
+['FAH','Tyrosinemia type I','AR','Succinylacetone'],
+['TSHR','Congenital hypothyroidism','AR','TSH / free T4',null,'Most congenital hypothyroidism is not inherited through one gene, so a clean TSHR result does not exclude it']
+].map(a=>({g:a[0],cond:a[1],inh:a[2],test:a[3],lim:a[4]||null,neg:a[5]||null}));
+const NST={pos:['Positive genotype','s-pos','can'],car:['Carrier','s-car','can'],nf:['No finding','s-nf','can'],phase:['Phase unknown','s-phase','cant'],unc:['Uncertain','s-unc','cant'],na:['Not assessable','s-na','na']};
+
+function parseVCF(txt){const meta={},cov={},recs=[];let sample='';
+ for(const l of txt.split(/\r?\n/)){if(!l)continue;
+  if(l.startsWith('##')){let m=l.match(/^##PANEL_COVERAGE=<(.*)>$/);if(m){const o=kv(m[1],',');if(o.Gene)cov[o.Gene]={mean:+o.MeanDP,p20:+o.Pct20x}}
+   m=l.match(/^##SAMPLE_META=<(.*)>$/);if(m)Object.assign(meta,kv(m[1],','));continue}
+  if(l.startsWith('#')){sample=l.split('\t')[9]||'';continue}
+  const f=l.split('\t');if(f.length<8)continue;
+  const info=kv(f[7],';'),fm=(f[8]||'').split(':'),vl=(f[9]||'').split(':'),s={};fm.forEach((k,i)=>s[k]=vl[i]);
+  recs.push({chr:f[0],pos:f[1],filter:f[6],gene:info.GENE||info.SYMBOL||info.Gene||'',c:info.HGVSc||'',p:info.HGVSp&&info.HGVSp!=='.'?info.HGVSp:'',sig:String(info.CLNSIG||info.ACMG||'not classified').replace(/_/g,' '),af:info.GNOMAD_AF,note:String(info.NOTE||'').replace(/_/g,' '),gt:s.GT||'',dp:parseFloat(s.DP),gq:parseFloat(s.GQ),ad:(s.AD||'').split(',').map(Number)})}
+ return{meta,cov,recs,sample:meta.ID||sample||'unnamed sample'}}
+const lab=v=>v.gene+' '+(v.c||v.chr+':'+v.pos)+(v.p?' ('+v.p+')':'');
+function qc(v,male,t){const al=v.gt.split(/[\/|]/),x=/^(chr)?X$/i.test(v.chr),fails=[],flags=[];
+ if(v.filter&&v.filter!=='PASS'&&v.filter!=='.')fails.push('FILTER '+v.filter);
+ if(!(v.dp>=t.dp))fails.push('depth '+(isNaN(v.dp)?'missing':v.dp)+' < '+t.dp);
+ if(!(v.gq>=t.gq))fails.push('quality '+(isNaN(v.gq)?'missing':v.gq)+' < '+t.gq);
+ const het=al.length===2&&al[0]!==al[1],hom=al.length===2&&al[0]===al[1]&&al[0]!=='0'&&al[0]!=='.';
+ const hemi=(al.length===1&&al[0]!=='0'&&al[0]!=='.')||(x&&male&&hom);
+ const ab=het&&v.ad.length>1&&(v.ad[0]+v.ad[1])>0?v.ad[1]/(v.ad[0]+v.ad[1]):null;
+ if(ab!==null&&(ab<.25||ab>.75))flags.push('allele balance '+ab.toFixed(2));
+ if(x&&male&&het)flags.push('heterozygous call on a boy’s X chromosome');
+ const s=v.sig.toLowerCase(),cls=/conflict|uncertain/.test(s)?'vus':/benign/.test(s)?'ben':/pathogenic/.test(s)?'plp':'vus';
+ return{...v,cls,fails,flags,het,hom,hemi,zyg:hemi?'hemizygous':hom?'homozygous':het?'heterozygous':'genotype '+v.gt,ok:!fails.length&&!flags.length}}
+function triageNBS(k,vs,cov,male,t){const can=[],no=[],c=cov[k.g],covOk=!!c&&c.p20>=t.cov,add=(type,what,why,next)=>no.push({type,what,why,next});
+ const q=vs.map(v=>qc(v,male,t));
+ const plp=q.filter(v=>v.cls==='plp'&&v.ok),bad=q.filter(v=>v.cls!=='ben'&&!v.ok),vus=q.filter(v=>v.cls==='vus'&&v.ok);
+ const XL=k.inh==='XL',AR=k.inh==='AR';let st='nf';
+ if((XL&&male&&plp.some(v=>v.hemi))||(!(XL&&male)&&plp.some(v=>v.hom)))st='pos';
+ else if(AR&&plp.filter(v=>v.het).length>=2)st='phase';
+ else if(bad.length||vus.length||(plp.length&&!AR&&!XL))st='unc';
+ else if(plp.length)st='car';
+ else if(k.lim||!covOk)st='na';
+ for(const v of plp)can.push(lab(v)+': '+v.zyg+', '+v.sig+', passes quality checks (depth '+v.dp+', quality '+v.gq+')');
+ if(st==='pos'){can.push('Genotype consistent with '+k.cond);add('Genotype ≠ phenotype','How severe it is, and whether the baby is affected now','A genotype predicts risk; it does not measure the metabolite or enzyme',k.test)}
+ if(st==='phase')add('Phase unknown','Whether the two '+k.g+' variants are on different copies','Short-read data are unphased. Different copies (in trans) means affected; the same copy (in cis) means carrier only.','Parental testing or long-read phasing; '+k.test);
+ if(st==='car')add('Second variant not excluded','Whether a second '+k.g+' variant is present','Deep intronic, regulatory and exon-deletion variants are outside what the panel detects',k.test+' to rule out disease');
+ if(XL&&!male&&plp.some(v=>v.het))add('Genotype ≠ phenotype','Whether a carrier girl has symptoms','X-inactivation is not measured',k.test);
+ if(k.inh==='?')add('Not in panel definition','How to read zygosity for '+k.g,'Gene is not in the panel table, so inheritance is unknown','Add the gene to the panel table');
+ for(const v of bad)add('Failed quality check','Whether '+lab(v)+' is real',[...v.fails,...v.flags].join('; '),v.flags.some(f=>f.includes('X chromosome'))?'Check sample identity and sex, repeat extraction; '+k.test:'Confirm with Sanger sequencing or a repeat sample');
+ for(const v of vus)add('Uncertain variant','What '+lab(v)+' means clinically',v.sig+(v.af?', population frequency '+v.af:''),k.test+'; family testing; reclassification review');
+ for(const v of q)if(v.note&&v.cls!=='ben')add('Genotype ≠ phenotype','What '+lab(v)+' means for this baby',v.note,k.test);
+ if(k.lim)add('Method cannot see it',k.lim.what,k.lim.why,k.lim.next);
+ if(!k.lim&&!covOk)add('Low coverage',c?'Variants in the '+(100-c.p20).toFixed(1)+'% of '+k.g+' read below 20×':'Anything in '+k.g+' (no coverage data)',c?c.p20+'% of the gene read at ≥20×, below the '+t.cov+'% threshold':'Without coverage, "no variant" cannot be told apart from "no data"','Fill-in Sanger or recapture; '+k.test);
+ if(st==='nf'){can.push('No reportable variant; '+c.p20+'% of the gene read at ≥20×'+(c.mean?' (mean '+c.mean+'×)':''));if(k.neg)add('Genotype ≠ phenotype','Whether '+k.cond.toLowerCase()+' is excluded',k.neg,k.test)}
+ return{sec:'nbs',g:k.g,about:k.cond,inh:k.inh,test:k.test,v:st,label:NST[st][0],sw:NST[st][1],bucket:NST[st][2],can,no,q,c,lim:!!k.lim}}
+
+/* ---------- ClawBio PharmGx report ---------- */
+const DV={ok:['Stands','s-ok','p-ok'],over:['Overstated','s-over','p-over'],disp:['Disputed','s-disp','p-disp'],cant:['Cannot conclude','s-unc','p-cant'],nog:['Weak evidence','s-nog','p-nog'],na:['Not assessable','s-na','p-na']};
+const PST={ok:['Call stands','s-ok','can'],disp:['Call disputed','s-disp','cant'],cant:['Indeterminate','s-unc','cant'],na:['Not tested','s-na','na']};
+const DORDER=['over','disp','cant','nog','na','ok'];
+const AS2D6={'*1':1,'*2':1,'*35':1,'*9':.5,'*10':.25,'*17':.5,'*29':.5,'*41':.5,'*3':0,'*4':0,'*5':0,'*6':0},AS2C9={'*1':1,'*2':.5,'*5':.5,'*8':.5,'*11':.5,'*3':0,'*6':0};
+const REFALT={rs4244285:'GA',rs4986893:'GA',rs12248560:'CT',rs1799853:'CT',rs1057910:'AC',rs3892097:'CT',rs16947:'GA',rs28371725:'CT',rs3918290:'CT',rs67376798:'TA',rs1801133:'GA',rs1801131:'TG',rs116855232:'CT',rs4149056:'TC',rs1800460:'CT',rs4148323:'GA',rs9923231:'CT',rs3745274:'GT',rs2069514:'GA',rs762551:'CA'};
+const NOT_ON_PANEL=[['MT-RNR1','Gentamicin','m.1555A>G: permanent hearing loss after a single dose. Gentamicin is one of the most used drugs in neonatal intensive care'],['MT-RNR1','Amikacin','m.1555A>G: permanent hearing loss'],['G6PD','Rasburicase','G6PD deficiency: haemolysis'],['HLA-B','Abacavir','HLA-B*57:01: abacavir hypersensitivity'],['HLA-B','Allopurinol','HLA-B*58:01: severe skin reactions'],['HLA-A','Carbamazepine','HLA-A*31:01 / HLA-B*15:02: severe skin reactions']];
+const NO_GUIDE={Methotrexate:'CPIC has no MTHFR–methotrexate guideline, and the MTHFR call itself is contradictory',Methadone:'The CPIC opioid guideline found too little evidence to dose methadone by CYP2B6',Naproxen:'Naproxen is not covered by the CPIC NSAID guideline',Haloperidol:'No CPIC guideline. DPWG advises changes only for poor or ultrarapid metabolizers',Risperidone:'No CPIC guideline. DPWG advises changes only for poor or ultrarapid metabolizers'};
+const NSAID=['Celecoxib','Flurbiprofen','Ibuprofen','Meloxicam','Piroxicam','Lornoxicam','Tenoxicam'];
+const NEXT={CYP2D6:'Clinical CYP2D6 genotyping with copy-number analysis',CYP2C19:'Clinical CYP2C19 genotyping (by CPIC convention *2 + *17 is read as *2/*17, Intermediate)',DPYD:'Full DPYD panel (*2A, *13, c.2846A>T, HapB3) before 5-FU or capecitabine',TPMT:'TPMT genotype including *2, plus enzyme activity, before thiopurines',NUDT15:'Clinical NUDT15 genotyping (*2, *3)',UGT1A1:'UGT1A1 TA-repeat (*28) fragment analysis',MTHFR:'Re-run the call; MTHFR testing is not clinically recommended','HLA-B':'HLA-B typing before the drug','HLA-A':'HLA-A*31:01 typing before carbamazepine',G6PD:'G6PD enzyme activity','MT-RNR1':'Rapid MT-RNR1 m.1555A>G genotyping before aminoglycosides'};
+function sec(t,h){const i=t.indexOf('\n## '+h);if(i<0)return'';const r=t.slice(i+4+h.length);const j=r.search(/\n## /);return j<0?r:r.slice(0,j)}
+function table(s){const L=s.split(/\r?\n/).filter(l=>/^\s*\|/.test(l));if(L.length<3)return[];const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim().replace(/\\\*/g,'*'));const h=cells(L[0]);return L.slice(2).map(l=>{const c=cells(l),o={};h.forEach((k,i)=>o[k]=c[i]||'');return o})}
+function field(t,n){const m=t.match(new RegExp('\\*\\*'+n+'\\*\\*:\\s*(.+)'));return m?m[1].replace(/`/g,'').trim():''}
+function dip(d){const m=String(d).match(/(\*\w+)\s*\/\s*(\*\w+)/);return m?[m[1],m[2]]:null}
+function analysePGX(t){
+ const genes=table(sec(t,'Gene Profiles')),vars=table(sec(t,'Detected Variants')),drugs=table(sec(t,'Complete Drug Recommendations')),notA=table(sec(t,'Genes Not Assessed by This Panel'));
+ const G=genes.map(r=>{const g=r.Gene,d=r.Diplotype||'',p=r.Phenotype||'',o={g,full:r['Full Name']||'',dip:d,phen:p,v:'ok',can:[],no:[],drugs:[]},next=NEXT[g]||'Clinical-grade genotyping',add=(type,what,why)=>o.no.push({type,what,why,next});
+  if(/not assessed/i.test(d)){o.v='na';add('Not tested','Any '+g+' result','This gene is not on the SNP panel')}
+  else if(/indeterminate/i.test(p)){o.v='cant';const why=(p.match(/\((.*)\)/)||[,p])[1];add(/phase/i.test(why)?'Phase unknown':'Not tested',g+' metabolizer status',why.charAt(0).toUpperCase()+why.slice(1))}
+  if(g==='CYP2D6'||g==='CYP2C9'){const a=dip(d),T=g==='CYP2D6'?AS2D6:AS2C9;if(a&&a.every(x=>x in T)){const as=T[a[0]]+T[a[1]];
+    const cp=g==='CYP2D6'?(as===0?'Poor':as<=1?'Intermediate':as<=2.25?'Normal':'Ultrarapid'):(as>=2?'Normal':as>=1?'Intermediate':'Poor');o.as=as;o.cpic=cp;
+    if(!new RegExp(cp,'i').test(p)){o.v='disp';add('Report conflict','Whether '+g+' is '+p.replace(/ Metabolizer/i,'').toLowerCase()+' or '+cp.toLowerCase(),'Activity score '+d+' = '+a.map(x=>T[x]).join(' + ')+' = '+as+'. Current CPIC ranges read '+as+' as '+cp+' Metabolizer; the report says '+p+'.')}
+    else o.can.push(d+' gives activity score '+as+': '+cp+' Metabolizer, matching the report')}}
+  if(g==='CYP2D6'&&o.v!=='na'){o.can.push('One reduced-function (*41) and one normal-function allele: not a poor metabolizer unless a deletion is hidden');add('Method cannot see it','CYP2D6 deletion, duplication or hybrid alleles','Copy number cannot be read from chip data')}
+  if(g==='CYP2C9'&&o.v!=='na')add('Not tested','CYP2C9 *5, *6, *8, *11','These alleles (mostly in African ancestry) are not on the panel and would lower the activity score');
+  if(g==='CYP3A5'&&/\*3\/\*3/.test(d))o.can.push('*3/*3: non-expressor (the untested *6/*7 are also non-functional, so this holds)');
+  if(g==='MTHFR'){const a=(d.match(/677\s*([ACGT]{2})/)||[])[1],b=(p.match(/677\s*([ACGT]{2})/)||[])[1];if(a&&b&&a!==b){o.v='disp';add('Report conflict','MTHFR 677 genotype','The diplotype says 677'+a+' but the phenotype says 677'+b+'. rs1801133 '+((vars.find(v=>v.rsID==='rs1801133')||{}).Genotype||'?')+' is 677CC, so reduced activity is not supported.')}}
+  if(g==='CYP2C19'&&/\*2/.test(p)&&/\*17/.test(p))o.can.push('Most likely *2/*17, which CPIC reads as Intermediate Metabolizer');
+  if(o.v==='ok'&&!o.can.length)o.can.push(d+': '+p+', consistent with the listed genotypes');
+  return o});
+ const gm=Object.fromEntries(G.map(g=>[g.g,g])),c9=gm.CYP2C9;
+ const D=drugs.map(r=>{const d=r.Drug,gs=(r.Gene||'').split('+').map(s=>s.trim()),s=(r.Status||'').toUpperCase(),gg=gs.map(x=>gm[x]).filter(Boolean);let v='ok',why='Agrees with the gene call and the direction of CPIC advice';
+  if(NO_GUIDE[d]&&s!=='STANDARD'){v='nog';why=NO_GUIDE[d]}
+  else if(d==='Warfarin'&&/AVOID/.test(s)){v='over';why='CPIC recommends a lower, genotype-based dose, not avoidance. VKORC1 '+((gm.VKORC1||{}).dip||'')+' with CYP2C9 '+(c9?c9.dip:'')+' points to a reduced dose.'}
+  else if(NSAID.includes(d)&&c9&&c9.as===1.5&&s!=='STANDARD'){v='over';why='CPIC: CYP2C9 activity score 1.5 means starting at the usual dose. Caution applies from score 1.'}
+  else if(d==='Phenytoin'){v='cant';why='The CYP2C9 part stands, but HLA-B*15:02 (severe skin reactions) is not tested, and CPIC uses both genes'}
+  else if(/INDETERMINATE/.test(s)){v='cant';why=gg.map(x=>x.g+': '+(x.no[0]?x.no[0].why:x.phen)).join('; ')+(gg.some(x=>/DPYD|TPMT|NUDT15/.test(x.g))?'. High stakes: severe toxicity if a no-function allele is missed.':'')}
+  else if(gg.some(x=>x.v==='disp')&&s!=='STANDARD'){v='disp';why='Rests on the disputed '+gg.filter(x=>x.v==='disp').map(x=>x.g).join(', ')+' call. Under current CPIC scoring usual dosing applies.'}
+  for(const x of gg)x.drugs.push({d,v});return{d,brand:r.Brand,gs,s,v,why}});
+ for(const [g,d,why] of NOT_ON_PANEL){let x=gm[g];if(!x){x={g,full:'',dip:'Not assessed',phen:'Not in panel',v:'na',can:[],no:[{type:'Not tested',what:'Any '+g+' result',why:'Not on the SNP panel',next:NEXT[g]||'Targeted testing'}],drugs:[]};G.push(x);gm[g]=x}
+  if(!D.some(r=>r.d===d)){D.push({d,brand:'',gs:[g],s:'not in report',v:'na',why:why+'. Not tested.',extra:1});x.drugs.push({d,v:'na'})}}
+ const C=[],hS=field(t,'Pharmacogenomic SNPs found'),hG=+field(t,'Genes profiled'),hD=+field(t,'Drugs assessed'),meth=sec(t,'Methods'),mv=meth.match(/(\d+)\s+pharmacogenomic variants across\s+(\d+)\s+genes/i),md=meth.match(/(\d+)\s+drugs/i),pn=(hS.match(/\/(\d+)/)||[])[1],rep=D.filter(x=>!x.extra);
+ if(mv&&pn)C.push([+mv[1]===+pn,'ClawBio panel size: header '+pn+' variants, Methods '+mv[1]]);
+ if(mv&&hG)C.push([+mv[2]===hG,'ClawBio genes: header '+hG+', Methods '+mv[2]]);
+ if(md&&hD)C.push([+md[1]===hD,'ClawBio drugs: header '+hD+', Methods '+md[1]+', table '+rep.length]);
+ const both=notA.map(r=>r.Gene).filter(g=>genes.some(x=>x.Gene===g&&!/not assessed/i.test(x.Diplotype)));
+ C.push([!both.length,both.length?both.join(', ')+' is listed as "not assessed" yet has a genotype and drug advice':'No gene is both assessed and not assessed']);
+ if(G.some(g=>g.g==='MTHFR'&&g.v==='disp'))C.push([false,'MTHFR phenotype text contradicts its own diplotype']);
+ const zero=vars.filter(r=>{const ra=REFALT[r.rsID],gt=(r.Genotype||'').toUpperCase();return ra&&gt.length===2&&[...gt].every(c=>c===ra[0])});
+ C.push([!zero.length,zero.length?'"Detected Variants" lists '+zero.length+' of '+vars.length+' rows with no copy of the named allele (e.g. '+zero.slice(0,2).map(r=>r.Gene+' '+r['Star Allele']+' '+r.Genotype).join(', ')+')':'Every listed variant is carried']);
+ return{G,D,C,id:field(t,'Input'),fmt:field(t,'Format detected'),snps:field(t,'Total SNPs in file')}}
+
+/* ---------- combine ---------- */
+let NB=null,PG=null,nbName='',pgName='',sel=null,filt=null,df=null,ALL=null;
+const T=()=>({cov:+$('tCov').value,dp:+$('tDp').value,gq:+$('tGq').value});
+function build(){const t=T(),items=[],sample=[];let male=false;
+ if(NB){male=/^m/i.test(NB.meta.ReportedSex||'');const known=new Set(KB.map(k=>k.g)),extra=[...new Set(NB.recs.map(r=>r.gene).filter(g=>g&&!known.has(g)))].map(g=>({g,cond:'Not in panel definition',inh:'?',test:'Clinical review'}));
+  for(const k of [...KB,...extra])items.push(triageNBS(k,NB.recs.filter(r=>r.gene===k.g),NB.cov,male,t))}
+ if(PG)for(const g of PG.G)items.push({sec:'pgx',g:g.g,about:g.full||'Not on the panel',call:g.dip+' → '+g.phen,v:g.v,label:PST[g.v][0],sw:PST[g.v][1],bucket:PST[g.v][2],can:g.can,no:g.no,drugs:g.drugs,as:g.as,cpic:g.cpic});
+ const S=(type,what,why,next)=>sample.push({type,what,why,next});
+ if(NB){const xhet=items.some(i=>i.q&&i.q.some(v=>v.flags.some(f=>f.includes('X chromosome')))),cont=parseFloat(NB.meta.Contamination);
+  S(xhet?'Failed quality check':'Not tested','The baby’s genetic sex',xhet?'A heterozygous X call in a reported boy: sex mismatch, XXY, contamination or artefact cannot be told apart':'A panel has too few X markers to check sex; reported sex is used for X-linked genes','Sex check (X/Y markers) or karyotype');
+  if(isNaN(cont)||cont>.02)S('Failed quality check','Sample purity',isNaN(cont)?'Contamination not reported':'Contamination '+(cont*100).toFixed(1)+'% (limit 2%)','Re-extract or recollect');
+  S('Method cannot see it','Deletions, duplications, repeat expansions, low-level mosaicism','Not called by this pipeline','CNV-aware analysis or MLPA where relevant');
+  S('Not tested','Conditions outside the '+items.filter(i=>i.sec==='nbs').length+' screening genes','Not on the panel','Standard newborn blood-spot biochemistry')}
+ if(NB&&PG){const a=NB.sample,b=PG.id;if(!String(b).includes(a))S('Report conflict','Whether both files belong to the same baby','The VCF is sample '+a+' and the ClawBio report is input '+b+'. Results from different people must not be combined','Match sample IDs, or re-run ClawBio on this baby’s data')}
+ if(PG){S('Genotype ≠ phenotype','How this baby will handle drugs in the first weeks','Liver enzymes (CYP2D6, CYP2C9, CYP2C19) are still maturing. Genotype predicts the adult pattern, not the neonatal one','Neonatal dosing references and drug-level monitoring');
+  S('Not tested','Codeine/tramadol risk through breast milk','Depends on the mother’s CYP2D6, not the baby’s','Maternal CYP2D6 testing if relevant')}
+ const order={cant:0,na:1,can:2};items.sort((a,b)=>(a.sec===b.sec?0:a.sec==='nbs'?-1:1)||order[a.bucket]-order[b.bucket]||(a.v==='pos'?-1:b.v==='pos'?1:0));
+ return{items,sample,t}}
+
+function render(){ALL=build();const{items,sample,t}=ALL,b=k=>items.filter(i=>i.bucket===k),nb=items.filter(i=>i.sec==='nbs'),pg=items.filter(i=>i.sec==='pgx');
+ $('oCov').textContent=t.cov+'%';$('oDp').textContent=t.dp;$('oGq').textContent=t.gq;
+ const id=NB?NB.sample:(PG?PG.id:'no sample');
+ $('meta').textContent='Sample '+id+(NB?' · '+(NB.meta.SampleType||'')+' · reported sex '+(NB.meta.ReportedSex||'not stated'):'');
+ const cant=b('cant').length+b('na').length;
+ $('headline').textContent=items.length?cant+' of '+items.length+' gene results cannot be concluded for '+id:'Load a file to begin';
+ const names=(arr)=>arr.map(i=>i.g+(i.v==='pos'||i.v==='phase'||i.v==='disp'?' ('+i.label.toLowerCase()+')':'')).join(', ');
+ const S=[];
+ if(nb.length){const pos=nb.filter(i=>i.v==='pos'),car=nb.filter(i=>i.v==='car');
+  S.push(`<b>Screening genes (${nb.length})</b>. ${pos.length?'Positive genotype: '+esc(pos.map(i=>i.g+' – '+i.about).join('; '))+'. ':''}${car.length?'Carrier: '+esc(car.map(i=>i.g).join(', '))+'. ':''}${nb.filter(i=>i.v==='nf').length} with no finding.`);
+  S.push(`<b>Cannot conclude</b>: ${esc(names(nb.filter(i=>i.bucket==='cant')))||'none'}. <b>Not assessable</b>: ${esc(names(nb.filter(i=>i.bucket==='na')))||'none'}.`)}
+ if(pg.length)S.push(`<b>Medication genes (${pg.length})</b>. ${pg.filter(i=>i.bucket==='can').length} calls stand; cannot conclude ${esc(names(pg.filter(i=>i.bucket==='cant')))||'none'}; not tested ${esc(pg.filter(i=>i.bucket==='na').map(i=>i.g).join(', '))||'none'}.`);
+ $('say').innerHTML=S.map(s=>`<div>${s}</div>`).join('');
+ const tot=Math.max(1,items.length),seg=[['can',b('can').length],['cant',b('cant').length],['na',b('na').length]];
+ $('meter').innerHTML=seg.filter(s=>s[1]).map(s=>`<span class="m-${s[0]}" style="width:${s[1]/tot*100}%">${s[1]}</span>`).join('');
+ $('meter').setAttribute('aria-label',seg.map(s=>s[1]+' '+s[0]).join(', '));
+ const reg=[...items.flatMap(i=>i.no.map(n=>({g:i.g,...n}))),...sample.map(n=>({g:'Whole sample',...n}))];
+ const types={};for(const r of reg)types[r.type]=(types[r.type]||0)+1;const tl=Object.entries(types).sort((a,b)=>b[1]-a[1]),tm=Math.max(1,...tl.map(x=>x[1]));
+ $('why').innerHTML=tl.map(([k,n])=>`<span>${esc(k)}</span><i style="width:${n/tm*100}%"></i><span class="n">${n}</span>`).join('');
+ const sel_=[['all','All '+items.length,null],['can','Can conclude '+b('can').length,'s-ok'],['cant','Cannot conclude '+b('cant').length,'s-unc'],['na','Could not be assessed '+b('na').length,'s-na']];
+ $('chips').innerHTML=sel_.map(c=>`<button class="chip" data-f="${c[0]}" aria-pressed="${(filt||'all')===c[0]}">${c[2]?`<span class="sw ${c[2]}"></span>`:''}${c[1]}</button>`).join('');
+ const vis=items.filter(i=>!filt||i.bucket===filt);if(!sel||!items.some(i=>i.g+i.sec===sel))sel=items.length?items[0].g+items[0].sec:null;
+ const row=i=>{let ev;if(i.sec==='nbs'){const p=i.c?i.c.p20:null,w=p==null?0:Math.max(0,(p-50)*2),low=p==null||p<t.cov||i.lim;ev=`<span class="cv"><i class="${low?'low':''}" style="width:${w}%"></i><em style="left:calc(${(t.cov-50)*2}% - 1px)"></em></span><span class="ev">${p==null?'no coverage data':p+'% read ≥20×'}${i.lim?' · method limit':''} · ${i.q.length} variant${i.q.length===1?'':'s'}</span>`}else ev=`<span class="ev" style="white-space:normal">${esc(i.call)}</span>`;
+  return `<div class="row" role="option" tabindex="0" data-k="${esc(i.g+i.sec)}" aria-selected="${i.g+i.sec===sel}"><span class="g">${esc(i.g)}</span><span class="about">${esc(i.about)}</span><span class="evw">${ev}</span><span class="stc st"><span class="sw ${i.sw}"></span>${esc(i.label)}</span></div>`};
+ const grp=(sec,title,sub)=>{const r=vis.filter(i=>i.sec===sec);return r.length?`<div class="grp">${title}<span>${sub}</span></div>`+r.map(row).join(''):''};
+ $('board').innerHTML=(grp('nbs','Newborn screening genes','Coverage bar from 50% to 100%; red tick = threshold')+grp('pgx','Medication safety genes (ClawBio PharmGx)','Report call: diplotype → phenotype'))||'<p class="mut">Nothing to show.</p>';
+ const i=items.find(x=>x.g+x.sec===sel);
+ $('det').innerHTML=!i?'<p class="mut">Select a gene.</p>':`<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${esc(i.g)}</h3><span class="st"><span class="sw ${i.sw}"></span>${esc(i.label)}</span></div><p class="mut sm">${esc(i.about)}${i.sec==='nbs'?' · '+(i.inh==='AR'?'autosomal recessive':i.inh==='XL'?'X-linked':'inheritance unknown')+' · confirm with '+esc(i.test):' · report: '+esc(i.call)+(i.as!=null?' · activity score '+i.as+' (CPIC: '+esc(i.cpic)+')':'')}</p>`+
+  `<h4>What we can say</h4>${i.can.length?'<ul>'+i.can.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>':'<p class="sm">Nothing definitive from this data.</p>'}`+
+  `<h4>What we cannot conclude</h4>${i.no.length?i.no.map(n=>`<div class="cc"><span class="tag">${esc(n.type)}</span><b>${esc(n.what)}</b><span>${esc(n.why)}</span><i>Next: ${esc(n.next)}</i></div>`).join(''):'<p class="sm">No gene-specific open questions.</p>'}`+
+  (i.q&&i.q.length?`<h4>Variant calls</h4><div class="scroll"><table><thead><tr><th>Variant</th><th>GT</th><th class="n">DP</th><th class="n">GQ</th><th>Class</th></tr></thead><tbody>${i.q.map(v=>`<tr><td>${esc(v.c||v.pos)}<br><span class="mut sm">${esc(v.p)}</span></td><td>${esc(v.gt)}</td><td class="n">${isNaN(v.dp)?'–':v.dp}</td><td class="n">${isNaN(v.gq)?'–':v.gq}</td><td>${esc(v.sig)}${v.ok?'':'<br><span class="err sm">QC fail</span>'}</td></tr>`).join('')}</tbody></table></div>`:'')+
+  (i.drugs&&i.drugs.length?`<h4>Drugs (${i.drugs.length})</h4><div class="pills">${i.drugs.map(x=>`<span class="pill ${DV[x.v][2]}">${esc(x.d)} · ${DV[x.v][0]}</span>`).join('')}</div>`:'');
+ $('regsub').textContent=reg.length+' open questions: '+items.filter(i=>i.no.length).length+' genes plus '+sample.length+' whole-sample items. Each has a reason and a next step.';
+ $('reg').tBodies[0].innerHTML=reg.map(r=>`<tr><td data-l="Gene"><b>${esc(r.g)}</b></td><td data-l="Reason"><span class="tag">${esc(r.type)}</span></td><td data-l="Cannot conclude">${esc(r.what)}</td><td data-l="Why" class="mut">${esc(r.why)}</td><td data-l="Next step">${esc(r.next)}</td></tr>`).join('');
+ $('drugcol').hidden=!PG;
+ const checks=[];if(NB){const cov=items.filter(i=>i.c),ok=cov.filter(i=>i.c.p20>=t.cov&&!i.lim);checks.push([ok.length===cov.length,'Newborn panel: '+ok.length+' of '+nb.length+' genes meet '+t.cov+'% coverage at ≥20×']);const q=nb.flatMap(i=>i.q);checks.push([q.every(v=>v.ok),'Newborn panel: '+q.filter(v=>v.ok).length+' of '+q.length+' variant calls pass quality checks'])}
+ if(PG){checks.push(...PG.C);const rep=PG.D.filter(x=>!x.extra),n=k=>rep.filter(x=>x.v===k).length;
+  $('dsub').textContent=(rep.length-n('ok'))+' of '+rep.length+' drug calls in the report cannot be taken at face value. Also listed: '+PG.D.filter(x=>x.extra).length+' common drugs whose safety gene is not on the panel, including gentamicin in neonatal care.';
+  $('dchips').innerHTML=`<button class="chip" data-f="" aria-pressed="${!df}">All ${PG.D.length}</button>`+DORDER.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${df===k}"><span class="sw ${DV[k][1]}"></span>${DV[k][0]} ${PG.D.filter(x=>x.v===k).length}</button>`).join('');
+  $('drugs').tBodies[0].innerHTML=PG.D.filter(x=>!df||x.v===df).sort((a,b)=>DORDER.indexOf(a.v)-DORDER.indexOf(b.v)||a.d.localeCompare(b.d)).map(x=>`<tr><td data-l="Drug"><b>${esc(x.d)}</b></td><td data-l="Gene">${esc(x.gs.join(' + '))}</td><td data-l="Report">${esc(x.s.toLowerCase())}</td><td data-l="Audit"><span class="st"><span class="sw ${DV[x.v][1]}"></span>${DV[x.v][0]}</span></td><td data-l="Why" class="mut">${esc(x.why)}</td></tr>`).join('')}
+ if(NB&&PG)checks.push([String(PG.id).includes(NB.sample),'Sample match: VCF '+NB.sample+' vs ClawBio input '+PG.id]);
+ $('checks').innerHTML=checks.map(c=>`<div class="chk"><b class="${c[0]?'good':'bad'}">${c[0]?'✓':'✗'}</b><span>${esc(c[1])}</span></div>`).join('');
+ $('srcs').innerHTML=`<span>Screening genes: ${NB?esc(nbName):'none loaded'}</span><span>Medication genes: ${PG?esc(pgName):'none loaded'}</span>`;
+ window._reg=reg;summary(items,sample,t)}
+
+/* ---------- end summary ---------- */
+function summary(items,sample,t){const nb=items.filter(i=>i.sec==='nbs'),pg=items.filter(i=>i.sec==='pgx'),B=k=>items.filter(i=>i.bucket===k);
+ const id=NB?NB.sample:(PG?PG.id:'—'),d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const S=[];const sec_=(h,lines)=>{if(lines.length)S.push([h,lines])};
+ const pos=nb.filter(i=>i.v==='pos'),ph=nb.filter(i=>i.v==='phase'),car=nb.filter(i=>i.v==='car');
+ const bottom=`${B('can').length} of ${items.length} gene results can be concluded, ${B('cant').length} cannot be concluded, and ${B('na').length} could not be assessed.`+(pos.length||ph.length?` Act now on ${[...pos,...ph].map(i=>i.g).join(', ')}.`:' No positive genotype on the screening panel.');
+ sec_('1. Findings to act on',[...pos.map(i=>`${i.g} – ${i.about}: positive genotype. ${i.can[0]?i.can[0]+'.':''} Confirm with: ${i.test}.`),...ph.map(i=>`${i.g} – ${i.about}: possible positive (two variants, phase unknown). Confirm with parental testing and ${i.test}.`)]);
+ sec_('2. Carrier results',car.map(i=>`${i.g} – ${i.about}: one copy. A second hidden variant is not excluded; ${i.test} if clinically indicated.`));
+ sec_('3. Cannot be concluded',items.filter(i=>i.bucket==='cant'&&i.v!=='phase').map(i=>`${i.g} (${i.label.toLowerCase()}): ${i.no.filter(n=>n.type!=='Genotype ≠ phenotype').map(n=>n.what).join('; ')||i.no.map(n=>n.what).join('; ')}.`));
+ sec_('4. Could not be assessed – do not read as normal',B('na').map(i=>`${i.g}${i.about&&i.about!=='Not on the panel'?' – '+i.about:''}: ${String((i.no[0]||{}).why||'not assessed').replace(/\.$/,'')}.`));
+ if(pg.length&&PG){const rep=PG.D.filter(x=>!x.extra);sec_('5. Medication safety',[...(rep.length?[`${rep.length-rep.filter(x=>x.v==='ok').length} of ${rep.length} drug calls in the medication report cannot be taken at face value.`]:[]),...pg.filter(i=>i.v==='ok').map(i=>`${i.g}: ${i.can[0]||'call stands'}.`),...pg.filter(i=>i.v==='cant').map(i=>`${i.g}: indeterminate – ${String((i.no[0]||{}).why||'').replace(/\.$/,'')}.`),...pg.filter(i=>i.v==='disp').map(i=>`${i.g}: report call disputed – ${(i.no[0]||{}).why||''}`),`Not tested: ${pg.filter(i=>i.v==='na').map(i=>i.g).join(', ')||'none'}.`])}
+ const nx={};for(const i of items)for(const n of i.no)if(n.type!=='Genotype ≠ phenotype'||i.v==='pos'){(nx[n.next]=nx[n.next]||new Set()).add(i.g)}
+ sec_('6. Recommended follow-up tests',Object.entries(nx).map(([k,g])=>`${k} – for ${[...g].join(', ')}`));
+ sec_('7. No finding (risk lowered, not removed)',nb.filter(i=>i.v==='nf').length?[nb.filter(i=>i.v==='nf').map(i=>i.g).join(', ')+'.']:[]);
+ sec_('8. Limits that apply to the whole sample',sample.map(s=>`${s.what}: ${s.why}.`));
+ const kv=[['Sample',id],['Reported sex',NB?(NB.meta.ReportedSex||'not stated'):'—'],['Sample type',NB?(NB.meta.SampleType||'—'):'—'],['Prepared',today],['Screening input',NB?nbName:'none'],['Medication input',PG?pgName:'none'],['Thresholds',`coverage ${t.cov}% at ≥20×, depth ${t.dp}, quality ${t.gq}`]];
+ $('sumdoc').innerHTML=`<h3 style="font-size:22px">Newborn gene triage – summary</h3><div class="kvs">${kv.map(k=>`<span><b>${esc(k[0])}:</b> ${esc(k[1])}</span>`).join('')}</div><div class="bl"><b>Bottom line.</b> ${esc(bottom)}</div>`+
+  S.map(([h,l])=>`<h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+
+  `<p class="sm mut" style="margin-top:18px">Research and teaching use only. Genotype results must be read with the newborn blood-spot screen and clinical findings.</p><div class="sign"><div>Prepared by<span></span></div><div>Reviewed by<span></span></div><div>Date<span></span></div></div>`;
+ window._sum=['NEWBORN GENE TRIAGE – SUMMARY',...kv.map(k=>k[0]+': '+k[1]),'','BOTTOM LINE: '+bottom,...S.flatMap(([h,l])=>['',h.toUpperCase(),...l.map(x=>'- '+x)]),'','Prepared by: ____________   Reviewed by: ____________   Date: ________'].join('\n')}
+
+function loadText(txt,name){if(/##fileformat=VCF/i.test(txt)||/^#CHROM/m.test(txt)){const p=parseVCF(txt);if(!p.recs.length&&!Object.keys(p.cov).length)throw new Error('no VCF records');NB=p;nbName=name}
+ else if(/##\s*Gene Profiles/.test(txt)){PG=analysePGX(txt);pgName=name}else throw new Error('not a VCF or ClawBio report');sel=null;filt=null;df=null;render()}
+const SV=$('simvcf').textContent.trim(),SR=$('report').textContent.trim();$('rawv').textContent=SV;$('rawp').textContent=SR;
+function demo(){NB=parseVCF(SV);nbName='simulated newborn VCF';PG=analysePGX(SR);pgName='ClawBio report (NewBorn Panel Triage2.txt)';sel=null;filt=null;df=null;render()}
+demo();
+
+/* ---------- case entry form ---------- */
+const CLS=['Pathogenic','Likely pathogenic','Uncertain significance','Conflicting classifications','Likely benign','Benign'];
+const ZY=[['het','One copy'],['hom','Two copies'],['hemi','One copy on X (boy)']];
+const opt=(arr,cur)=>arr.map(o=>{const[v,l]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`}).join('');
+const vRow=(v={})=>`<tr><td data-l="Gene"><select class="vg" aria-label="Gene">${opt(KB.map(k=>k.g),v.gene)}</select></td><td data-l="Variant (c.)"><input type="text" class="vc" aria-label="Variant" value="${esc(v.c||'')}" placeholder="c.1222C>T"></td><td data-l="Protein (p.)"><input type="text" class="vp" aria-label="Protein change" value="${esc(v.p||'')}" placeholder="p.Arg408Trp"></td><td data-l="Copies"><select class="vz" aria-label="Copies">${opt(ZY,v.zyg)}</select></td><td data-l="Classification"><select class="vs" aria-label="Classification">${opt(CLS,v.cls)}</select></td><td data-l="Depth"><input type="number" class="vd" aria-label="Read depth" min="0" value="${v.dp??''}" placeholder="80"></td><td data-l="Quality"><input type="number" class="vq" aria-label="Genotype quality" min="0" value="${v.gq??''}" placeholder="99"></td><td data-l="Note"><input type="text" class="vn" aria-label="Note" value="${esc(v.note||'')}"></td><td><button type="button" class="btn rm" aria-label="Remove row">✕</button></td></tr>`;
+const mRow=(m={})=>`<tr><td data-l="Gene"><input type="text" class="mg" aria-label="Medication gene" value="${esc(m.gene||'')}" placeholder="CYP2D6"></td><td data-l="Diplotype"><input type="text" class="md" aria-label="Diplotype" value="${esc(m.dip||'')}" placeholder="*2/*41"></td><td data-l="Phenotype"><input type="text" class="mp" aria-label="Phenotype" value="${esc(m.phen||'')}" placeholder="Intermediate Metabolizer"></td><td><button type="button" class="btn rm" aria-label="Remove row">✕</button></td></tr>`;
+function fillForm(s){$('fId').value=s.id||'';$('fSex').value=s.sex??'M';$('fType').value=s.type||'DBS';$('fCont').value=s.cont??'';
+ $('covgrid').innerHTML=KB.map(k=>`<label for="cv-${esc(k.g)}">${esc(k.g)}<input type="number" id="cv-${esc(k.g)}" data-g="${esc(k.g)}" min="0" max="100" step="0.1" value="${s.cov&&s.cov[k.g]!=null?s.cov[k.g]:''}"></label>`).join('');
+ $('vtab').tBodies[0].innerHTML=(s.vars||[]).map(vRow).join('');$('mtab').tBodies[0].innerHTML=(s.meds||[]).map(mRow).join('');$('fPgx').checked=!!s.pgx}
+function readForm(){const cov={};$('covgrid').querySelectorAll('input').forEach(i=>{if(i.value!=='')cov[i.dataset.g]=+i.value});
+ const vars=[...$('vtab').tBodies[0].rows].map(r=>({gene:r.querySelector('.vg').value,c:r.querySelector('.vc').value.trim(),p:r.querySelector('.vp').value.trim(),zyg:r.querySelector('.vz').value,cls:r.querySelector('.vs').value,dp:r.querySelector('.vd').value,gq:r.querySelector('.vq').value,note:r.querySelector('.vn').value.trim()})).filter(v=>v.c||v.p);
+ const meds=[...$('mtab').tBodies[0].rows].map(r=>({gene:r.querySelector('.mg').value.trim(),dip:r.querySelector('.md').value.trim(),phen:r.querySelector('.mp').value.trim()})).filter(m=>m.gene);
+ return{id:$('fId').value.trim(),sex:$('fSex').value,type:$('fType').value,cont:$('fCont').value,cov,vars,meds,pgx:$('fPgx').checked}}
+function demoState(){const p=parseVCF(SV),cov={};for(const g in p.cov)cov[g]=p.cov[g].p20;
+ return{id:p.sample,sex:p.meta.ReportedSex||'',type:p.meta.SampleType||'DBS',cont:p.meta.Contamination?+(p.meta.Contamination*100).toFixed(2):'',cov,pgx:true,meds:[],
+  vars:p.recs.map(r=>({gene:r.gene,c:r.c,p:r.p,zyg:r.gt==='1'?'hemi':r.gt==='1/1'?'hom':'het',cls:CLS.find(c=>c.toLowerCase()===r.sig.toLowerCase())||(/conflict/i.test(r.sig)?'Conflicting classifications':'Uncertain significance'),dp:isNaN(r.dp)?'':r.dp,gq:isNaN(r.gq)?'':r.gq,note:r.note}))}}
+const clean=s=>String(s).replace(/[\t\r\n;=,<>]/g,' ').trim().replace(/\s+/g,'_');
+const cleanI=s=>String(s).replace(/[\t\r\n;=]/g,' ').trim().replace(/\s+/g,'_');
+function toVCF(s){const L=['##fileformat=VCFv4.2','##source=manual_entry',`##SAMPLE_META=<ID=${clean(s.id)},ReportedSex=${s.sex},Contamination=${s.cont===''?'':(+s.cont/100)},SampleType=${clean(s.type)}>`];
+ for(const g in s.cov)L.push(`##PANEL_COVERAGE=<Gene=${g},MeanDP=,Pct20x=${s.cov[g]}>`);
+ L.push('#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t'+clean(s.id));
+ for(const v of s.vars){const k=KB.find(x=>x.g===v.gene),dp=v.dp===''?NaN:+v.dp,gt=v.zyg==='het'?'0/1':v.zyg==='hom'?'1/1':'1',ad=isNaN(dp)?'.':v.zyg==='het'?Math.ceil(dp/2)+','+Math.floor(dp/2):'0,'+dp;
+  L.push([k&&k.inh==='XL'?'chrX':'chr1','.','.','N','N','.','PASS',`GENE=${v.gene};HGVSc=${cleanI(v.c)||'.'};HGVSp=${cleanI(v.p)||'.'};CLNSIG=${cleanI(v.cls)}${v.note?';NOTE='+cleanI(v.note):''}`,'GT:DP:GQ:AD',[gt,isNaN(dp)?'.':dp,v.gq===''?'.':v.gq,ad].join(':')].join('\t'))}
+ return L.join('\n')}
+function toMD(s){return`\n**Input**: ${clean(s.id)}\n\n## Gene Profiles\n\n| Gene | Full Name | Diplotype | Phenotype |\n|---|---|---|---|\n`+s.meds.map(m=>`| ${[m.gene,'',m.dip||'Not assessed',m.phen||'Indeterminate (not entered)'].map(x=>String(x).replace(/\|/g,'/')).join(' | ')} |`).join('\n')+'\n'}
+function save(s){try{localStorage.setItem('ngt-form',JSON.stringify(s))}catch{}}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('ngt-form')||'null')}catch{}
+fillForm(saved||demoState());
+function tab(t){$('tabs').querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));['demo','form','up'].forEach(x=>$('p-'+x).hidden=x!==t)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)tab(b.dataset.t)});
+$('demoF2').addEventListener('click',()=>{fillForm(demoState());tab('form');$('fId').focus()});
+$('demoF').addEventListener('click',()=>{fillForm(demoState());$('fmsg').textContent='Demo case loaded into the form.'});
+$('clearF').addEventListener('click',()=>{fillForm({sex:'',type:'DBS',cov:{},vars:[{}],meds:[]});$('fmsg').textContent='Form cleared.'});
+$('covAll').addEventListener('click',()=>$('covgrid').querySelectorAll('input').forEach(i=>i.value=99));
+$('addV').addEventListener('click',()=>{$('vtab').tBodies[0].insertAdjacentHTML('beforeend',vRow());$('vtab').tBodies[0].lastElementChild.querySelector('.vc').focus()});
+$('addM').addEventListener('click',()=>{$('mtab').tBodies[0].insertAdjacentHTML('beforeend',mRow());$('mtab').tBodies[0].lastElementChild.querySelector('.mg').focus()});
+$('cf').addEventListener('click',e=>{const b=e.target.closest('.rm');if(b)b.closest('tr').remove()});
+$('cf').addEventListener('submit',e=>{e.preventDefault();const s=readForm();
+ if(!s.id){$('fmsg').innerHTML='<span class="err">Enter a sample ID first.</span>';$('fId').focus();return}
+ save(s);NB=parseVCF(toVCF(s));nbName='entered by hand ('+s.vars.length+' variant'+(s.vars.length===1?'':'s')+')';
+ if(s.pgx){PG=analysePGX(SR);pgName='ClawBio demo report'}else if(s.meds.length){PG=analysePGX(toMD(s));pgName='entered by hand ('+s.meds.length+' gene'+(s.meds.length===1?'':'s')+')'}else{PG=null;pgName=''}
+ sel=null;filt=null;df=null;render();$('fmsg').textContent='Report updated.';$('result').scrollIntoView({behavior:'smooth'})});
+$('copySum').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window._sum||'');$('copySum').textContent='Copied'}catch{$('copySum').textContent='Copy blocked'}setTimeout(()=>$('copySum').textContent='Copy summary text',1600)});
+['tCov','tDp','tGq'].forEach(id=>$(id).addEventListener('input',render));
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filt=c.dataset.f==='all'?null:c.dataset.f;render()});
+$('dchips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;df=c.dataset.f||null;render()});
+const pick=e=>{const r=e.target.closest('.row');if(!r)return;sel=r.dataset.k;render();if(innerWidth<900)$('det').scrollIntoView({behavior:'smooth',block:'start'})};
+$('board').addEventListener('click',pick);$('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+$('reset').addEventListener('click',()=>{$('tCov').value=95;$('tDp').value=20;$('tGq').value=30;demo()});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=/\.gz$/i.test(f.name)?await new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).text():await f.text();loadText(txt,f.name)}catch(err){$('srcs').innerHTML='<span class="err">Could not read '+esc(f.name)+': '+esc(err.message)+'</span>'}e.target.value=''});
+$('copy').addEventListener('click',async()=>{const L=['Gene\tReason\tCannot conclude\tWhy\tNext step',...(window._reg||[]).map(r=>[r.g,r.type,r.what,r.why,r.next].join('\t'))];try{await navigator.clipboard.writeText(L.join('\n'));$('copy').textContent='Copied'}catch{$('copy').textContent='Copy blocked'}setTimeout(()=>$('copy').textContent='Copy as a table',1600)});
+}
+</script>
+</body></html>

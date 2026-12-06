@@ -1,0 +1,4 @@
+name: clawbio-newborn-panel-triage
+dependencies:
+  - python=3.12.0
+  - requests=2.32.4

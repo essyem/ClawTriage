@@ -1,0 +1,53 @@
+##fileformat=VCFv4.2
+##reference=GRCh38
+##source=simulated_nbs_panel_v1
+##comment=SYNTHETIC DEMO DATA. Real, well-known variants placed at illustrative positions. Not a real patient.
+##SAMPLE_META=<ID=NB-SIM-0042,ReportedSex=M,Contamination=0.004,SampleType=DBS,GestationalAgeWeeks=39>
+##PANEL_COVERAGE=<Gene=PAH,MeanDP=142,Pct20x=99.6>
+##PANEL_COVERAGE=<Gene=ACADM,MeanDP=155,Pct20x=100>
+##PANEL_COVERAGE=<Gene=ACADVL,MeanDP=131,Pct20x=98.9>
+##PANEL_COVERAGE=<Gene=GALT,MeanDP=118,Pct20x=97.8>
+##PANEL_COVERAGE=<Gene=BTD,MeanDP=127,Pct20x=99.1>
+##PANEL_COVERAGE=<Gene=CFTR,MeanDP=139,Pct20x=99.3>
+##PANEL_COVERAGE=<Gene=HBB,MeanDP=160,Pct20x=100>
+##PANEL_COVERAGE=<Gene=HBA1/HBA2,MeanDP=48,Pct20x=71.2>
+##PANEL_COVERAGE=<Gene=GAA,MeanDP=112,Pct20x=96.5>
+##PANEL_COVERAGE=<Gene=IDUA,MeanDP=61,Pct20x=82.4>
+##PANEL_COVERAGE=<Gene=ABCD1,MeanDP=88,Pct20x=93.0>
+##PANEL_COVERAGE=<Gene=IL2RG,MeanDP=104,Pct20x=100>
+##PANEL_COVERAGE=<Gene=ADA,MeanDP=121,Pct20x=98.2>
+##PANEL_COVERAGE=<Gene=G6PD,MeanDP=97,Pct20x=99.0>
+##PANEL_COVERAGE=<Gene=SMN1,MeanDP=22,Pct20x=64.0>
+##PANEL_COVERAGE=<Gene=CYP21A2,MeanDP=19,Pct20x=58.5>
+##PANEL_COVERAGE=<Gene=MMUT,MeanDP=133,Pct20x=99.5>
+##PANEL_COVERAGE=<Gene=IVD,MeanDP=128,Pct20x=98.7>
+##PANEL_COVERAGE=<Gene=GCDH,MeanDP=70,Pct20x=88.9>
+##PANEL_COVERAGE=<Gene=SLC22A5,MeanDP=136,Pct20x=99.4>
+##PANEL_COVERAGE=<Gene=FAH,MeanDP=129,Pct20x=99.2>
+##PANEL_COVERAGE=<Gene=TSHR,MeanDP=117,Pct20x=97.0>
+##INFO=<ID=GENE,Number=1,Type=String,Description="Gene symbol">
+##INFO=<ID=HGVSc,Number=1,Type=String,Description="HGVS coding">
+##INFO=<ID=HGVSp,Number=1,Type=String,Description="HGVS protein">
+##INFO=<ID=CLNSIG,Number=1,Type=String,Description="ClinVar-style classification">
+##INFO=<ID=GNOMAD_AF,Number=1,Type=Float,Description="Population allele frequency">
+##INFO=<ID=NOTE,Number=1,Type=String,Description="Curator note">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NB-SIM-0042
+chr1	75761161	.	A	G	760	PASS	GENE=ACADM;HGVSc=c.985A>G;HGVSp=p.Lys329Glu;CLNSIG=Pathogenic;GNOMAD_AF=0.0051	GT:DP:GQ:AD	0/1:96:99:50,46
+chr3	15645186	.	G	C	990	PASS	GENE=BTD;HGVSc=c.1270G>C;HGVSp=p.Asp424His;CLNSIG=Pathogenic;GNOMAD_AF=0.039;NOTE=Partial-deficiency_allele_(legacy_name_D444H):_homozygotes_usually_keep_about_50%_enzyme_activity_and_are_often_asymptomatic	GT:DP:GQ:AD	1/1:77:99:0,77
+chr4	996520	.	G	A	610	PASS	GENE=IDUA;HGVSc=c.1081G>A;HGVSp=p.Ala361Thr;CLNSIG=Benign;GNOMAD_AF=0.08	GT:DP:GQ:AD	0/1:31:99:16,15
+chr5	132369211	.	C	T	940	PASS	GENE=SLC22A5;HGVSc=c.135C>T;HGVSp=p.(=);CLNSIG=Likely_benign;GNOMAD_AF=0.12	GT:DP:GQ:AD	1/1:70:99:0,70
+chr6	49436522	.	T	C	999	PASS	GENE=MMUT;HGVSc=c.2011A>G;HGVSp=p.Ile671Val;CLNSIG=Benign;GNOMAD_AF=0.21	GT:DP:GQ:AD	0/1:89:99:44,45
+chr7	117548628	.	TG	T	410	PASS	GENE=CFTR;HGVSc=c.1210-34TG[11]T[5];HGVSp=.;CLNSIG=Conflicting_classifications;GNOMAD_AF=0.05;NOTE=5T_variant_of_varying_clinical_consequence:_penetrance_depends_on_the_TG_repeat_and_what_is_in_cis	GT:DP:GQ:AD	0/1:64:72:35,29
+chr7	117559591	.	CTTT	C	880	PASS	GENE=CFTR;HGVSc=c.1521_1523del;HGVSp=p.Phe508del;CLNSIG=Pathogenic;GNOMAD_AF=0.0072	GT:DP:GQ:AD	0/1:110:99:57,53
+chr9	34648167	.	A	G	48	LowQual	GENE=GALT;HGVSc=c.563A>G;HGVSp=p.Gln188Arg;CLNSIG=Pathogenic;GNOMAD_AF=0.0031	GT:DP:GQ:AD	0/1:12:25:8,4
+chr11	5227002	.	T	A	700	PASS	GENE=HBB;HGVSc=c.20A>T;HGVSp=p.Glu7Val;CLNSIG=Pathogenic;GNOMAD_AF=0.0025	GT:DP:GQ:AD	0/1:101:99:52,49
+chr12	102840507	.	G	A	900	PASS	GENE=PAH;HGVSc=c.1222C>T;HGVSp=p.Arg408Trp;CLNSIG=Pathogenic;GNOMAD_AF=0.00027	GT:DP:GQ:AD	0/1:88:99:45,43
+chr12	102852890	.	C	T	820	PASS	GENE=PAH;HGVSc=c.1066-11G>A;HGVSp=.;CLNSIG=Pathogenic;GNOMAD_AF=0.00041	GT:DP:GQ:AD	0/1:74:99:36,38
+chr17	80104542	.	T	G	650	PASS	GENE=GAA;HGVSc=c.-32-13T>G;HGVSp=.;CLNSIG=Pathogenic;GNOMAD_AF=0.0035;NOTE=Late-onset_Pompe_allele:_age_of_onset_and_severity_cannot_be_predicted	GT:DP:GQ:AD	0/1:83:99:41,42
+chrX	71110488	.	C	T	120	PASS	GENE=IL2RG;HGVSc=c.854C>T;HGVSp=p.Ala285Val;CLNSIG=Uncertain_significance;GNOMAD_AF=0.00002	GT:DP:GQ:AD	0/1:40:61:31,9
+chrX	153763492	.	G	A	510	PASS	GENE=ABCD1;HGVSc=c.1202G>A;HGVSp=p.Arg401Gln;CLNSIG=Uncertain_significance;GNOMAD_AF=0.00001	GT:DP:GQ:AD	1:58:99:0,58
+chrX	154532439	.	G	A	1500	PASS	GENE=G6PD;HGVSc=c.653C>T;HGVSp=p.Ser218Phe;NOTE=G6PD_Mediterranean_(legacy_name_c.563C>T_p.Ser188Phe);CLNSIG=Pathogenic;GNOMAD_AF=0.0021	GT:DP:GQ:AD	1:92:99:0,92

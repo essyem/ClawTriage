@@ -1,0 +1,292 @@
+{
+ "ABCD1|c.1202G>A": {
+  "status": "found",
+  "key": "ABCD1|c.1202G>A",
+  "query": "ABCD1[gene] AND \"c.1202G>A\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:15Z",
+  "candidates": 1,
+  "uid": "11300",
+  "accession": "VCV000011300.32",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/11300/",
+  "title": "NM_000033.4(ABCD1):c.1202G>A (p.Arg401Gln)",
+  "classification": "Pathogenic",
+  "review_status": "criteria provided, multiple submitters, no conflicts",
+  "stars": 2,
+  "last_evaluated": "2026/08/04",
+  "traits": [
+   "not specified",
+   "not provided",
+   "Adrenoleukodystrophy"
+  ]
+ },
+ "ACADM|c.985A>G": {
+  "status": "found",
+  "key": "ACADM|c.985A>G",
+  "query": "ACADM[gene] AND \"c.985A>G\"[varname]",
+  "retrieved_at": "2026-12-05T13:11:45Z",
+  "candidates": 1,
+  "uid": "3586",
+  "accession": "VCV000003586.140",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/3586/",
+  "title": "NM_000016.6(ACADM):c.985A>G (p.Lys329Glu)",
+  "classification": "Pathogenic/Likely pathogenic",
+  "review_status": "criteria provided, multiple submitters, no conflicts",
+  "stars": 2,
+  "last_evaluated": "2026/09/01",
+  "traits": [
+   "ACADM-related disorder",
+   "MCADD - Medium-chain acyl-CoA dehydrogenase deficiency \u2013 full ACADM sequencing newborn screening follow up",
+   "Inborn genetic diseases",
+   "not provided",
+   "Medium-chain acyl-coenzyme A dehydrogenase deficiency",
+   "Epileptic spasm",
+   "See cases"
+  ]
+ },
+ "BTD|c.1270G>C": {
+  "status": "found",
+  "key": "BTD|c.1270G>C",
+  "query": "BTD[gene] AND \"c.1270G>C\"[varname]",
+  "retrieved_at": "2026-12-05T13:11:48Z",
+  "candidates": 3,
+  "uid": "1900",
+  "accession": "VCV000001900.126",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/1900/",
+  "title": "NM_001370658.1(BTD):c.1270G>C (p.Asp424His)",
+  "classification": "Conflicting classifications of pathogenicity",
+  "review_status": "criteria provided, conflicting classifications",
+  "stars": 1,
+  "last_evaluated": "2026/09/01",
+  "traits": [
+   "Fetal anomalies with a likely genetic cause",
+   "BTD-related disorder",
+   "Possible mitochondrial disorder - nuclear genes",
+   "Inborn genetic diseases",
+   "not provided",
+   "Biotinidase deficiency",
+   "Optic neuropathy"
+  ]
+ },
+ "CFTR|c.1210-34TG[11]T[5]": {
+  "status": "not_found",
+  "key": "CFTR|c.1210-34TG[11]T[5]",
+  "query": "CFTR[gene] AND \"c.1210-34TG[11]T[5]\"[varname]",
+  "retrieved_at": "2026-12-05T13:11:58Z",
+  "candidates": 0
+ },
+ "CFTR|c.1521_1523del": {
+  "status": "found",
+  "key": "CFTR|c.1521_1523del",
+  "query": "CFTR[gene] AND \"c.1521_1523del\"[varname]",
+  "retrieved_at": "2026-12-05T13:11:59Z",
+  "candidates": 2,
+  "uid": "7105",
+  "accession": "VCV000007105.216",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/7105/",
+  "title": "NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)",
+  "classification": "Pathogenic",
+  "review_status": "practice guideline",
+  "stars": 4,
+  "last_evaluated": "2004/03/03",
+  "traits": [
+   "Cystic fibrosis"
+  ]
+ },
+ "G6PD|c.653C>T": {
+  "status": "found",
+  "key": "G6PD|c.653C>T",
+  "query": "G6PD[gene] AND \"c.653C>T\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:18Z",
+  "candidates": 5,
+  "uid": "100057",
+  "accession": "VCV000100057.138",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/100057/",
+  "title": "NM_000402.4(G6PD):c.653C>T (p.Ser218Phe)",
+  "classification": "Pathogenic/Likely pathogenic",
+  "review_status": "criteria provided, multiple submitters, no conflicts",
+  "stars": 2,
+  "last_evaluated": "2026/09/01",
+  "traits": [
+   "G6PD-related disorders",
+   "G6PD-related disorder",
+   "Hemolytic anemia, G6PD deficient (favism)",
+   "Inborn genetic diseases",
+   "G6PD deficient hemolytic anemia",
+   "Malaria, susceptibility to",
+   "Anemia, nonspherocytic hemolytic, due to G6PD deficiency",
+   "not provided",
+   "Malaria, susceptibility to",
+   "Granulomatous disease, chronic, X-linked",
+   "Anemia, nonspherocytic hemolytic, due to G6PD deficiency",
+   "G6PD deficiency"
+  ]
+ },
+ "GAA|c.-32-13T>G": {
+  "status": "found",
+  "key": "GAA|c.-32-13T>G",
+  "query": "GAA[gene] AND \"c.-32-13T>G\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:12Z",
+  "candidates": 1,
+  "uid": "4027",
+  "accession": "VCV000004027.146",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/4027/",
+  "title": "NM_000152.5(GAA):c.-32-13T>G",
+  "classification": "Pathogenic",
+  "review_status": "reviewed by expert panel",
+  "stars": 3,
+  "last_evaluated": "2024/10/01",
+  "traits": [
+   "Glycogen storage disease, type II"
+  ]
+ },
+ "GALT|c.563A>G": {
+  "status": "found",
+  "key": "GALT|c.563A>G",
+  "query": "GALT[gene] AND \"c.563A>G\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:02Z",
+  "candidates": 1,
+  "uid": "3614",
+  "accession": "VCV000003614.145",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/3614/",
+  "title": "NM_000155.4(GALT):c.563A>G (p.Gln188Arg)",
+  "classification": "Conflicting classifications of pathogenicity",
+  "review_status": "criteria provided, conflicting classifications",
+  "stars": 1,
+  "last_evaluated": "2026/10/08",
+  "traits": [
+   "GALT-related disorder",
+   "Inborn genetic diseases",
+   "Galactosemia",
+   "not provided",
+   "Deficiency of UDPglucose-hexose-1-phosphate uridylyltransferase"
+  ]
+ },
+ "HBB|c.20A>T": {
+  "status": "found",
+  "key": "HBB|c.20A>T",
+  "query": "HBB[gene] AND \"c.20A>T\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:05Z",
+  "candidates": 9,
+  "uid": "15333",
+  "accession": "VCV000015333.185",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/",
+  "title": "NM_000518.5(HBB):c.20A>T (p.Glu7Val)",
+  "classification": "Pathogenic",
+  "review_status": "criteria provided, multiple submitters, no conflicts",
+  "stars": 2,
+  "last_evaluated": "2026/07/01",
+  "traits": [
+   "Hereditary persistence of fetal hemoglobin",
+   "METHEMOGLOBINEMIA, BETA TYPE",
+   "Malaria, susceptibility to",
+   "Dominant beta-thalassemia",
+   "Beta-thalassemia HBB/LCRB",
+   "Erythrocytosis, familial, 6",
+   "Hb SS disease",
+   "Heinz body anemia",
+   "Hereditary persistence of fetal hemoglobin",
+   "alpha Thalassemia",
+   "Dominant beta-thalassemia",
+   "Beta-thalassemia HBB/LCRB"
+  ]
+ },
+ "IDUA|c.1081G>A": {
+  "status": "found",
+  "key": "IDUA|c.1081G>A",
+  "query": "IDUA[gene] AND \"c.1081G>A\"[varname]",
+  "retrieved_at": "2026-12-05T13:11:50Z",
+  "candidates": 1,
+  "uid": "92624",
+  "accession": "VCV000092624.46",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/92624/",
+  "title": "NM_000203.5(IDUA):c.1081G>A (p.Ala361Thr)",
+  "classification": "Benign",
+  "review_status": "reviewed by expert panel",
+  "stars": 3,
+  "last_evaluated": "2024/12/06",
+  "traits": [
+   "Mucopolysaccharidosis type 1"
+  ]
+ },
+ "IL2RG|c.854C>T": {
+  "status": "not_found",
+  "key": "IL2RG|c.854C>T",
+  "query": "IL2RG[gene] AND \"c.854C>T\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:14Z",
+  "candidates": 0
+ },
+ "MMUT|c.2011A>G": {
+  "status": "found",
+  "key": "MMUT|c.2011A>G",
+  "query": "MMUT[gene] AND \"c.2011A>G\"[varname]",
+  "retrieved_at": "2026-12-05T13:11:55Z",
+  "candidates": 1,
+  "uid": "92685",
+  "accession": "VCV000092685.43",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/92685/",
+  "title": "NM_000255.4(MMUT):c.2011A>G (p.Ile671Val)",
+  "classification": "Benign",
+  "review_status": "criteria provided, multiple submitters, no conflicts",
+  "stars": 2,
+  "last_evaluated": "2026/02/04",
+  "traits": [
+   "not specified",
+   "not provided",
+   "Methylmalonic aciduria due to methylmalonyl-CoA mutase deficiency"
+  ]
+ },
+ "PAH|c.1066-11G>A": {
+  "status": "found",
+  "key": "PAH|c.1066-11G>A",
+  "query": "PAH[gene] AND \"c.1066-11G>A\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:10Z",
+  "candidates": 1,
+  "uid": "607",
+  "accession": "VCV000000607.161",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/607/",
+  "title": "NM_000277.3(PAH):c.1066-11G>A",
+  "classification": "Pathogenic",
+  "review_status": "reviewed by expert panel",
+  "stars": 3,
+  "last_evaluated": "2024/12/30",
+  "traits": [
+   "Phenylketonuria"
+  ]
+ },
+ "PAH|c.1222C>T": {
+  "status": "found",
+  "key": "PAH|c.1222C>T",
+  "query": "PAH[gene] AND \"c.1222C>T\"[varname]",
+  "retrieved_at": "2026-12-05T13:12:07Z",
+  "candidates": 1,
+  "uid": "577",
+  "accession": "VCV000000577.156",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/577/",
+  "title": "NM_000277.3(PAH):c.1222C>T (p.Arg408Trp)",
+  "classification": "Pathogenic",
+  "review_status": "reviewed by expert panel",
+  "stars": 3,
+  "last_evaluated": "2018/08/06",
+  "traits": [
+   "Phenylketonuria"
+  ]
+ },
+ "SLC22A5|c.135C>T": {
+  "status": "found",
+  "key": "SLC22A5|c.135C>T",
+  "query": "SLC22A5[gene] AND \"c.135C>T\"[varname]",
+  "retrieved_at": "2026-12-05T13:11:53Z",
+  "candidates": 1,
+  "uid": "1094751",
+  "accession": "VCV001094751.9",
+  "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/1094751/",
+  "title": "NM_003060.4(SLC22A5):c.135C>T (p.Thr45=)",
+  "classification": "Likely benign",
+  "review_status": "criteria provided, single submitter",
+  "stars": 1,
+  "last_evaluated": "2025/12/08",
+  "traits": [
+   "Renal carnitine transport defect"
+  ]
+ }
+}

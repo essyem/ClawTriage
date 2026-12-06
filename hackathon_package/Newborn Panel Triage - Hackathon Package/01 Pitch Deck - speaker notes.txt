@@ -1,0 +1,27 @@
+Slide 1: Open with the one-liner: genomic newborn screening reports often sound certain when they are not. We built an agent skill that triages the panel and writes down what it cannot conclude, why, and which test would settle it.
+
+Slide 2: Three silent failures. Each one sounds like an answer, and each one can lead a clinician wrong: false reassurance, a missed second variant, or a classification that the evidence does not support.
+
+Slide 3: Not a parent-facing tool and not a diagnostic device. It is a decision-support worklist for the specialists who sign out a screening result.
+
+Slide 4: We read the catalogue before building. Nothing covered newborn screening. We plug into the annotation and QC skills upstream and hand copy-number genes to the CNV classifier downstream.
+
+Slide 5: Inputs are standard: any annotated VCF. The rules file is the lab’s policy, version-stamped in every report. Outputs serve three readers: the clinician (portal), the record (markdown), and the auditor (log and checksums).
+
+Slide 6: The planner is rule-based on purpose: transparent and testable. The LLM agent in ClawBio reads the SKILL.md to decide when to call this skill, and the skill’s Agent Boundary forbids it from overriding verdicts or answering refused questions.
+
+Slide 7: Read these left to right. The striking numbers are the last four: five genes the panel simply could not assess, three evidence conflicts the agent caught, and 27 questions written down instead of glossed over.
+
+Slide 8: This is the moment to show in the portal: click ABCD1, then BTD. Without the live check, ABCD1 would have been buried as a VUS, and BTD and GALT would have been reported as positive genotypes.
+
+Slide 9: This is the heart of the challenge. Each open question is typed (phase unknown, method cannot see it, failed quality check, conflicting evidence, and so on), so the portal can chart why things cannot be concluded.
+
+Slide 10: Ask it live in the portal. The refusal is not a dead end: it says which limit applies, what the data does show, and what to do next. The six refused question types map to the brief’s list.
+
+Slide 11: Answer the jury’s first question directly. Show the agent log and the reproducibility panel in the portal, then approve ABCD1 and watch the sign-off status change.
+
+Slide 12: A checklist slide for the jury. Every row is something we can show live in under ten seconds.
+
+Slide 13: Be upfront about limits: judges reward honesty, and every limit is already something the skill itself reports as “cannot conclude”.
+
+Slide 14: Close on the line, then switch to the portal for questions. Likely questions: where is the AI, is the data real, what happens when ClinVar changes. Answers are in the product guide.

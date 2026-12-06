@@ -89,3 +89,35 @@ class AuditLog(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+
+
+class AIAgentConfig(models.Model):
+    PROVIDER_CHOICES = [
+        ('openai', 'OpenAI'),
+        ('anthropic', 'Anthropic'),
+        ('gemini', 'Google Gemini'),
+        ('local', 'Local / Ollama'),
+        ('custom', 'Custom OpenAI-Compatible'),
+    ]
+
+    name = models.CharField(max_length=100, unique=True)
+    role = models.CharField(max_length=120, help_text='e.g. NBS Triage Reviewer, PharmGx Auditor')
+    provider = models.CharField(max_length=20, choices=PROVIDER_CHOICES, default='gemini')
+    model_name = models.CharField(max_length=120, help_text='e.g. gemini-2.5-pro, gpt-4o, claude-3-7-sonnet')
+    api_endpoint = models.URLField(blank=True, help_text='Optional custom base URL')
+    api_key_env_var = models.CharField(max_length=80, default='GEMINI_API_KEY', help_text='Environment variable holding the API key')
+    system_prompt = models.TextField(blank=True)
+    temperature = models.FloatField(default=0.2)
+    max_tokens = models.PositiveIntegerField(default=4096)
+    is_active = models.BooleanField(default=True)
+    priority = models.PositiveIntegerField(default=10, help_text='Lower number = higher priority')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['priority', 'name']
+        verbose_name = 'AI Agent Configuration'
+        verbose_name_plural = 'AI Agent Configurations'
+
+    def __str__(self):
+        return f"{self.name} ({self.provider}:{self.model_name})"

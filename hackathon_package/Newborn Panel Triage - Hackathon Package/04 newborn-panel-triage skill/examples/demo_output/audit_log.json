@@ -1,0 +1,253 @@
+{
+ "steps": [
+  {
+   "n": 1,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "plan",
+   "tool": "planner (rule-based intent routing)",
+   "params": {
+    "question": null
+   },
+   "detail": "intent=triage; refuse_diagnostic_answer=False; workflow=validate_input > sample_qc > coverage_check > variant_qc > evidence_retrieval > evidence_validation > gene_triage > prioritisation > uncertainty_analysis > report"
+  },
+  {
+   "n": 2,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "load_rules",
+   "tool": "load_rules",
+   "params": {
+    "path": "C:\\Users\\97477\\Desktop\\Hackathon\\newborn-panel-triage\\rules\\nbs_panel_rules.json"
+   },
+   "detail": "rules_version 2026.12-nb-v2, 22 genes",
+   "sha256": "0887fa2f5bfecfe6ba0efded75e6ffbf714259dc718b1b67b694cb4d20a578fa"
+  },
+  {
+   "n": 3,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "validate_input",
+   "tool": "parse_vcf",
+   "params": {
+    "path": "C:\\Users\\97477\\Desktop\\Hackathon\\newborn-panel-triage\\demo\\demo_newborn.vcf"
+   },
+   "detail": "sample NB-SIM-0042: 15 records, coverage for 22 genes",
+   "sha256": "4ed55a8e727a16f7b9ffb95036a9bdb4a834baafedfb61841cd226c5e48d53e1"
+  },
+  {
+   "n": 4,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "sample_qc",
+   "tool": "sample_qc",
+   "params": {
+    "max_contamination": 0.02
+   },
+   "detail": "reported sex M; contamination 0.004"
+  },
+  {
+   "n": 5,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "coverage_check",
+   "tool": "coverage_check",
+   "params": {
+    "min_pct_target_20x": 95.0
+   },
+   "detail": "16/22 genes meet threshold; below or missing: HBA1/HBA2, IDUA, ABCD1, SMN1, CYP21A2, GCDH"
+  },
+  {
+   "n": 6,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "variant_qc",
+   "tool": "variant_qc",
+   "params": {
+    "min_read_depth": 20.0,
+    "min_genotype_quality": 30.0,
+    "allele_balance_range": [
+     0.25,
+     0.75
+    ]
+   },
+   "detail": "13/15 panel variants pass QC"
+  },
+  {
+   "n": 7,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "evidence_retrieval",
+   "tool": "ClinVar via NCBI E-utilities (esearch + esummary)",
+   "params": {
+    "mode": "cache",
+    "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+    "tool": "clawbio_newborn_panel_triage",
+    "cache": "C:\\Users\\97477\\Desktop\\Hackathon\\newborn-panel-triage\\evidence_cache\\clinvar_cache.json"
+   },
+   "detail": "13/15 variants matched a ClinVar record; 0 live API calls; 0.0s",
+   "cache_sha256": "d9c0b67b499f84f40196686036a18bcd2d98dc175795499b89474929949b5b3e"
+  },
+  {
+   "n": 8,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "evidence_validation",
+   "tool": "validate_evidence (input claim vs ClinVar, review-status stars, condition match)",
+   "params": {},
+   "detail": "concordant: 10, discordant: 3, unverified: 2"
+  },
+  {
+   "n": 9,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "gene_triage",
+   "tool": "triage_gene (rule engine R-*)",
+   "params": {
+    "rules_version": "2026.12-nb-v2"
+   },
+   "detail": "22 genes triaged; 22 rule decisions recorded"
+  },
+  {
+   "n": 10,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "prioritisation",
+   "tool": "prioritise",
+   "params": {},
+   "detail": "high: 3, investigate: 4, not_assessable: 5, low: 10"
+  },
+  {
+   "n": 11,
+   "time": "2026-12-05T13:23:20Z",
+   "step": "uncertainty_analysis",
+   "tool": "uncertainty_analysis",
+   "params": {},
+   "detail": "27 open questions (24 gene-level, 3 sample-level)"
+  }
+ ],
+ "decisions": [
+  {
+   "gene": "PAH",
+   "rule": "R-phase_unknown",
+   "outcome": "Phase unknown",
+   "because": "two heterozygous pathogenic variants; cis/trans phase not determinable from unphased short reads"
+  },
+  {
+   "gene": "ACADM",
+   "rule": "R-carrier",
+   "outcome": "Carrier",
+   "because": "single heterozygous pathogenic variant in an autosomal recessive gene"
+  },
+  {
+   "gene": "ACADVL",
+   "rule": "R-no_finding",
+   "outcome": "No finding",
+   "because": "no reportable variant and coverage 98.9% >= 95.0%"
+  },
+  {
+   "gene": "GALT",
+   "rule": "R-uncertain",
+   "outcome": "Uncertain",
+   "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+  },
+  {
+   "gene": "BTD",
+   "rule": "R-uncertain",
+   "outcome": "Uncertain",
+   "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+  },
+  {
+   "gene": "CFTR",
+   "rule": "R-uncertain",
+   "outcome": "Uncertain",
+   "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+  },
+  {
+   "gene": "HBB",
+   "rule": "R-carrier",
+   "outcome": "Carrier",
+   "because": "single heterozygous pathogenic variant in an autosomal recessive gene"
+  },
+  {
+   "gene": "HBA1/HBA2",
+   "rule": "R-not_assessable",
+   "outcome": "Not assessable",
+   "because": "method cannot assess this gene reliably"
+  },
+  {
+   "gene": "GAA",
+   "rule": "R-carrier",
+   "outcome": "Carrier",
+   "because": "single heterozygous pathogenic variant in an autosomal recessive gene"
+  },
+  {
+   "gene": "IDUA",
+   "rule": "R-not_assessable",
+   "outcome": "Not assessable",
+   "because": "coverage below threshold or not reported"
+  },
+  {
+   "gene": "ABCD1",
+   "rule": "R-positive_genotype",
+   "outcome": "Positive genotype",
+   "because": "hemizygous pathogenic variant in a male (X-linked)"
+  },
+  {
+   "gene": "IL2RG",
+   "rule": "R-uncertain",
+   "outcome": "Uncertain",
+   "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+  },
+  {
+   "gene": "ADA",
+   "rule": "R-no_finding",
+   "outcome": "No finding",
+   "because": "no reportable variant and coverage 98.2% >= 95.0%"
+  },
+  {
+   "gene": "G6PD",
+   "rule": "R-positive_genotype",
+   "outcome": "Positive genotype",
+   "because": "hemizygous pathogenic variant in a male (X-linked)"
+  },
+  {
+   "gene": "SMN1",
+   "rule": "R-not_assessable",
+   "outcome": "Not assessable",
+   "because": "method cannot assess this gene reliably"
+  },
+  {
+   "gene": "CYP21A2",
+   "rule": "R-not_assessable",
+   "outcome": "Not assessable",
+   "because": "method cannot assess this gene reliably"
+  },
+  {
+   "gene": "MMUT",
+   "rule": "R-no_finding",
+   "outcome": "No finding",
+   "because": "no reportable variant and coverage 99.5% >= 95.0%"
+  },
+  {
+   "gene": "IVD",
+   "rule": "R-no_finding",
+   "outcome": "No finding",
+   "because": "no reportable variant and coverage 98.7% >= 95.0%"
+  },
+  {
+   "gene": "GCDH",
+   "rule": "R-not_assessable",
+   "outcome": "Not assessable",
+   "because": "coverage below threshold or not reported"
+  },
+  {
+   "gene": "SLC22A5",
+   "rule": "R-no_finding",
+   "outcome": "No finding",
+   "because": "no reportable variant and coverage 99.4% >= 95.0%"
+  },
+  {
+   "gene": "FAH",
+   "rule": "R-no_finding",
+   "outcome": "No finding",
+   "because": "no reportable variant and coverage 99.2% >= 95.0%"
+  },
+  {
+   "gene": "TSHR",
+   "rule": "R-no_finding",
+   "outcome": "No finding",
+   "because": "no reportable variant and coverage 97.0% >= 95.0%"
+  }
+ ]
+}

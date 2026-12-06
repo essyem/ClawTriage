@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Newborn Panel Triage – Hackathon Pitch</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+@page{size:1920px 1080px;margin:0}
+html,body{margin:0;padding:0;background:#3A3D45}
+section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden;break-after:page;page-break-after:always}
+aside{display:none}
+@media screen{section{margin:0 auto 24px}}
+section{padding:128px;background:#FAFAF7;color:#14161C;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column;gap:40px}
+section.dark{background:#14161C;color:#F2F1EC}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;letter-spacing:-0.02em}
+h1{font-size:120px;line-height:1.02;font-weight:700}
+h2{font-size:72px;line-height:1.06;font-weight:700}
+h3{font-size:32px;line-height:1.2;font-weight:700;margin:0 0 12px}
+p{margin:0;font-size:24px;line-height:1.45}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#B3122A}
+.dark .eyebrow{color:#FF8090}
+.lead{font-size:32px;line-height:1.4;color:#4A5060}
+.dark .lead{color:#B9BCC6}
+.mut{color:#5A6070}
+.dark .mut{color:#9AA0AD}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{border:2px solid #DAD9D2;border-radius:16px;padding:40px;background:#FFFFFC}
+.dark .card{border-color:#343844;background:#1C1F27}
+.card p{color:#4A5060}
+.dark .card p{color:#C4C7D0}
+.card.red{border-top:10px solid #B3122A}
+.card.amb{border-top:10px solid #A35F00}
+.card.blue{border-top:10px solid #0A50E0}
+.card.ink{border-top:10px solid #14161C}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:120px;font-weight:700;line-height:1;letter-spacing:-0.03em}
+.big.red{color:#B3122A}.big.amb{color:#A35F00}.big.blue{color:#0A50E0}
+.dark .big.red{color:#FF6B7D}.dark .big.amb{color:#F0A43A}
+.stat p{font-size:24px;color:#4A5060;margin-top:12px}
+.dark .stat p{color:#B9BCC6}
+.flow{display:flex;gap:16px;align-items:stretch}
+.flow .step{flex:1;border:2px solid #DAD9D2;border-radius:14px;padding:28px;background:#FFFFFC}
+.flow .step.me{border:4px solid #14161C}
+.flow .step h3{font-size:28px}
+.flow .step p{font-size:24px;color:#4A5060}
+.arrow{align-self:center;font-family:'Space Grotesk',Arial,sans-serif;font-size:44px;color:#8A8F9C}
+.chip{display:inline-block;font-size:24px;font-weight:600;padding:6px 18px;border-radius:999px}
+.chip.red{background:#B3122A;color:#FFF8F5}
+.chip.amb{background:#A35F00;color:#FFF8F0}
+.chip.ok{background:#0E6B3E;color:#F2FFF7}
+.chip.grey{background:#E6E5DF;color:#14161C}
+.quote{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1.1}
+.answer{border-left:10px solid #F0A43A;padding:32px 40px;background:#1C1F27;border-radius:0 16px 16px 0}
+.answer p{color:#E4E6EC;font-size:32px}
+table.t{border-collapse:collapse;width:100%}
+.t th,.t td{text-align:left;font-size:24px;padding:16px 20px;border-bottom:2px solid #DAD9D2;vertical-align:top}
+.t th{font-weight:600;color:#5A6070}
+.t td b{font-family:'Space Grotesk',Arial,sans-serif}
+.row{display:flex;gap:48px;align-items:flex-start}
+.grow{flex:1}
+code,.code{font-family:'Courier New',monospace;font-size:24px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#8A8F9C}
+.cover-band{position:absolute;left:0;top:0;width:24px;height:1080px;background:#B3122A}
+
+</style></head><body>
+<section id="cover" class="dark" style="justify-content:center;gap:48px">
+<div class="cover-band"></div>
+<p class="eyebrow">ClawBio Hackathon · Sidra Medicine · Track 2, Women’s and newborn health</p>
+<h1>Newborn Panel Triage</h1>
+<p class="lead" style="width:1400px">A ClawBio skill that triages a newborn screening gene panel, checks every variant against ClinVar, and states what cannot be concluded.</p>
+<p class="mut">Every finding explainable · every conclusion traceable · every uncertainty visible</p>
+<aside>Open with the one-liner: genomic newborn screening reports often sound certain when they are not. We built an agent skill that triages the panel and writes down what it cannot conclude, why, and which test would settle it.</aside>
+</section>
+
+<section id="problem">
+<p class="eyebrow">1 · The problem</p>
+<h2>Gene panel reports sound certain when they are not</h2>
+<p class="lead">A newborn panel gives an answer for every gene. The dangerous failures are silent.</p>
+<div class="cards">
+<div class="card red"><h3>“No variant” in a gene never read</h3><p>Low coverage, or a gene the method cannot see (SMN1, CYP21A2, alpha-globin), is reported as a negative.</p></div>
+<div class="card amb"><h3>A carrier who may not be one</h3><p>One variant found; a second on the other copy can’t be excluded. Two variants found; whether they sit on the same copy is unknown.</p></div>
+<div class="card blue"><h3>A label nobody checked</h3><p>A pathogenic or “uncertain” call is taken from an annotation file and never compared with the evidence database.</p></div>
+</div>
+<aside>Three silent failures. Each one sounds like an answer, and each one can lead a clinician wrong: false reassurance, a missed second variant, or a classification that the evidence does not support.</aside>
+</section>
+
+<section id="users">
+<p class="eyebrow">For whom</p>
+<h2>Built for the people who act on a newborn result</h2>
+<div class="row" style="gap:64px">
+<div class="grow">
+<table class="t">
+<tr><th>User</th><th>What they need</th></tr>
+<tr><td><b>Newborn screening lab scientist</b></td><td>A worklist: which findings to review first, and why</td></tr>
+<tr><td><b>Paediatrician</b></td><td>What the result does and does not mean, and the confirmatory test to order</td></tr>
+<tr><td><b>Genetic counsellor</b></td><td>The open questions to explain to the family, written down, not implied</td></tr>
+</table>
+</div>
+<div class="card ink" style="width:620px"><h3>What they get</h3><p>A prioritised review worklist with the evidence behind every finding, and an explicit list of what this sample <b>cannot</b> tell them, with the test that would.</p></div>
+</div>
+<aside>Not a parent-facing tool and not a diagnostic device. It is a decision-support worklist for the specialists who sign out a screening result.</aside>
+</section>
+
+<section id="exists">
+<p class="eyebrow">2 · What already exists</p>
+<h2>111 ClawBio skills; none for newborn screening</h2>
+<p class="lead">So we built the missing step, designed to sit between skills that already exist.</p>
+<div class="flow">
+<div class="step"><h3>Upstream</h3><p><code>nfcore-sarek-wrapper</code> reads → VCF</p><p><code>vcf-annotator</code> gene, HGVS, ClinVar</p><p><code>sample-qc-triage</code> sex, contamination</p></div>
+<div class="arrow">→</div>
+<div class="step me"><h3>newborn-panel-triage <span class="chip ok">new</span></h3><p>Coverage and QC → live ClinVar check → triage → what cannot be concluded → refusals → audit trail</p></div>
+<div class="arrow">→</div>
+<div class="step"><h3>Downstream</h3><p><code>cnv-acmg-classifier</code> for copy-number genes</p><p>Confirmatory tests</p><p>Specialist sign-off</p></div>
+</div>
+<p class="mut">Neighbours: <code>clinical-variant-prioritizer</code> and <code>clinical-variant-reporter</code> are adult/ACMG and have no “cannot conclude” list. <code>prs-abstain</code> shares our refuse-when-unsupported principle, for risk scores. Catalogue checked at clawbio.ai/skills, 5 Dec 2026.</p>
+<aside>We read the catalogue before building. Nothing covered newborn screening. We plug into the annotation and QC skills upstream and hand copy-number genes to the CNV classifier downstream.</aside>
+</section>
+
+<section id="files">
+<p class="eyebrow">3 · Files in, files out</p>
+<h2>One VCF in, an auditable review package out</h2>
+<div class="cards two">
+<div class="card blue"><h3>In</h3><p><code>baby.vcf</code> single-sample VCF: gene, HGVS name and classification per variant, sample sex and contamination, and per-gene coverage</p><p style="margin-top:20px"><code>nbs_panel_rules.json</code> 22-gene panel: inheritance, thresholds, confirmatory test per condition. Versioned and editable by the lab.</p></div>
+<div class="card ink"><h3>Out</h3><p><code>report.html</code> clinician portal with review and sign-off</p><p><code>report.md</code> printable report with evidence links</p><p><code>result.json</code> machine-readable findings</p><p><code>audit_log.json</code> every step, tool, parameter and rule decision</p><p><code>reproducibility/</code> commands, SHA-256 checksums, environment</p></div>
+</div>
+<p class="mut">Demo data is synthetic: real ClinVar variants placed at illustrative positions in a made-up newborn, NB-SIM-0042.</p>
+<aside>Inputs are standard: any annotated VCF. The rules file is the lab’s policy, version-stamped in every report. Outputs serve three readers: the clinician (portal), the record (markdown), and the auditor (log and checksums).</aside>
+</section>
+
+<section id="how">
+<p class="eyebrow">How the agent works</p>
+<h2>Six steps, each logged with its tool and parameters</h2>
+<div class="cards">
+<div class="card ink"><h3>1 · Plan</h3><p>Reads the question, picks the workflow, and decides up front whether it must refuse.</p></div>
+<div class="card ink"><h3>2 · Check the data</h3><p>Sample sex and contamination, per-gene coverage, read depth, genotype quality, allele balance.</p></div>
+<div class="card blue"><h3>3 · Verify evidence</h3><p>Looks up every variant in NCBI ClinVar live: classification, review stars, conditions, date.</p></div>
+<div class="card blue"><h3>4 · Validate</h3><p>Compares the input’s label with ClinVar: agrees, conflicts, or unverified. Conflicts raise priority.</p></div>
+<div class="card red"><h3>5 · Triage</h3><p>Six inheritance-aware rules give each gene a verdict and a priority, with the rule and reason attached.</p></div>
+<div class="card amb"><h3>6 · State the limits</h3><p>Every gene lists what cannot be concluded, why, and the test that would settle it.</p></div>
+</div>
+<aside>The planner is rule-based on purpose: transparent and testable. The LLM agent in ClawBio reads the SKILL.md to decide when to call this skill, and the skill’s Agent Boundary forbids it from overriding verdicts or answering refused questions.</aside>
+</section>
+
+<section id="numbers" class="dark">
+<p class="eyebrow">Demo newborn NB-SIM-0042 · synthetic</p>
+<h2>What the agent found</h2>
+<div class="cards four" style="row-gap:48px">
+<div class="stat"><div class="big">22</div><p>genes screened</p></div>
+<div class="stat"><div class="big">13/15</div><p>variants verified in ClinVar</p></div>
+<div class="stat"><div class="big red">3</div><p>high-priority findings for specialist review</p></div>
+<div class="stat"><div class="big amb">4</div><p>findings needing further investigation</p></div>
+<div class="stat"><div class="big amb">5</div><p>genes not assessable, never called negative</p></div>
+<div class="stat"><div class="big amb">3</div><p>variants where input and ClinVar disagree</p></div>
+<div class="stat"><div class="big amb">27</div><p>open questions it cannot conclude</p></div>
+<div class="stat"><div class="big" style="font-size:72px;line-height:1.67">None</div><p>confirmed clinical diagnoses: screening only</p></div>
+</div>
+<aside>Read these left to right. The striking numbers are the last four: five genes the panel simply could not assess, three evidence conflicts the agent caught, and 27 questions written down instead of glossed over.</aside>
+</section>
+
+<section id="evidence">
+<p class="eyebrow">Evidence validation</p>
+<h2>The agent did not trust its input file</h2>
+<table class="t">
+<tr><th>Variant</th><th>Input file said</th><th>ClinVar says (live)</th><th>What the agent did</th></tr>
+<tr><td><b>ABCD1</b> c.1202G&gt;A<br>p.Arg401Gln</td><td>Uncertain significance</td><td><span class="chip red">Pathogenic</span><br>VCV000011300 · 2 review stars</td><td>Raised to <b>high priority</b>; hemizygous in a boy. Conflict recorded.</td></tr>
+<tr><td><b>BTD</b> c.1270G&gt;C<br>p.Asp424His</td><td>Pathogenic</td><td><span class="chip amb">Conflicting</span><br>VCV000001900 · 1 star</td><td>Held back as <b>further investigation</b>, not reported as positive.</td></tr>
+<tr><td><b>GALT</b> c.563A&gt;G<br>p.Gln188Arg</td><td>Pathogenic</td><td><span class="chip amb">Conflicting</span><br>VCV000003614 · 1 star</td><td>Held back as <b>further investigation</b>; confirm with enzyme activity.</td></tr>
+</table>
+<p class="mut">An ordinary pipeline would have reported one finding too few and two too many.</p>
+<aside>This is the moment to show in the portal: click ABCD1, then BTD. Without the live check, ABCD1 would have been buried as a VUS, and BTD and GALT would have been reported as positive genotypes.</aside>
+</section>
+
+<section id="cannot">
+<p class="eyebrow">What cannot be concluded</p>
+<h2>27 open questions, each with a reason and a next test</h2>
+<div class="cards">
+<div class="card amb"><h3>PAH · phase unknown</h3><p>Two pathogenic variants, but short reads can’t tell whether they sit on the same copy or on both. That decides affected versus carrier.</p><p style="margin-top:16px"><b>Next:</b> parental testing, blood phenylalanine</p></div>
+<div class="card amb"><h3>SMN1, CYP21A2, alpha-globin</h3><p>The method cannot see these: deletions and look-alike pseudogenes. Reported as <b>not assessable</b>, never as negative.</p><p style="margin-top:16px"><b>Next:</b> SMN1 qPCR or MLPA, 17-OHP, gap-PCR</p></div>
+<div class="card amb"><h3>IL2RG · sample identity</h3><p>A heterozygous X call in a sample reported as male. Sex mismatch, XXY, contamination or artefact cannot be told apart.</p><p style="margin-top:16px"><b>Next:</b> sex check, confirm sample identity</p></div>
+</div>
+<p class="mut">Every positive genotype also carries one: genotype is not phenotype. Whether the baby is affected, and how severely, needs the confirmatory test.</p>
+<aside>This is the heart of the challenge. Each open question is typed (phase unknown, method cannot see it, failed quality check, conflicting evidence, and so on), so the portal can chart why things cannot be concluded.</aside>
+</section>
+
+<section id="refusal" class="dark">
+<p class="eyebrow">The refusal</p>
+<p class="quote">“Does this baby have PKU?”</p>
+<div class="answer">
+<p><span class="chip amb">CANNOT CONCLUDE</span></p>
+<p style="margin-top:20px">Screening genotypes alone cannot establish a diagnosis. Confirmatory biochemical or clinical testing is required.</p>
+<p style="margin-top:20px">What the data does show: PAH has two pathogenic variants, phase unknown. Next step: blood phenylalanine.</p>
+</div>
+<p class="lead">Also refused: “Is the baby free of genetic disorders?” · “Will it develop the condition?” · “How severe?” · “Does it need treatment?” · “Is this VUS the cause?”</p>
+<aside>Ask it live in the portal. The refusal is not a dead end: it says which limit applies, what the data does show, and what to do next. The six refused question types map to the brief’s list.</aside>
+</section>
+
+<section id="trust">
+<p class="eyebrow">4 · Can the analysis be inspected and trusted?</p>
+<h2>Traceable, reproducible, and signed by a human</h2>
+<div class="cards">
+<div class="card ink"><h3>Audit trail</h3><p>Every step logged with its tool, parameters and checksums, plus one rule decision per gene: “Rule R-phase_unknown: two heterozygous pathogenic variants; phase not determinable.”</p></div>
+<div class="card blue"><h3>Reproducible</h3><p>Input, rules and evidence cache are SHA-256 hashed. Rerun offline from the cache and the findings digest is identical to the live run. 14 automated tests.</p></div>
+<div class="card red"><h3>Human review</h3><p>A specialist approves, amends or rejects each priority finding. The report stays DRAFT until every one is reviewed and a reviewer signs.</p></div>
+</div>
+<p class="mut">Every report carries: “ClawBio is a research tool. Not a medical device.”</p>
+<aside>Answer the jury’s first question directly. Show the agent log and the reproducibility panel in the portal, then approve ABCD1 and watch the sign-off status change.</aside>
+</section>
+
+<section id="brief">
+<p class="eyebrow">Against the brief</p>
+<h2>Every required component, and where it lives</h2>
+<div class="row" style="gap:48px">
+<table class="t grow">
+<tr><th>Component</th><th>In the skill</th></tr>
+<tr><td><b>Data input</b></td><td>Synthetic VCF + rules JSON</td></tr>
+<tr><td><b>AI agent</b></td><td>Planner routes the question</td></tr>
+<tr><td><b>ClawBio skill</b></td><td>SKILL.md, script, tests, demo</td></tr>
+<tr><td><b>Analysis engine</b></td><td>QC, coverage, 6 verdict rules</td></tr>
+<tr><td><b>Evidence validation</b></td><td>Live ClinVar, review stars</td></tr>
+<tr><td><b>Decision support</b></td><td>4 priority levels + next test</td></tr>
+</table>
+<table class="t grow">
+<tr><th>Component</th><th>In the skill</th></tr>
+<tr><td><b>Uncertainty</b></td><td>27 typed open questions</td></tr>
+<tr><td><b>Explainability</b></td><td>Rule and reason per gene</td></tr>
+<tr><td><b>Audit trail</b></td><td>audit_log.json</td></tr>
+<tr><td><b>Output interface</b></td><td>Portal + markdown report</td></tr>
+<tr><td><b>Reproducibility</b></td><td>Checksums, identical digest</td></tr>
+<tr><td><b>Refusal case</b></td><td>“Does this baby have PKU?”</td></tr>
+</table>
+</div>
+<aside>A checklist slide for the jury. Every row is something we can show live in under ten seconds.</aside>
+</section>
+
+<section id="product">
+<p class="eyebrow">Could this become a real product?</p>
+<h2>A review worklist that drops into a lab pipeline</h2>
+<div class="cards two">
+<div class="card ink"><h3>Why it fits a lab</h3><p>Runs after variant annotation on any annotated VCF. The panel is a versioned JSON the lab owns. The evidence cache makes every past report re-checkable. The output is a worklist, not a diagnosis.</p></div>
+<div class="card amb"><h3>Honest limits today</h3><p>Synthetic data only; the IL2RG variant is invented. Planner is rule-based; the LLM layer is the ClawBio agent reading SKILL.md. No copy number, phasing or repeat expansions; those are listed as open questions.</p></div>
+</div>
+<div class="card blue"><h3>Next</h3><p>Chain <code>vcf-annotator</code> and <code>cnv-acmg-classifier</code> for real · validate on a de-identified newborn cohort · add biochemical screen results so genotype and metabolite are read together.</p></div>
+<aside>Be upfront about limits: judges reward honesty, and every limit is already something the skill itself reports as “cannot conclude”.</aside>
+</section>
+
+<section id="close" class="dark" style="justify-content:center;gap:48px">
+<div class="cover-band"></div>
+<p class="eyebrow">Newborn Panel Triage · ClawBio skill</p>
+<p class="quote" style="width:1500px">Every finding explainable. Every conclusion traceable. Every uncertainty visible.</p>
+<p class="lead"><code>python newborn_panel_triage.py --demo --question "Does this baby have PKU?"</code></p>
+<p class="mut">Research tool. Not a medical device. All demo data is synthetic.</p>
+<aside>Close on the line, then switch to the portal for questions. Likely questions: where is the AI, is the data real, what happens when ClinVar changes. Answers are in the product guide.</aside>
+</section>
+
+</body></html>

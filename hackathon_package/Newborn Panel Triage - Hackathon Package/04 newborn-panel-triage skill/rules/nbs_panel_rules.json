@@ -1,0 +1,187 @@
+{
+  "rules_version": "2026.12-nb-v2",
+  "derived_from": "NewBorn Panel Triage.txt (rules_version 2026.12-nb-v1): same schema, panel extended from 5 to 22 genes",
+  "min_read_depth": 20,
+  "min_genotype_quality": 30,
+  "min_pct_target_20x": 95.0,
+  "allele_balance_range": [0.25, 0.75],
+  "max_contamination": 0.02,
+  "source_check": "secondary_source_url links were checked to return HTTP 200 on 2026-12-05. source_url values for G6PD, PAH, CFTR, TSHR and CYP21A2 are copied unchanged from the starter rules file.",
+  "genes": {
+    "PAH": {
+      "condition": "Phenylketonuria (PKU)",
+      "inheritance": "Autosomal Recessive",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK1504/",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/pah/",
+      "confirmatory_test": "Blood phenylalanine",
+      "clinvar_condition_terms": ["phenylketonuria", "hyperphenylalaninemia", "pah deficiency", "phenylalanine hydroxylase"]
+    },
+    "ACADM": {
+      "condition": "MCAD deficiency",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/acadm/",
+      "confirmatory_test": "Acylcarnitine profile (C8)",
+      "clinvar_condition_terms": ["medium chain acyl", "mcad", "acadm"]
+    },
+    "ACADVL": {
+      "condition": "VLCAD deficiency",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/acadvl/",
+      "confirmatory_test": "Acylcarnitine profile (C14:1)",
+      "clinvar_condition_terms": ["very long chain acyl", "vlcad", "acadvl"]
+    },
+    "GALT": {
+      "condition": "Classic galactosemia",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/galt/",
+      "confirmatory_test": "GALT enzyme activity",
+      "clinvar_condition_terms": ["galactosemia", "galactose"]
+    },
+    "BTD": {
+      "condition": "Biotinidase deficiency",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/btd/",
+      "confirmatory_test": "Serum biotinidase activity",
+      "clinvar_condition_terms": ["biotinidase"]
+    },
+    "CFTR": {
+      "condition": "Cystic Fibrosis",
+      "inheritance": "Autosomal Recessive",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK1250/",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/cftr/",
+      "confirmatory_test": "IRT, then sweat chloride",
+      "clinvar_condition_terms": ["cystic fibrosis", "cftr", "congenital bilateral absence of vas deferens", "bronchiectasis"]
+    },
+    "HBB": {
+      "condition": "Sickle cell disease / beta-thalassemia",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/hbb/",
+      "confirmatory_test": "Hb HPLC or electrophoresis",
+      "clinvar_condition_terms": ["sickle", "thalassemia", "hemoglobin", "hbs"]
+    },
+    "HBA1/HBA2": {
+      "condition": "Alpha-thalassemia",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/hba1/",
+      "confirmatory_test": "Hb HPLC; gap-PCR or MLPA",
+      "clinvar_condition_terms": ["alpha thalassemia", "hemoglobin h"],
+      "technical_limit": {
+        "what": "Alpha-globin gene deletions (-alpha3.7, --SEA and others)",
+        "why": "Alpha-thalassemia is mostly caused by deletions in a duplicated, highly similar region; short-read variant calling cannot count gene copies",
+        "next": "Gap-PCR or MLPA; Hb Bart's on the biochemical screen"
+      }
+    },
+    "GAA": {
+      "condition": "Pompe disease",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/gaa/",
+      "confirmatory_test": "GAA enzyme activity",
+      "clinvar_condition_terms": ["glycogen storage disease", "pompe", "acid maltase"]
+    },
+    "IDUA": {
+      "condition": "MPS I",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/idua/",
+      "confirmatory_test": "IDUA enzyme activity",
+      "clinvar_condition_terms": ["mucopolysaccharidosis", "hurler", "scheie"]
+    },
+    "ABCD1": {
+      "condition": "X-linked adrenoleukodystrophy",
+      "inheritance": "X-linked",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/abcd1/",
+      "confirmatory_test": "C26:0-lysophosphatidylcholine",
+      "clinvar_condition_terms": ["adrenoleukodystrophy", "adrenomyeloneuropathy"]
+    },
+    "IL2RG": {
+      "condition": "X-linked SCID",
+      "inheritance": "X-linked",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/il2rg/",
+      "confirmatory_test": "TREC assay, lymphocyte subsets",
+      "clinvar_condition_terms": ["severe combined immunodeficiency", "scid"]
+    },
+    "ADA": {
+      "condition": "ADA-SCID",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/ada/",
+      "confirmatory_test": "TREC assay, ADA activity",
+      "clinvar_condition_terms": ["adenosine deaminase", "severe combined immunodeficiency"]
+    },
+    "G6PD": {
+      "condition": "G6PD Deficiency",
+      "inheritance": "X-linked",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK1378/",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/g6pd/",
+      "confirmatory_test": "G6PD enzyme activity",
+      "clinvar_condition_terms": ["glucose-6-phosphate dehydrogenase", "g6pd", "hemolytic anemia", "anemia, nonspherocytic hemolytic"]
+    },
+    "SMN1": {
+      "condition": "Spinal muscular atrophy",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/smn1/",
+      "confirmatory_test": "SMN1 exon 7 copy number (qPCR or MLPA)",
+      "clinvar_condition_terms": ["spinal muscular atrophy"],
+      "technical_limit": {
+        "what": "SMN1 exon 7 homozygous deletion (the cause of about 95% of SMA)",
+        "why": "SMN2 differs from SMN1 by a few bases, so reads map ambiguously and copy number is not called from short-read panel data",
+        "next": "SMN1 qPCR or MLPA, with SMN2 copy number"
+      }
+    },
+    "CYP21A2": {
+      "condition": "Congenital Adrenal Hyperplasia",
+      "inheritance": "Autosomal Recessive",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK1171/",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/cyp21a2/",
+      "confirmatory_test": "17-OHP (second-tier LC-MS/MS), then CYP21A2 long-range PCR",
+      "clinvar_condition_terms": ["adrenal hyperplasia", "21-hydroxylase"],
+      "technical_limit": {
+        "what": "CYP21A2 deletions, gene conversions and chimeras",
+        "why": "The pseudogene CYP21A1P is about 98% identical; most disease alleles derive from it and are invisible to short reads",
+        "next": "17-OHP (second-tier LC-MS/MS); long-range PCR or long-read sequencing"
+      }
+    },
+    "MMUT": {
+      "condition": "Methylmalonic acidemia",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/mmut/",
+      "confirmatory_test": "Acylcarnitines (C3), urine organic acids",
+      "clinvar_condition_terms": ["methylmalonic"]
+    },
+    "IVD": {
+      "condition": "Isovaleric acidemia",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/ivd/",
+      "confirmatory_test": "Acylcarnitines (C5)",
+      "clinvar_condition_terms": ["isovaleric"]
+    },
+    "GCDH": {
+      "condition": "Glutaric acidemia type I",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/gcdh/",
+      "confirmatory_test": "Acylcarnitines (C5DC)",
+      "clinvar_condition_terms": ["glutaric"]
+    },
+    "SLC22A5": {
+      "condition": "Carnitine uptake defect",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/slc22a5/",
+      "confirmatory_test": "Free carnitine (C0)",
+      "clinvar_condition_terms": ["carnitine"]
+    },
+    "FAH": {
+      "condition": "Tyrosinemia type I",
+      "inheritance": "Autosomal Recessive",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/fah/",
+      "confirmatory_test": "Succinylacetone",
+      "clinvar_condition_terms": ["tyrosinemia"]
+    },
+    "TSHR": {
+      "condition": "Congenital Hypothyroidism",
+      "inheritance": "Autosomal Recessive",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK1467/",
+      "secondary_source_url": "https://medlineplus.gov/genetics/gene/tshr/",
+      "confirmatory_test": "TSH and free T4",
+      "clinvar_condition_terms": ["hypothyroidism", "thyrotropin"],
+      "negative_result_note": "Most congenital hypothyroidism is not monogenic (thyroid dysgenesis), so a clean TSHR result does not exclude it"
+    }
+  }
+}

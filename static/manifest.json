@@ -1,0 +1,10 @@
+{
+  "name": "Newborn Gene Triage | ClawTriage",
+  "short_name": "ClawTriage",
+  "description": "Clinical genomic sign-out for newborn screening panels and PharmGx audits.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d2230",
+  "orientation": "portrait-primary"
+}

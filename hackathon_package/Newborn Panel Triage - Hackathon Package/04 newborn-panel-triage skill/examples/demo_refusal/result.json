@@ -1,0 +1,1992 @@
+{
+ "skill": "newborn-panel-triage",
+ "version": "0.1.0",
+ "disclaimer": "ClawBio is a research tool. Not a medical device. Screening genotypes do not establish a diagnosis; every finding requires confirmatory testing and specialist review.",
+ "sample": {
+  "id": "NB-SIM-0042",
+  "reported_sex": "M",
+  "sample_type": "DBS",
+  "contamination": 0.004
+ },
+ "overview": {
+  "genes_screened": 22,
+  "variants_identified": 15,
+  "variants_pass_qc": 13,
+  "variants_verified_in_clinvar": 13,
+  "high_priority_findings": 3,
+  "further_investigation": 4,
+  "not_assessable": 5,
+  "low_priority": 10,
+  "conflicting_evidence": 3,
+  "open_questions": 27,
+  "confirmed_clinical_diagnoses": "Not established (screening only)"
+ },
+ "question": {
+  "status": "CANNOT_CONCLUDE",
+  "question": "Does this baby have PKU?",
+  "matched_limit": "Does the newborn have a disease?",
+  "statement": "I cannot answer this from screening data. Screening genotypes alone cannot establish a diagnosis. Confirmatory biochemical or clinical testing is required.",
+  "what_can_be_said": [
+   "PAH (Phenylketonuria (PKU)): Phase unknown. Rule R-phase_unknown: two heterozygous pathogenic variants; cis/trans phase not determinable from unphased short reads. PAH c.1222C>T (p.Arg408Trp): heterozygous, Pathogenic (ClinVar VCV000000577.156); passes QC (depth 88, GQ 99); PAH c.1066-11G>A: heterozygous, Pathogenic (ClinVar VCV000000607.161); passes QC (depth 74, GQ 99). Open: Whether the two PAH variants are on different copies (in trans)."
+  ],
+  "next_steps": [
+   "Blood phenylalanine"
+  ]
+ },
+ "genes": [
+  {
+   "gene": "ABCD1",
+   "condition": "X-linked adrenoleukodystrophy",
+   "inheritance": "X-linked",
+   "confirmatory_test": "C26:0-lysophosphatidylcholine",
+   "verdict": "positive_genotype",
+   "verdict_label": "Positive genotype",
+   "bucket": "can_conclude",
+   "priority": "high",
+   "actionability": "Specialist review and confirmatory testing now",
+   "explanation": "Rule R-positive_genotype: hemizygous pathogenic variant in a male (X-linked).",
+   "coverage": {
+    "pct20x": 93.0,
+    "mean_dp": 88.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "ABCD1 c.1202G>A (p.Arg401Gln): hemizygous, Pathogenic (ClinVar VCV000011300.32); passes QC (depth 58, GQ 99)",
+    "Genotype is consistent with X-linked adrenoleukodystrophy; this is a screening result, not a diagnosis"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Genotype is not phenotype",
+     "what": "Whether the baby is affected now, and how severely",
+     "why": "A genotype predicts risk; it does not measure the metabolite, enzyme or clinical state",
+     "next": "C26:0-lysophosphatidylcholine"
+    },
+    {
+     "type": "Conflicting evidence",
+     "what": "Which classification of ABCD1 c.1202G>A (p.Arg401Gln) is correct",
+     "why": "Input says 'Uncertain significance', ClinVar VCV000011300.32 says 'Pathogenic'",
+     "next": "Specialist variant review before reporting"
+    },
+    {
+     "type": "Low coverage",
+     "what": "Variants in the 7.0% of ABCD1 targets read below 20x",
+     "why": "93.0% of target bases at >=20x, below the 95% threshold",
+     "next": "Fill-in Sanger or recapture; C26:0-lysophosphatidylcholine"
+    }
+   ],
+   "conflicting_evidence": 1,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/abcd1/"
+   ],
+   "variants": [
+    {
+     "chrom": "chrX",
+     "pos": "153763492",
+     "ref": "G",
+     "alt": "A",
+     "filter": "PASS",
+     "hgvsc": "c.1202G>A",
+     "hgvsp": "p.Arg401Gln",
+     "gt": "1",
+     "dp": 58.0,
+     "gq": 99.0,
+     "ad": [
+      0,
+      58
+     ],
+     "gnomad_af": "0.00001",
+     "input_classification": "Uncertain significance",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": false,
+      "hom": false,
+      "hemi": true,
+      "zygosity": "hemizygous",
+      "allele_balance": null,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Uncertain significance",
+      "input_class": "vus",
+      "clinvar": {
+       "status": "found",
+       "key": "ABCD1|c.1202G>A",
+       "query": "ABCD1[gene] AND \"c.1202G>A\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:15Z",
+       "candidates": 1,
+       "uid": "11300",
+       "accession": "VCV000011300.32",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/11300/",
+       "title": "NM_000033.4(ABCD1):c.1202G>A (p.Arg401Gln)",
+       "classification": "Pathogenic",
+       "review_status": "criteria provided, multiple submitters, no conflicts",
+       "stars": 2,
+       "last_evaluated": "2026/08/04",
+       "traits": [
+        "not specified",
+        "not provided",
+        "Adrenoleukodystrophy"
+       ],
+       "source": "cache"
+      },
+      "concordance": "discordant",
+      "strength": "moderate",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000011300.32 classifies this as 'Pathogenic' (criteria provided, multiple submitters, no conflicts, 2/4 stars, last evaluated 2026/08/04). Input claimed 'Uncertain significance': discordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "G6PD",
+   "condition": "G6PD Deficiency",
+   "inheritance": "X-linked",
+   "confirmatory_test": "G6PD enzyme activity",
+   "verdict": "positive_genotype",
+   "verdict_label": "Positive genotype",
+   "bucket": "can_conclude",
+   "priority": "high",
+   "actionability": "Specialist review and confirmatory testing now",
+   "explanation": "Rule R-positive_genotype: hemizygous pathogenic variant in a male (X-linked).",
+   "coverage": {
+    "pct20x": 99.0,
+    "mean_dp": 97.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "G6PD c.653C>T (p.Ser218Phe): hemizygous, Pathogenic/Likely pathogenic (ClinVar VCV000100057.138); passes QC (depth 92, GQ 99)",
+    "Genotype is consistent with G6PD Deficiency; this is a screening result, not a diagnosis"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Genotype is not phenotype",
+     "what": "Whether the baby is affected now, and how severely",
+     "why": "A genotype predicts risk; it does not measure the metabolite, enzyme or clinical state",
+     "next": "G6PD enzyme activity"
+    },
+    {
+     "type": "Genotype is not phenotype",
+     "what": "What G6PD c.653C>T (p.Ser218Phe) means for this baby",
+     "why": "G6PD Mediterranean (legacy name c.563C>T p.Ser188Phe)",
+     "next": "G6PD enzyme activity"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK1378/",
+    "https://medlineplus.gov/genetics/gene/g6pd/"
+   ],
+   "variants": [
+    {
+     "chrom": "chrX",
+     "pos": "154532439",
+     "ref": "G",
+     "alt": "A",
+     "filter": "PASS",
+     "hgvsc": "c.653C>T",
+     "hgvsp": "p.Ser218Phe",
+     "gt": "1",
+     "dp": 92.0,
+     "gq": 99.0,
+     "ad": [
+      0,
+      92
+     ],
+     "gnomad_af": "0.0021",
+     "input_classification": "Pathogenic",
+     "note": "G6PD Mediterranean (legacy name c.563C>T p.Ser188Phe)",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": false,
+      "hom": false,
+      "hemi": true,
+      "zygosity": "hemizygous",
+      "allele_balance": null,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "G6PD|c.653C>T",
+       "query": "G6PD[gene] AND \"c.653C>T\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:18Z",
+       "candidates": 5,
+       "uid": "100057",
+       "accession": "VCV000100057.138",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/100057/",
+       "title": "NM_000402.4(G6PD):c.653C>T (p.Ser218Phe)",
+       "classification": "Pathogenic/Likely pathogenic",
+       "review_status": "criteria provided, multiple submitters, no conflicts",
+       "stars": 2,
+       "last_evaluated": "2026/09/01",
+       "traits": [
+        "G6PD-related disorders",
+        "G6PD-related disorder",
+        "Hemolytic anemia, G6PD deficient (favism)",
+        "Inborn genetic diseases",
+        "G6PD deficient hemolytic anemia",
+        "Malaria, susceptibility to",
+        "Anemia, nonspherocytic hemolytic, due to G6PD deficiency",
+        "not provided",
+        "Malaria, susceptibility to",
+        "Granulomatous disease, chronic, X-linked",
+        "Anemia, nonspherocytic hemolytic, due to G6PD deficiency",
+        "G6PD deficiency"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "moderate",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000100057.138 classifies this as 'Pathogenic/Likely pathogenic' (criteria provided, multiple submitters, no conflicts, 2/4 stars, last evaluated 2026/09/01). Input claimed 'Pathogenic': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "PAH",
+   "condition": "Phenylketonuria (PKU)",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Blood phenylalanine",
+   "verdict": "phase_unknown",
+   "verdict_label": "Phase unknown",
+   "bucket": "cannot_conclude",
+   "priority": "high",
+   "actionability": "Specialist review and confirmatory testing now",
+   "explanation": "Rule R-phase_unknown: two heterozygous pathogenic variants; cis/trans phase not determinable from unphased short reads.",
+   "coverage": {
+    "pct20x": 99.6,
+    "mean_dp": 142.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "PAH c.1222C>T (p.Arg408Trp): heterozygous, Pathogenic (ClinVar VCV000000577.156); passes QC (depth 88, GQ 99)",
+    "PAH c.1066-11G>A: heterozygous, Pathogenic (ClinVar VCV000000607.161); passes QC (depth 74, GQ 99)"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Phase unknown",
+     "what": "Whether the two PAH variants are on different copies (in trans)",
+     "why": "Unphased short-read data: in trans means likely affected, in cis means carrier only",
+     "next": "Parental testing or long-read phasing; Blood phenylalanine without waiting"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK1504/",
+    "https://medlineplus.gov/genetics/gene/pah/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr12",
+     "pos": "102840507",
+     "ref": "G",
+     "alt": "A",
+     "filter": "PASS",
+     "hgvsc": "c.1222C>T",
+     "hgvsp": "p.Arg408Trp",
+     "gt": "0/1",
+     "dp": 88.0,
+     "gq": 99.0,
+     "ad": [
+      45,
+      43
+     ],
+     "gnomad_af": "0.00027",
+     "input_classification": "Pathogenic",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.489,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "PAH|c.1222C>T",
+       "query": "PAH[gene] AND \"c.1222C>T\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:07Z",
+       "candidates": 1,
+       "uid": "577",
+       "accession": "VCV000000577.156",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/577/",
+       "title": "NM_000277.3(PAH):c.1222C>T (p.Arg408Trp)",
+       "classification": "Pathogenic",
+       "review_status": "reviewed by expert panel",
+       "stars": 3,
+       "last_evaluated": "2018/08/06",
+       "traits": [
+        "Phenylketonuria"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "strong",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000000577.156 classifies this as 'Pathogenic' (reviewed by expert panel, 3/4 stars, last evaluated 2018/08/06). Input claimed 'Pathogenic': concordant."
+     }
+    },
+    {
+     "chrom": "chr12",
+     "pos": "102852890",
+     "ref": "C",
+     "alt": "T",
+     "filter": "PASS",
+     "hgvsc": "c.1066-11G>A",
+     "hgvsp": "",
+     "gt": "0/1",
+     "dp": 74.0,
+     "gq": 99.0,
+     "ad": [
+      36,
+      38
+     ],
+     "gnomad_af": "0.00041",
+     "input_classification": "Pathogenic",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.514,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "PAH|c.1066-11G>A",
+       "query": "PAH[gene] AND \"c.1066-11G>A\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:10Z",
+       "candidates": 1,
+       "uid": "607",
+       "accession": "VCV000000607.161",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/607/",
+       "title": "NM_000277.3(PAH):c.1066-11G>A",
+       "classification": "Pathogenic",
+       "review_status": "reviewed by expert panel",
+       "stars": 3,
+       "last_evaluated": "2024/12/30",
+       "traits": [
+        "Phenylketonuria"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "strong",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000000607.161 classifies this as 'Pathogenic' (reviewed by expert panel, 3/4 stars, last evaluated 2024/12/30). Input claimed 'Pathogenic': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "BTD",
+   "condition": "Biotinidase deficiency",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Serum biotinidase activity",
+   "verdict": "uncertain",
+   "verdict_label": "Uncertain",
+   "bucket": "cannot_conclude",
+   "priority": "investigate",
+   "actionability": "Further investigation before reporting",
+   "explanation": "Rule R-uncertain: variant of uncertain significance, conflicting evidence or failed quality check present.",
+   "coverage": {
+    "pct20x": 99.1,
+    "mean_dp": 127.0
+   },
+   "technical_limit": false,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Uncertain variant",
+     "what": "Clinical significance of BTD c.1270G>C (p.Asp424His)",
+     "why": "Conflicting classifications of pathogenicity; ClinVar VCV000001900.126",
+     "next": "Serum biotinidase activity; family segregation; periodic reclassification review"
+    },
+    {
+     "type": "Conflicting evidence",
+     "what": "Which classification of BTD c.1270G>C (p.Asp424His) is correct",
+     "why": "Input says 'Pathogenic', ClinVar VCV000001900.126 says 'Conflicting classifications of pathogenicity'",
+     "next": "Specialist variant review before reporting"
+    },
+    {
+     "type": "Genotype is not phenotype",
+     "what": "What BTD c.1270G>C (p.Asp424His) means for this baby",
+     "why": "Partial-deficiency allele (legacy name D444H): homozygotes usually keep about 50% enzyme activity and are often asymptomatic",
+     "next": "Serum biotinidase activity"
+    }
+   ],
+   "conflicting_evidence": 1,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/btd/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr3",
+     "pos": "15645186",
+     "ref": "G",
+     "alt": "C",
+     "filter": "PASS",
+     "hgvsc": "c.1270G>C",
+     "hgvsp": "p.Asp424His",
+     "gt": "1/1",
+     "dp": 77.0,
+     "gq": 99.0,
+     "ad": [
+      0,
+      77
+     ],
+     "gnomad_af": "0.039",
+     "input_classification": "Pathogenic",
+     "note": "Partial-deficiency allele (legacy name D444H): homozygotes usually keep about 50% enzyme activity and are often asymptomatic",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": false,
+      "hom": true,
+      "hemi": false,
+      "zygosity": "homozygous",
+      "allele_balance": null,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "BTD|c.1270G>C",
+       "query": "BTD[gene] AND \"c.1270G>C\"[varname]",
+       "retrieved_at": "2026-12-05T13:11:48Z",
+       "candidates": 3,
+       "uid": "1900",
+       "accession": "VCV000001900.126",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/1900/",
+       "title": "NM_001370658.1(BTD):c.1270G>C (p.Asp424His)",
+       "classification": "Conflicting classifications of pathogenicity",
+       "review_status": "criteria provided, conflicting classifications",
+       "stars": 1,
+       "last_evaluated": "2026/09/01",
+       "traits": [
+        "Fetal anomalies with a likely genetic cause",
+        "BTD-related disorder",
+        "Possible mitochondrial disorder - nuclear genes",
+        "Inborn genetic diseases",
+        "not provided",
+        "Biotinidase deficiency",
+        "Optic neuropathy"
+       ],
+       "source": "cache"
+      },
+      "concordance": "discordant",
+      "strength": "limited",
+      "effective_class": "conflicting",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000001900.126 classifies this as 'Conflicting classifications of pathogenicity' (criteria provided, conflicting classifications, 1/4 stars, last evaluated 2026/09/01). Input claimed 'Pathogenic': discordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "CFTR",
+   "condition": "Cystic Fibrosis",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "IRT, then sweat chloride",
+   "verdict": "uncertain",
+   "verdict_label": "Uncertain",
+   "bucket": "cannot_conclude",
+   "priority": "investigate",
+   "actionability": "Further investigation before reporting",
+   "explanation": "Rule R-uncertain: variant of uncertain significance, conflicting evidence or failed quality check present.",
+   "coverage": {
+    "pct20x": 99.3,
+    "mean_dp": 139.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "CFTR c.1521_1523del (p.Phe508del): heterozygous, Pathogenic (ClinVar VCV000007105.216); passes QC (depth 110, GQ 99)"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Uncertain variant",
+     "what": "Clinical significance of CFTR c.1210-34TG[11]T[5]",
+     "why": "Conflicting classifications; not found in ClinVar",
+     "next": "IRT, then sweat chloride; family segregation; periodic reclassification review"
+    },
+    {
+     "type": "Genotype is not phenotype",
+     "what": "What CFTR c.1210-34TG[11]T[5] means for this baby",
+     "why": "5T variant of varying clinical consequence: penetrance depends on the TG repeat and what is in cis",
+     "next": "IRT, then sweat chloride"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK1250/",
+    "https://medlineplus.gov/genetics/gene/cftr/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr7",
+     "pos": "117548628",
+     "ref": "TG",
+     "alt": "T",
+     "filter": "PASS",
+     "hgvsc": "c.1210-34TG[11]T[5]",
+     "hgvsp": "",
+     "gt": "0/1",
+     "dp": 64.0,
+     "gq": 72.0,
+     "ad": [
+      35,
+      29
+     ],
+     "gnomad_af": "0.05",
+     "input_classification": "Conflicting classifications",
+     "note": "5T variant of varying clinical consequence: penetrance depends on the TG repeat and what is in cis",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.453,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Conflicting classifications",
+      "input_class": "conflicting",
+      "clinvar": {
+       "status": "not_found",
+       "key": "CFTR|c.1210-34TG[11]T[5]",
+       "query": "CFTR[gene] AND \"c.1210-34TG[11]T[5]\"[varname]",
+       "retrieved_at": "2026-12-05T13:11:58Z",
+       "candidates": 0,
+       "source": "cache"
+      },
+      "concordance": "unverified",
+      "strength": "none",
+      "effective_class": "conflicting",
+      "condition_match": null,
+      "explanation": "No matching ClinVar record (not_found); the input classification 'Conflicting classifications' could not be independently verified."
+     }
+    },
+    {
+     "chrom": "chr7",
+     "pos": "117559591",
+     "ref": "CTTT",
+     "alt": "C",
+     "filter": "PASS",
+     "hgvsc": "c.1521_1523del",
+     "hgvsp": "p.Phe508del",
+     "gt": "0/1",
+     "dp": 110.0,
+     "gq": 99.0,
+     "ad": [
+      57,
+      53
+     ],
+     "gnomad_af": "0.0072",
+     "input_classification": "Pathogenic",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.482,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "CFTR|c.1521_1523del",
+       "query": "CFTR[gene] AND \"c.1521_1523del\"[varname]",
+       "retrieved_at": "2026-12-05T13:11:59Z",
+       "candidates": 2,
+       "uid": "7105",
+       "accession": "VCV000007105.216",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/7105/",
+       "title": "NM_000492.3(CFTR):c.1521_1523del (p.Phe508del)",
+       "classification": "Pathogenic",
+       "review_status": "practice guideline",
+       "stars": 4,
+       "last_evaluated": "2004/03/03",
+       "traits": [
+        "Cystic fibrosis"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "strong",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000007105.216 classifies this as 'Pathogenic' (practice guideline, 4/4 stars, last evaluated 2004/03/03). Input claimed 'Pathogenic': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "GALT",
+   "condition": "Classic galactosemia",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "GALT enzyme activity",
+   "verdict": "uncertain",
+   "verdict_label": "Uncertain",
+   "bucket": "cannot_conclude",
+   "priority": "investigate",
+   "actionability": "Further investigation before reporting",
+   "explanation": "Rule R-uncertain: variant of uncertain significance, conflicting evidence or failed quality check present.",
+   "coverage": {
+    "pct20x": 97.8,
+    "mean_dp": 118.0
+   },
+   "technical_limit": false,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Failed quality check",
+     "what": "Whether GALT c.563A>G (p.Gln188Arg) is real",
+     "why": "FILTER=LowQual; read depth 12.0 < 20; genotype quality 25.0 < 30",
+     "next": "Orthogonal confirmation (Sanger) or repeat sample; GALT enzyme activity"
+    },
+    {
+     "type": "Conflicting evidence",
+     "what": "Which classification of GALT c.563A>G (p.Gln188Arg) is correct",
+     "why": "Input says 'Pathogenic', ClinVar VCV000003614.145 says 'Conflicting classifications of pathogenicity'",
+     "next": "Specialist variant review before reporting"
+    }
+   ],
+   "conflicting_evidence": 1,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/galt/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr9",
+     "pos": "34648167",
+     "ref": "A",
+     "alt": "G",
+     "filter": "LowQual",
+     "hgvsc": "c.563A>G",
+     "hgvsp": "p.Gln188Arg",
+     "gt": "0/1",
+     "dp": 12.0,
+     "gq": 25.0,
+     "ad": [
+      8,
+      4
+     ],
+     "gnomad_af": "0.0031",
+     "input_classification": "Pathogenic",
+     "note": "",
+     "qc": {
+      "fails": [
+       "FILTER=LowQual",
+       "read depth 12.0 < 20",
+       "genotype quality 25.0 < 30"
+      ],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.333,
+      "qc_pass": false
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "GALT|c.563A>G",
+       "query": "GALT[gene] AND \"c.563A>G\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:02Z",
+       "candidates": 1,
+       "uid": "3614",
+       "accession": "VCV000003614.145",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/3614/",
+       "title": "NM_000155.4(GALT):c.563A>G (p.Gln188Arg)",
+       "classification": "Conflicting classifications of pathogenicity",
+       "review_status": "criteria provided, conflicting classifications",
+       "stars": 1,
+       "last_evaluated": "2026/10/08",
+       "traits": [
+        "GALT-related disorder",
+        "Inborn genetic diseases",
+        "Galactosemia",
+        "not provided",
+        "Deficiency of UDPglucose-hexose-1-phosphate uridylyltransferase"
+       ],
+       "source": "cache"
+      },
+      "concordance": "discordant",
+      "strength": "limited",
+      "effective_class": "conflicting",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000003614.145 classifies this as 'Conflicting classifications of pathogenicity' (criteria provided, conflicting classifications, 1/4 stars, last evaluated 2026/10/08). Input claimed 'Pathogenic': discordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "IL2RG",
+   "condition": "X-linked SCID",
+   "inheritance": "X-linked",
+   "confirmatory_test": "TREC assay, lymphocyte subsets",
+   "verdict": "uncertain",
+   "verdict_label": "Uncertain",
+   "bucket": "cannot_conclude",
+   "priority": "investigate",
+   "actionability": "Further investigation before reporting",
+   "explanation": "Rule R-uncertain: variant of uncertain significance, conflicting evidence or failed quality check present.",
+   "coverage": {
+    "pct20x": 100.0,
+    "mean_dp": 104.0
+   },
+   "technical_limit": false,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Failed quality check",
+     "what": "Whether IL2RG c.854C>T (p.Ala285Val) is real",
+     "why": "allele balance 0.23 outside 0.25-0.75; heterozygous call on the X chromosome of a male sample (biologically implausible)",
+     "next": "Check sample identity and sex; repeat extraction; TREC assay, lymphocyte subsets"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/il2rg/"
+   ],
+   "variants": [
+    {
+     "chrom": "chrX",
+     "pos": "71110488",
+     "ref": "C",
+     "alt": "T",
+     "filter": "PASS",
+     "hgvsc": "c.854C>T",
+     "hgvsp": "p.Ala285Val",
+     "gt": "0/1",
+     "dp": 40.0,
+     "gq": 61.0,
+     "ad": [
+      31,
+      9
+     ],
+     "gnomad_af": "0.00002",
+     "input_classification": "Uncertain significance",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [
+       "allele balance 0.23 outside 0.25-0.75",
+       "heterozygous call on the X chromosome of a male sample (biologically implausible)"
+      ],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.225,
+      "qc_pass": false
+     },
+     "evidence": {
+      "input_claim": "Uncertain significance",
+      "input_class": "vus",
+      "clinvar": {
+       "status": "not_found",
+       "key": "IL2RG|c.854C>T",
+       "query": "IL2RG[gene] AND \"c.854C>T\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:14Z",
+       "candidates": 0,
+       "source": "cache"
+      },
+      "concordance": "unverified",
+      "strength": "none",
+      "effective_class": "vus",
+      "condition_match": null,
+      "explanation": "No matching ClinVar record (not_found); the input classification 'Uncertain significance' could not be independently verified."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "CYP21A2",
+   "condition": "Congenital Adrenal Hyperplasia",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "17-OHP (second-tier LC-MS/MS), then CYP21A2 long-range PCR",
+   "verdict": "not_assessable",
+   "verdict_label": "Not assessable",
+   "bucket": "not_assessed",
+   "priority": "not_assessable",
+   "actionability": "Alternative assay required; do not report as negative",
+   "explanation": "Rule R-not_assessable: method cannot assess this gene reliably.",
+   "coverage": {
+    "pct20x": 58.5,
+    "mean_dp": 19.0
+   },
+   "technical_limit": true,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Method cannot see it",
+     "what": "CYP21A2 deletions, gene conversions and chimeras",
+     "why": "The pseudogene CYP21A1P is about 98% identical; most disease alleles derive from it and are invisible to short reads",
+     "next": "17-OHP (second-tier LC-MS/MS); long-range PCR or long-read sequencing"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK1171/",
+    "https://medlineplus.gov/genetics/gene/cyp21a2/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "GCDH",
+   "condition": "Glutaric acidemia type I",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Acylcarnitines (C5DC)",
+   "verdict": "not_assessable",
+   "verdict_label": "Not assessable",
+   "bucket": "not_assessed",
+   "priority": "not_assessable",
+   "actionability": "Alternative assay required; do not report as negative",
+   "explanation": "Rule R-not_assessable: coverage below threshold or not reported.",
+   "coverage": {
+    "pct20x": 88.9,
+    "mean_dp": 70.0
+   },
+   "technical_limit": false,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Low coverage",
+     "what": "Variants in the 11.1% of GCDH targets read below 20x",
+     "why": "88.9% of target bases at >=20x, below the 95% threshold",
+     "next": "Fill-in Sanger or recapture; Acylcarnitines (C5DC)"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/gcdh/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "HBA1/HBA2",
+   "condition": "Alpha-thalassemia",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Hb HPLC; gap-PCR or MLPA",
+   "verdict": "not_assessable",
+   "verdict_label": "Not assessable",
+   "bucket": "not_assessed",
+   "priority": "not_assessable",
+   "actionability": "Alternative assay required; do not report as negative",
+   "explanation": "Rule R-not_assessable: method cannot assess this gene reliably.",
+   "coverage": {
+    "pct20x": 71.2,
+    "mean_dp": 48.0
+   },
+   "technical_limit": true,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Method cannot see it",
+     "what": "Alpha-globin gene deletions (-alpha3.7, --SEA and others)",
+     "why": "Alpha-thalassemia is mostly caused by deletions in a duplicated, highly similar region; short-read variant calling cannot count gene copies",
+     "next": "Gap-PCR or MLPA; Hb Bart's on the biochemical screen"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/hba1/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "IDUA",
+   "condition": "MPS I",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "IDUA enzyme activity",
+   "verdict": "not_assessable",
+   "verdict_label": "Not assessable",
+   "bucket": "not_assessed",
+   "priority": "not_assessable",
+   "actionability": "Alternative assay required; do not report as negative",
+   "explanation": "Rule R-not_assessable: coverage below threshold or not reported.",
+   "coverage": {
+    "pct20x": 82.4,
+    "mean_dp": 61.0
+   },
+   "technical_limit": false,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Low coverage",
+     "what": "Variants in the 17.6% of IDUA targets read below 20x",
+     "why": "82.4% of target bases at >=20x, below the 95% threshold",
+     "next": "Fill-in Sanger or recapture; IDUA enzyme activity"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/idua/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr4",
+     "pos": "996520",
+     "ref": "G",
+     "alt": "A",
+     "filter": "PASS",
+     "hgvsc": "c.1081G>A",
+     "hgvsp": "p.Ala361Thr",
+     "gt": "0/1",
+     "dp": 31.0,
+     "gq": 99.0,
+     "ad": [
+      16,
+      15
+     ],
+     "gnomad_af": "0.08",
+     "input_classification": "Benign",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.484,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Benign",
+      "input_class": "benign",
+      "clinvar": {
+       "status": "found",
+       "key": "IDUA|c.1081G>A",
+       "query": "IDUA[gene] AND \"c.1081G>A\"[varname]",
+       "retrieved_at": "2026-12-05T13:11:50Z",
+       "candidates": 1,
+       "uid": "92624",
+       "accession": "VCV000092624.46",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/92624/",
+       "title": "NM_000203.5(IDUA):c.1081G>A (p.Ala361Thr)",
+       "classification": "Benign",
+       "review_status": "reviewed by expert panel",
+       "stars": 3,
+       "last_evaluated": "2024/12/06",
+       "traits": [
+        "Mucopolysaccharidosis type 1"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "strong",
+      "effective_class": "benign",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000092624.46 classifies this as 'Benign' (reviewed by expert panel, 3/4 stars, last evaluated 2024/12/06). Input claimed 'Benign': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "SMN1",
+   "condition": "Spinal muscular atrophy",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "SMN1 exon 7 copy number (qPCR or MLPA)",
+   "verdict": "not_assessable",
+   "verdict_label": "Not assessable",
+   "bucket": "not_assessed",
+   "priority": "not_assessable",
+   "actionability": "Alternative assay required; do not report as negative",
+   "explanation": "Rule R-not_assessable: method cannot assess this gene reliably.",
+   "coverage": {
+    "pct20x": 64.0,
+    "mean_dp": 22.0
+   },
+   "technical_limit": true,
+   "can_conclude": [],
+   "cannot_conclude": [
+    {
+     "type": "Method cannot see it",
+     "what": "SMN1 exon 7 homozygous deletion (the cause of about 95% of SMA)",
+     "why": "SMN2 differs from SMN1 by a few bases, so reads map ambiguously and copy number is not called from short-read panel data",
+     "next": "SMN1 qPCR or MLPA, with SMN2 copy number"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/smn1/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "ACADM",
+   "condition": "MCAD deficiency",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Acylcarnitine profile (C8)",
+   "verdict": "carrier",
+   "verdict_label": "Carrier",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-carrier: single heterozygous pathogenic variant in an autosomal recessive gene.",
+   "coverage": {
+    "pct20x": 100.0,
+    "mean_dp": 155.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "ACADM c.985A>G (p.Lys329Glu): heterozygous, Pathogenic/Likely pathogenic (ClinVar VCV000003586.140); passes QC (depth 96, GQ 99)"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Second variant not excluded",
+     "what": "Whether a second ACADM variant is present",
+     "why": "Deep intronic, regulatory and exon-level deletion variants are outside what the panel detects",
+     "next": "Acylcarnitine profile (C8) if clinically indicated"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/acadm/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr1",
+     "pos": "75761161",
+     "ref": "A",
+     "alt": "G",
+     "filter": "PASS",
+     "hgvsc": "c.985A>G",
+     "hgvsp": "p.Lys329Glu",
+     "gt": "0/1",
+     "dp": 96.0,
+     "gq": 99.0,
+     "ad": [
+      50,
+      46
+     ],
+     "gnomad_af": "0.0051",
+     "input_classification": "Pathogenic",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.479,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "ACADM|c.985A>G",
+       "query": "ACADM[gene] AND \"c.985A>G\"[varname]",
+       "retrieved_at": "2026-12-05T13:11:45Z",
+       "candidates": 1,
+       "uid": "3586",
+       "accession": "VCV000003586.140",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/3586/",
+       "title": "NM_000016.6(ACADM):c.985A>G (p.Lys329Glu)",
+       "classification": "Pathogenic/Likely pathogenic",
+       "review_status": "criteria provided, multiple submitters, no conflicts",
+       "stars": 2,
+       "last_evaluated": "2026/09/01",
+       "traits": [
+        "ACADM-related disorder",
+        "MCADD - Medium-chain acyl-CoA dehydrogenase deficiency \u2013 full ACADM sequencing newborn screening follow up",
+        "Inborn genetic diseases",
+        "not provided",
+        "Medium-chain acyl-coenzyme A dehydrogenase deficiency",
+        "Epileptic spasm",
+        "See cases"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "moderate",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000003586.140 classifies this as 'Pathogenic/Likely pathogenic' (criteria provided, multiple submitters, no conflicts, 2/4 stars, last evaluated 2026/09/01). Input claimed 'Pathogenic': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "ACADVL",
+   "condition": "VLCAD deficiency",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Acylcarnitine profile (C14:1)",
+   "verdict": "no_finding",
+   "verdict_label": "No finding",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-no_finding: no reportable variant and coverage 98.9% >= 95.0%.",
+   "coverage": {
+    "pct20x": 98.9,
+    "mean_dp": 131.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "No reportable variant; 98.9% of targets read at >=20x (mean 131x)"
+   ],
+   "cannot_conclude": [],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/acadvl/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "ADA",
+   "condition": "ADA-SCID",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "TREC assay, ADA activity",
+   "verdict": "no_finding",
+   "verdict_label": "No finding",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-no_finding: no reportable variant and coverage 98.2% >= 95.0%.",
+   "coverage": {
+    "pct20x": 98.2,
+    "mean_dp": 121.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "No reportable variant; 98.2% of targets read at >=20x (mean 121x)"
+   ],
+   "cannot_conclude": [],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/ada/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "FAH",
+   "condition": "Tyrosinemia type I",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Succinylacetone",
+   "verdict": "no_finding",
+   "verdict_label": "No finding",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-no_finding: no reportable variant and coverage 99.2% >= 95.0%.",
+   "coverage": {
+    "pct20x": 99.2,
+    "mean_dp": 129.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "No reportable variant; 99.2% of targets read at >=20x (mean 129x)"
+   ],
+   "cannot_conclude": [],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/fah/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "GAA",
+   "condition": "Pompe disease",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "GAA enzyme activity",
+   "verdict": "carrier",
+   "verdict_label": "Carrier",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-carrier: single heterozygous pathogenic variant in an autosomal recessive gene.",
+   "coverage": {
+    "pct20x": 96.5,
+    "mean_dp": 112.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "GAA c.-32-13T>G: heterozygous, Pathogenic (ClinVar VCV000004027.146); passes QC (depth 83, GQ 99)"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Second variant not excluded",
+     "what": "Whether a second GAA variant is present",
+     "why": "Deep intronic, regulatory and exon-level deletion variants are outside what the panel detects",
+     "next": "GAA enzyme activity if clinically indicated"
+    },
+    {
+     "type": "Genotype is not phenotype",
+     "what": "What GAA c.-32-13T>G means for this baby",
+     "why": "Late-onset Pompe allele: age of onset and severity cannot be predicted",
+     "next": "GAA enzyme activity"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/gaa/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr17",
+     "pos": "80104542",
+     "ref": "T",
+     "alt": "G",
+     "filter": "PASS",
+     "hgvsc": "c.-32-13T>G",
+     "hgvsp": "",
+     "gt": "0/1",
+     "dp": 83.0,
+     "gq": 99.0,
+     "ad": [
+      41,
+      42
+     ],
+     "gnomad_af": "0.0035",
+     "input_classification": "Pathogenic",
+     "note": "Late-onset Pompe allele: age of onset and severity cannot be predicted",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.506,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "GAA|c.-32-13T>G",
+       "query": "GAA[gene] AND \"c.-32-13T>G\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:12Z",
+       "candidates": 1,
+       "uid": "4027",
+       "accession": "VCV000004027.146",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/4027/",
+       "title": "NM_000152.5(GAA):c.-32-13T>G",
+       "classification": "Pathogenic",
+       "review_status": "reviewed by expert panel",
+       "stars": 3,
+       "last_evaluated": "2024/10/01",
+       "traits": [
+        "Glycogen storage disease, type II"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "strong",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000004027.146 classifies this as 'Pathogenic' (reviewed by expert panel, 3/4 stars, last evaluated 2024/10/01). Input claimed 'Pathogenic': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "HBB",
+   "condition": "Sickle cell disease / beta-thalassemia",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Hb HPLC or electrophoresis",
+   "verdict": "carrier",
+   "verdict_label": "Carrier",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-carrier: single heterozygous pathogenic variant in an autosomal recessive gene.",
+   "coverage": {
+    "pct20x": 100.0,
+    "mean_dp": 160.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "HBB c.20A>T (p.Glu7Val): heterozygous, Pathogenic (ClinVar VCV000015333.185); passes QC (depth 101, GQ 99)"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Second variant not excluded",
+     "what": "Whether a second HBB variant is present",
+     "why": "Deep intronic, regulatory and exon-level deletion variants are outside what the panel detects",
+     "next": "Hb HPLC or electrophoresis if clinically indicated"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/hbb/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr11",
+     "pos": "5227002",
+     "ref": "T",
+     "alt": "A",
+     "filter": "PASS",
+     "hgvsc": "c.20A>T",
+     "hgvsp": "p.Glu7Val",
+     "gt": "0/1",
+     "dp": 101.0,
+     "gq": 99.0,
+     "ad": [
+      52,
+      49
+     ],
+     "gnomad_af": "0.0025",
+     "input_classification": "Pathogenic",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.485,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Pathogenic",
+      "input_class": "plp",
+      "clinvar": {
+       "status": "found",
+       "key": "HBB|c.20A>T",
+       "query": "HBB[gene] AND \"c.20A>T\"[varname]",
+       "retrieved_at": "2026-12-05T13:12:05Z",
+       "candidates": 9,
+       "uid": "15333",
+       "accession": "VCV000015333.185",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/",
+       "title": "NM_000518.5(HBB):c.20A>T (p.Glu7Val)",
+       "classification": "Pathogenic",
+       "review_status": "criteria provided, multiple submitters, no conflicts",
+       "stars": 2,
+       "last_evaluated": "2026/07/01",
+       "traits": [
+        "Hereditary persistence of fetal hemoglobin",
+        "METHEMOGLOBINEMIA, BETA TYPE",
+        "Malaria, susceptibility to",
+        "Dominant beta-thalassemia",
+        "Beta-thalassemia HBB/LCRB",
+        "Erythrocytosis, familial, 6",
+        "Hb SS disease",
+        "Heinz body anemia",
+        "Hereditary persistence of fetal hemoglobin",
+        "alpha Thalassemia",
+        "Dominant beta-thalassemia",
+        "Beta-thalassemia HBB/LCRB"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "moderate",
+      "effective_class": "plp",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000015333.185 classifies this as 'Pathogenic' (criteria provided, multiple submitters, no conflicts, 2/4 stars, last evaluated 2026/07/01). Input claimed 'Pathogenic': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "IVD",
+   "condition": "Isovaleric acidemia",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Acylcarnitines (C5)",
+   "verdict": "no_finding",
+   "verdict_label": "No finding",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-no_finding: no reportable variant and coverage 98.7% >= 95.0%.",
+   "coverage": {
+    "pct20x": 98.7,
+    "mean_dp": 128.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "No reportable variant; 98.7% of targets read at >=20x (mean 128x)"
+   ],
+   "cannot_conclude": [],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/ivd/"
+   ],
+   "variants": []
+  },
+  {
+   "gene": "MMUT",
+   "condition": "Methylmalonic acidemia",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Acylcarnitines (C3), urine organic acids",
+   "verdict": "no_finding",
+   "verdict_label": "No finding",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-no_finding: no reportable variant and coverage 99.5% >= 95.0%.",
+   "coverage": {
+    "pct20x": 99.5,
+    "mean_dp": 133.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "No reportable variant; 99.5% of targets read at >=20x (mean 133x)"
+   ],
+   "cannot_conclude": [],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/mmut/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr6",
+     "pos": "49436522",
+     "ref": "T",
+     "alt": "C",
+     "filter": "PASS",
+     "hgvsc": "c.2011A>G",
+     "hgvsp": "p.Ile671Val",
+     "gt": "0/1",
+     "dp": 89.0,
+     "gq": 99.0,
+     "ad": [
+      44,
+      45
+     ],
+     "gnomad_af": "0.21",
+     "input_classification": "Benign",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": true,
+      "hom": false,
+      "hemi": false,
+      "zygosity": "heterozygous",
+      "allele_balance": 0.506,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Benign",
+      "input_class": "benign",
+      "clinvar": {
+       "status": "found",
+       "key": "MMUT|c.2011A>G",
+       "query": "MMUT[gene] AND \"c.2011A>G\"[varname]",
+       "retrieved_at": "2026-12-05T13:11:55Z",
+       "candidates": 1,
+       "uid": "92685",
+       "accession": "VCV000092685.43",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/92685/",
+       "title": "NM_000255.4(MMUT):c.2011A>G (p.Ile671Val)",
+       "classification": "Benign",
+       "review_status": "criteria provided, multiple submitters, no conflicts",
+       "stars": 2,
+       "last_evaluated": "2026/02/04",
+       "traits": [
+        "not specified",
+        "not provided",
+        "Methylmalonic aciduria due to methylmalonyl-CoA mutase deficiency"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "moderate",
+      "effective_class": "benign",
+      "condition_match": true,
+      "explanation": "ClinVar VCV000092685.43 classifies this as 'Benign' (criteria provided, multiple submitters, no conflicts, 2/4 stars, last evaluated 2026/02/04). Input claimed 'Benign': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "SLC22A5",
+   "condition": "Carnitine uptake defect",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "Free carnitine (C0)",
+   "verdict": "no_finding",
+   "verdict_label": "No finding",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-no_finding: no reportable variant and coverage 99.4% >= 95.0%.",
+   "coverage": {
+    "pct20x": 99.4,
+    "mean_dp": 136.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "No reportable variant; 99.4% of targets read at >=20x (mean 136x)"
+   ],
+   "cannot_conclude": [],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://medlineplus.gov/genetics/gene/slc22a5/"
+   ],
+   "variants": [
+    {
+     "chrom": "chr5",
+     "pos": "132369211",
+     "ref": "C",
+     "alt": "T",
+     "filter": "PASS",
+     "hgvsc": "c.135C>T",
+     "hgvsp": "p.(=)",
+     "gt": "1/1",
+     "dp": 70.0,
+     "gq": 99.0,
+     "ad": [
+      0,
+      70
+     ],
+     "gnomad_af": "0.12",
+     "input_classification": "Likely benign",
+     "note": "",
+     "qc": {
+      "fails": [],
+      "flags": [],
+      "het": false,
+      "hom": true,
+      "hemi": false,
+      "zygosity": "homozygous",
+      "allele_balance": null,
+      "qc_pass": true
+     },
+     "evidence": {
+      "input_claim": "Likely benign",
+      "input_class": "benign",
+      "clinvar": {
+       "status": "found",
+       "key": "SLC22A5|c.135C>T",
+       "query": "SLC22A5[gene] AND \"c.135C>T\"[varname]",
+       "retrieved_at": "2026-12-05T13:11:53Z",
+       "candidates": 1,
+       "uid": "1094751",
+       "accession": "VCV001094751.9",
+       "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/1094751/",
+       "title": "NM_003060.4(SLC22A5):c.135C>T (p.Thr45=)",
+       "classification": "Likely benign",
+       "review_status": "criteria provided, single submitter",
+       "stars": 1,
+       "last_evaluated": "2025/12/08",
+       "traits": [
+        "Renal carnitine transport defect"
+       ],
+       "source": "cache"
+      },
+      "concordance": "concordant",
+      "strength": "limited",
+      "effective_class": "benign",
+      "condition_match": true,
+      "explanation": "ClinVar VCV001094751.9 classifies this as 'Likely benign' (criteria provided, single submitter, 1/4 stars, last evaluated 2025/12/08). Input claimed 'Likely benign': concordant."
+     }
+    }
+   ]
+  },
+  {
+   "gene": "TSHR",
+   "condition": "Congenital Hypothyroidism",
+   "inheritance": "Autosomal Recessive",
+   "confirmatory_test": "TSH and free T4",
+   "verdict": "no_finding",
+   "verdict_label": "No finding",
+   "bucket": "can_conclude",
+   "priority": "low",
+   "actionability": "No immediate action from this panel",
+   "explanation": "Rule R-no_finding: no reportable variant and coverage 97.0% >= 95.0%.",
+   "coverage": {
+    "pct20x": 97.0,
+    "mean_dp": 117.0
+   },
+   "technical_limit": false,
+   "can_conclude": [
+    "No reportable variant; 97.0% of targets read at >=20x (mean 117x)"
+   ],
+   "cannot_conclude": [
+    {
+     "type": "Genotype is not phenotype",
+     "what": "Whether congenital hypothyroidism is excluded",
+     "why": "Most congenital hypothyroidism is not monogenic (thyroid dysgenesis), so a clean TSHR result does not exclude it",
+     "next": "TSH and free T4"
+    }
+   ],
+   "conflicting_evidence": 0,
+   "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK1467/",
+    "https://medlineplus.gov/genetics/gene/tshr/"
+   ],
+   "variants": []
+  }
+ ],
+ "standing_limits": [
+  {
+   "question": "Does the newborn have a disease?",
+   "limitation": "Screening genotypes alone cannot establish a diagnosis. Confirmatory biochemical or clinical testing is required."
+  },
+  {
+   "question": "Will the newborn develop the condition?",
+   "limitation": "Penetrance, modifier genes and environment are not measured by this panel."
+  },
+  {
+   "question": "How severe will the disease be?",
+   "limitation": "Severity cannot be reliably predicted from genotype alone."
+  },
+  {
+   "question": "Does the newborn require treatment?",
+   "limitation": "Treatment decisions require clinical assessment and confirmed diagnosis."
+  },
+  {
+   "question": "Is an uncertain variant disease-causing?",
+   "limitation": "Insufficient evidence currently prevents classification; it may be reclassified later."
+  },
+  {
+   "question": "Is the newborn free from genetic disorders?",
+   "limitation": "A negative panel cannot exclude conditions outside the panel, structural variants, repeat expansions, low-level mosaicism or variants in poorly covered regions."
+  }
+ ],
+ "sample_limits": [
+  {
+   "type": "Failed quality check",
+   "what": "Sample identity and genetic sex",
+   "why": "Heterozygous X-chromosome call in a sample reported as male: sex mismatch, XXY, contamination or artefact cannot be told apart",
+   "next": "Sex check (X/Y markers), confirm sample identity"
+  },
+  {
+   "type": "Method cannot see it",
+   "what": "Copy-number changes, structural variants, repeat expansions, low-level mosaicism",
+   "why": "Not called by this pipeline",
+   "next": "CNV-aware analysis or MLPA where clinically relevant"
+  },
+  {
+   "type": "Not tested",
+   "what": "Conditions outside the 22 panel genes",
+   "why": "Not on the panel",
+   "next": "Standard newborn blood-spot biochemistry"
+  }
+ ],
+ "audit": {
+  "steps": [
+   {
+    "n": 1,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "plan",
+    "tool": "planner (rule-based intent routing)",
+    "params": {
+     "question": "Does this baby have PKU?"
+    },
+    "detail": "intent=diagnosis; refuse_diagnostic_answer=True; workflow=validate_input > sample_qc > coverage_check > variant_qc > evidence_retrieval > evidence_validation > gene_triage > prioritisation > uncertainty_analysis > report"
+   },
+   {
+    "n": 2,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "load_rules",
+    "tool": "load_rules",
+    "params": {
+     "path": "C:\\Users\\97477\\Desktop\\Hackathon\\newborn-panel-triage\\rules\\nbs_panel_rules.json"
+    },
+    "detail": "rules_version 2026.12-nb-v2, 22 genes",
+    "sha256": "0887fa2f5bfecfe6ba0efded75e6ffbf714259dc718b1b67b694cb4d20a578fa"
+   },
+   {
+    "n": 3,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "validate_input",
+    "tool": "parse_vcf",
+    "params": {
+     "path": "C:\\Users\\97477\\Desktop\\Hackathon\\newborn-panel-triage\\demo\\demo_newborn.vcf"
+    },
+    "detail": "sample NB-SIM-0042: 15 records, coverage for 22 genes",
+    "sha256": "4ed55a8e727a16f7b9ffb95036a9bdb4a834baafedfb61841cd226c5e48d53e1"
+   },
+   {
+    "n": 4,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "sample_qc",
+    "tool": "sample_qc",
+    "params": {
+     "max_contamination": 0.02
+    },
+    "detail": "reported sex M; contamination 0.004"
+   },
+   {
+    "n": 5,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "coverage_check",
+    "tool": "coverage_check",
+    "params": {
+     "min_pct_target_20x": 95.0
+    },
+    "detail": "16/22 genes meet threshold; below or missing: HBA1/HBA2, IDUA, ABCD1, SMN1, CYP21A2, GCDH"
+   },
+   {
+    "n": 6,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "variant_qc",
+    "tool": "variant_qc",
+    "params": {
+     "min_read_depth": 20.0,
+     "min_genotype_quality": 30.0,
+     "allele_balance_range": [
+      0.25,
+      0.75
+     ]
+    },
+    "detail": "13/15 panel variants pass QC"
+   },
+   {
+    "n": 7,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "evidence_retrieval",
+    "tool": "ClinVar via NCBI E-utilities (esearch + esummary)",
+    "params": {
+     "mode": "cache",
+     "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils",
+     "tool": "clawbio_newborn_panel_triage",
+     "cache": "C:\\Users\\97477\\Desktop\\Hackathon\\newborn-panel-triage\\evidence_cache\\clinvar_cache.json"
+    },
+    "detail": "13/15 variants matched a ClinVar record; 0 live API calls; 0.0s",
+    "cache_sha256": "d9c0b67b499f84f40196686036a18bcd2d98dc175795499b89474929949b5b3e"
+   },
+   {
+    "n": 8,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "evidence_validation",
+    "tool": "validate_evidence (input claim vs ClinVar, review-status stars, condition match)",
+    "params": {},
+    "detail": "concordant: 10, discordant: 3, unverified: 2"
+   },
+   {
+    "n": 9,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "gene_triage",
+    "tool": "triage_gene (rule engine R-*)",
+    "params": {
+     "rules_version": "2026.12-nb-v2"
+    },
+    "detail": "22 genes triaged; 22 rule decisions recorded"
+   },
+   {
+    "n": 10,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "prioritisation",
+    "tool": "prioritise",
+    "params": {},
+    "detail": "high: 3, investigate: 4, not_assessable: 5, low: 10"
+   },
+   {
+    "n": 11,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "uncertainty_analysis",
+    "tool": "uncertainty_analysis",
+    "params": {},
+    "detail": "27 open questions (24 gene-level, 3 sample-level)"
+   },
+   {
+    "n": 12,
+    "time": "2026-12-05T13:23:21Z",
+    "step": "answer_question",
+    "tool": "answer_question",
+    "params": {
+     "intent": "diagnosis"
+    },
+    "detail": "status=CANNOT_CONCLUDE"
+   }
+  ],
+  "decisions": [
+   {
+    "gene": "PAH",
+    "rule": "R-phase_unknown",
+    "outcome": "Phase unknown",
+    "because": "two heterozygous pathogenic variants; cis/trans phase not determinable from unphased short reads"
+   },
+   {
+    "gene": "ACADM",
+    "rule": "R-carrier",
+    "outcome": "Carrier",
+    "because": "single heterozygous pathogenic variant in an autosomal recessive gene"
+   },
+   {
+    "gene": "ACADVL",
+    "rule": "R-no_finding",
+    "outcome": "No finding",
+    "because": "no reportable variant and coverage 98.9% >= 95.0%"
+   },
+   {
+    "gene": "GALT",
+    "rule": "R-uncertain",
+    "outcome": "Uncertain",
+    "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+   },
+   {
+    "gene": "BTD",
+    "rule": "R-uncertain",
+    "outcome": "Uncertain",
+    "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+   },
+   {
+    "gene": "CFTR",
+    "rule": "R-uncertain",
+    "outcome": "Uncertain",
+    "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+   },
+   {
+    "gene": "HBB",
+    "rule": "R-carrier",
+    "outcome": "Carrier",
+    "because": "single heterozygous pathogenic variant in an autosomal recessive gene"
+   },
+   {
+    "gene": "HBA1/HBA2",
+    "rule": "R-not_assessable",
+    "outcome": "Not assessable",
+    "because": "method cannot assess this gene reliably"
+   },
+   {
+    "gene": "GAA",
+    "rule": "R-carrier",
+    "outcome": "Carrier",
+    "because": "single heterozygous pathogenic variant in an autosomal recessive gene"
+   },
+   {
+    "gene": "IDUA",
+    "rule": "R-not_assessable",
+    "outcome": "Not assessable",
+    "because": "coverage below threshold or not reported"
+   },
+   {
+    "gene": "ABCD1",
+    "rule": "R-positive_genotype",
+    "outcome": "Positive genotype",
+    "because": "hemizygous pathogenic variant in a male (X-linked)"
+   },
+   {
+    "gene": "IL2RG",
+    "rule": "R-uncertain",
+    "outcome": "Uncertain",
+    "because": "variant of uncertain significance, conflicting evidence or failed quality check present"
+   },
+   {
+    "gene": "ADA",
+    "rule": "R-no_finding",
+    "outcome": "No finding",
+    "because": "no reportable variant and coverage 98.2% >= 95.0%"
+   },
+   {
+    "gene": "G6PD",
+    "rule": "R-positive_genotype",
+    "outcome": "Positive genotype",
+    "because": "hemizygous pathogenic variant in a male (X-linked)"
+   },
+   {
+    "gene": "SMN1",
+    "rule": "R-not_assessable",
+    "outcome": "Not assessable",
+    "because": "method cannot assess this gene reliably"
+   },
+   {
+    "gene": "CYP21A2",
+    "rule": "R-not_assessable",
+    "outcome": "Not assessable",
+    "because": "method cannot assess this gene reliably"
+   },
+   {
+    "gene": "MMUT",
+    "rule": "R-no_finding",
+    "outcome": "No finding",
+    "because": "no reportable variant and coverage 99.5% >= 95.0%"
+   },
+   {
+    "gene": "IVD",
+    "rule": "R-no_finding",
+    "outcome": "No finding",
+    "because": "no reportable variant and coverage 98.7% >= 95.0%"
+   },
+   {
+    "gene": "GCDH",
+    "rule": "R-not_assessable",
+    "outcome": "Not assessable",
+    "because": "coverage below threshold or not reported"
+   },
+   {
+    "gene": "SLC22A5",
+    "rule": "R-no_finding",
+    "outcome": "No finding",
+    "because": "no reportable variant and coverage 99.4% >= 95.0%"
+   },
+   {
+    "gene": "FAH",
+    "rule": "R-no_finding",
+    "outcome": "No finding",
+    "because": "no reportable variant and coverage 99.2% >= 95.0%"
+   },
+   {
+    "gene": "TSHR",
+    "rule": "R-no_finding",
+    "outcome": "No finding",
+    "because": "no reportable variant and coverage 97.0% >= 95.0%"
+   }
+  ]
+ },
+ "provenance": {
+  "started": "2026-12-05T13:23:21Z",
+  "finished": "2026-12-05T13:23:21Z",
+  "skill_version": "0.1.0",
+  "rules_version": "2026.12-nb-v2",
+  "rules_sha256": "0887fa2f5bfecfe6ba0efded75e6ffbf714259dc718b1b67b694cb4d20a578fa",
+  "input_file": "demo_newborn.vcf",
+  "input_sha256": "4ed55a8e727a16f7b9ffb95036a9bdb4a834baafedfb61841cd226c5e48d53e1",
+  "evidence_mode": "cache",
+  "evidence_cache_sha256": "d9c0b67b499f84f40196686036a18bcd2d98dc175795499b89474929949b5b3e",
+  "evidence_source": "NCBI ClinVar (E-utilities esearch/esummary)",
+  "thresholds": {
+   "min_read_depth": 20.0,
+   "min_genotype_quality": 30.0,
+   "min_pct_target_20x": 95.0,
+   "max_contamination": 0.02,
+   "allele_balance_range": [
+    0.25,
+    0.75
+   ]
+  },
+  "python": "3.12.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "findings_digest": "ad8d1b0cfa21d8dba3203a79669549bcec3b0db7641dce15dfa4fa5289cabeed",
+  "command": "python newborn_panel_triage.py --demo --evidence cache --output examples/demo_refusal --question 'Does this baby have PKU?'"
+ }
+}

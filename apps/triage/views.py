@@ -177,3 +177,32 @@ def audit_log(request):
         logs = logs.filter(resource__icontains=resource_q)
     template = 'triage/partials/audit_rows.html' if request.headers.get('HX-Request') else 'triage/audit.html'
     return render(request, template, {'logs': logs[:100], 'action_q': action_q, 'resource_q': resource_q})
+
+
+def landing(request):
+    return render(request, 'triage/landing.html')
+
+
+def interactive_report(request):
+    return render(request, 'triage/interactive_report.html')
+
+
+def clinician_portal(request):
+    from django.http import HttpResponse
+    from django.conf import settings
+    portal_path = settings.BASE_DIR / 'hackathon_package' / 'Newborn Panel Triage - Hackathon Package' / '03 Clinician Portal.html'
+    return HttpResponse(portal_path.read_text(encoding='utf-8'))
+
+
+def manifest_json(request):
+    from django.http import HttpResponse
+    from django.conf import settings
+    manifest_path = settings.BASE_DIR / 'static' / 'manifest.json'
+    return HttpResponse(manifest_path.read_text(encoding='utf-8'), content_type='application/manifest+json')
+
+
+def service_worker(request):
+    from django.http import HttpResponse
+    from django.conf import settings
+    sw_path = settings.BASE_DIR / 'static' / 'sw.js'
+    return HttpResponse(sw_path.read_text(encoding='utf-8'), content_type='application/javascript')
