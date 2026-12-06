@@ -1,0 +1,2468 @@
+{
+  "skill": "pharmgx",
+  "version": "0.2.0",
+  "completed_at": "2026-12-05T08:04:59.324771+00:00",
+  "input_checksum": "sha256:ffe44b340edfbb21",
+  "datasets": {},
+  "summary": {
+    "total_snps_in_file": 23,
+    "pgx_snps_found": 23,
+    "pgx_snps_total": 32,
+    "genes_profiled": 13,
+    "drugs_assessed": 59,
+    "drugs_standard": 17,
+    "drugs_caution": 24,
+    "drugs_avoid": 1,
+    "drugs_indeterminate": 17,
+    "clinpgx_enriched": 262
+  },
+  "data": {
+    "gene_profiles": {
+      "CYP2C19": {
+        "diplotype": "Indeterminate (phase ambiguity: *2(rs4244285) + *17(rs12248560))",
+        "phenotype": "Indeterminate (phase ambiguity: *2(rs4244285) + *17(rs12248560))"
+      },
+      "CYP2D6": {
+        "diplotype": "*2/*41",
+        "phenotype": "Intermediate Metabolizer"
+      },
+      "CYP2C9": {
+        "diplotype": "*1/*2",
+        "phenotype": "Intermediate Metabolizer"
+      },
+      "VKORC1": {
+        "diplotype": "TT",
+        "phenotype": "High Warfarin Sensitivity"
+      },
+      "SLCO1B1": {
+        "diplotype": "TT",
+        "phenotype": "Normal Function"
+      },
+      "DPYD": {
+        "diplotype": "Normal/Normal (2/3 SNPs tested)",
+        "phenotype": "Indeterminate (incomplete coverage: 2/3 SNPs tested)"
+      },
+      "TPMT": {
+        "diplotype": "*1/*1 (2/3 SNPs tested)",
+        "phenotype": "Indeterminate (incomplete coverage: 2/3 SNPs tested)"
+      },
+      "UGT1A1": {
+        "diplotype": "Indeterminate (rs8175347 not tested)",
+        "phenotype": "Indeterminate (rs8175347 not tested)"
+      },
+      "CYP3A5": {
+        "diplotype": "*3/*3",
+        "phenotype": "CYP3A5 Non-expressor"
+      },
+      "CYP2B6": {
+        "diplotype": "*1/*9",
+        "phenotype": "Intermediate Metabolizer"
+      },
+      "NUDT15": {
+        "diplotype": "*1/*1 (1/2 SNPs tested)",
+        "phenotype": "Indeterminate (incomplete coverage: 1/2 SNPs tested)"
+      },
+      "CYP1A2": {
+        "diplotype": "*1/*1F",
+        "phenotype": "Normal Metabolizer"
+      },
+      "MTHFR": {
+        "diplotype": "677CC/1298AC",
+        "phenotype": "Reduced MTHFR enzyme activity (677CT)"
+      }
+    },
+    "drug_recommendations": {
+      "standard": [
+        {
+          "drug": "Oxycodone",
+          "brand": "OxyContin",
+          "class": "Opioid Analgesic",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Paroxetine",
+          "brand": "Paxil",
+          "class": "SSRI Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Fluoxetine",
+          "brand": "Prozac",
+          "class": "SSRI Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Venlafaxine",
+          "brand": "Effexor",
+          "class": "SNRI Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Metoprolol",
+          "brand": "Lopressor",
+          "class": "Beta-Blocker",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Ondansetron",
+          "brand": "Zofran",
+          "class": "Antiemetic",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Aripiprazole",
+          "brand": "Abilify",
+          "class": "Antipsychotic",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Atomoxetine",
+          "brand": "Strattera",
+          "class": "ADHD Medication",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Simvastatin",
+          "brand": "Zocor",
+          "class": "Statin",
+          "gene": "SLCO1B1",
+          "classification": "standard"
+        },
+        {
+          "drug": "Atorvastatin",
+          "brand": "Lipitor",
+          "class": "Statin",
+          "gene": "SLCO1B1",
+          "classification": "standard"
+        },
+        {
+          "drug": "Rosuvastatin",
+          "brand": "Crestor",
+          "class": "Statin",
+          "gene": "SLCO1B1",
+          "classification": "standard"
+        },
+        {
+          "drug": "Pravastatin",
+          "brand": "Pravachol",
+          "class": "Statin",
+          "gene": "SLCO1B1",
+          "classification": "standard"
+        },
+        {
+          "drug": "Tacrolimus",
+          "brand": "Prograf",
+          "class": "Immunosuppressant",
+          "gene": "CYP3A5",
+          "classification": "standard"
+        },
+        {
+          "drug": "Clozapine",
+          "brand": "Clozaril",
+          "class": "Antipsychotic",
+          "gene": "CYP1A2",
+          "classification": "standard"
+        },
+        {
+          "drug": "Diclofenac",
+          "brand": "Voltaren",
+          "class": "NSAID",
+          "gene": "CYP2C9",
+          "classification": "standard"
+        },
+        {
+          "drug": "Dextromethorphan",
+          "brand": "Robitussin DM",
+          "class": "Antitussive",
+          "gene": "CYP2D6",
+          "classification": "standard"
+        },
+        {
+          "drug": "Bupropion",
+          "brand": "Wellbutrin / Zyban",
+          "class": "Antidepressant / Smoking Cessation",
+          "gene": "CYP2B6",
+          "classification": "standard"
+        }
+      ],
+      "caution": [
+        {
+          "drug": "Codeine",
+          "brand": "Tylenol w/ Codeine",
+          "class": "Opioid Analgesic",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Tramadol",
+          "brand": "Ultram",
+          "class": "Opioid Analgesic",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Hydrocodone",
+          "brand": "Vicodin",
+          "class": "Opioid Analgesic",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Tamoxifen",
+          "brand": "Nolvadex",
+          "class": "SERM (Oncology)",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Amitriptyline",
+          "brand": "Elavil",
+          "class": "Tricyclic Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Nortriptyline",
+          "brand": "Pamelor",
+          "class": "Tricyclic Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Desipramine",
+          "brand": "Norpramin",
+          "class": "Tricyclic Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Imipramine",
+          "brand": "Tofranil",
+          "class": "Tricyclic Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Doxepin",
+          "brand": "Sinequan",
+          "class": "Tricyclic Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Trimipramine",
+          "brand": "Surmontil",
+          "class": "Tricyclic Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Clomipramine",
+          "brand": "Anafranil",
+          "class": "Tricyclic Antidepressant",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Risperidone",
+          "brand": "Risperdal",
+          "class": "Antipsychotic",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Haloperidol",
+          "brand": "Haldol",
+          "class": "Antipsychotic",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Phenytoin",
+          "brand": "Dilantin",
+          "class": "Antiepileptic",
+          "gene": "CYP2C9",
+          "classification": "caution"
+        },
+        {
+          "drug": "Celecoxib",
+          "brand": "Celebrex",
+          "class": "NSAID",
+          "gene": "CYP2C9",
+          "classification": "caution"
+        },
+        {
+          "drug": "Flurbiprofen",
+          "brand": "Ansaid",
+          "class": "NSAID",
+          "gene": "CYP2C9",
+          "classification": "caution"
+        },
+        {
+          "drug": "Piroxicam",
+          "brand": "Feldene",
+          "class": "NSAID",
+          "gene": "CYP2C9",
+          "classification": "caution"
+        },
+        {
+          "drug": "Meloxicam",
+          "brand": "Mobic",
+          "class": "NSAID",
+          "gene": "CYP2C9",
+          "classification": "caution"
+        },
+        {
+          "drug": "Efavirenz",
+          "brand": "Sustiva",
+          "class": "Antiretroviral",
+          "gene": "CYP2B6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Methotrexate",
+          "brand": "Rheumatrex / Trexall",
+          "class": "DMARD / Antineoplastic",
+          "gene": "MTHFR",
+          "classification": "caution"
+        },
+        {
+          "drug": "Ibuprofen",
+          "brand": "Advil / Motrin",
+          "class": "NSAID",
+          "gene": "CYP2C9",
+          "classification": "caution"
+        },
+        {
+          "drug": "Naproxen",
+          "brand": "Aleve / Naprosyn",
+          "class": "NSAID",
+          "gene": "CYP2C9",
+          "classification": "caution"
+        },
+        {
+          "drug": "Propafenone",
+          "brand": "Rythmol",
+          "class": "Antiarrhythmic",
+          "gene": "CYP2D6",
+          "classification": "caution"
+        },
+        {
+          "drug": "Methadone",
+          "brand": "Dolophine",
+          "class": "Opioid Analgesic",
+          "gene": "CYP2B6",
+          "classification": "caution"
+        }
+      ],
+      "avoid": [
+        {
+          "drug": "Warfarin",
+          "brand": "Coumadin",
+          "class": "Anticoagulant",
+          "gene": "CYP2C9+VKORC1",
+          "classification": "avoid"
+        }
+      ],
+      "indeterminate": [
+        {
+          "drug": "Clopidogrel",
+          "brand": "Plavix",
+          "class": "Antiplatelet Agent",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Omeprazole",
+          "brand": "Prilosec",
+          "class": "Proton Pump Inhibitor",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Pantoprazole",
+          "brand": "Protonix",
+          "class": "Proton Pump Inhibitor",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Lansoprazole",
+          "brand": "Prevacid",
+          "class": "Proton Pump Inhibitor",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Esomeprazole",
+          "brand": "Nexium",
+          "class": "Proton Pump Inhibitor",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Dexlansoprazole",
+          "brand": "Dexilant",
+          "class": "Proton Pump Inhibitor",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Citalopram",
+          "brand": "Celexa",
+          "class": "SSRI Antidepressant",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Escitalopram",
+          "brand": "Lexapro",
+          "class": "SSRI Antidepressant",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Sertraline",
+          "brand": "Zoloft",
+          "class": "SSRI Antidepressant",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Voriconazole",
+          "brand": "Vfend",
+          "class": "Antifungal",
+          "gene": "CYP2C19",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Fluorouracil",
+          "brand": "5-FU",
+          "class": "Antineoplastic",
+          "gene": "DPYD",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Capecitabine",
+          "brand": "Xeloda",
+          "class": "Antineoplastic",
+          "gene": "DPYD",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Azathioprine",
+          "brand": "Imuran",
+          "class": "Immunosuppressant",
+          "gene": "TPMT",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Mercaptopurine",
+          "brand": "Purinethol",
+          "class": "Immunosuppressant",
+          "gene": "TPMT",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Thioguanine",
+          "brand": "Tabloid",
+          "class": "Immunosuppressant",
+          "gene": "TPMT",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Irinotecan",
+          "brand": "Camptosar",
+          "class": "Antineoplastic",
+          "gene": "UGT1A1",
+          "classification": "indeterminate"
+        },
+        {
+          "drug": "Atazanavir",
+          "brand": "Reyataz",
+          "class": "Antiretroviral",
+          "gene": "UGT1A1",
+          "classification": "indeterminate"
+        }
+      ]
+    },
+    "clinpgx_enrichment": {
+      "deferasirox": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "paroxetine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of DPWG Clinical Guideline for paroxetine and CYP2D6",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider a lower starting dose and slower titration schedule as compared to normal metabolizers.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "escitalopram": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for citalopram, escitalopram and CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation.",
+            "strength": ""
+          }
+        ]
+      },
+      "erlotinib": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "caffeine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "olanzapine": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for olanzapine and CYP2D6",
+        "verified": false
+      },
+      "clozapine": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for clozapine and CYP2D6",
+        "verified": false
+      },
+      "imatinib": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "leflunomide": {
+        "evidence_level": "4",
+        "sources": [],
+        "verified": false
+      },
+      "antipsychotics": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "clopidogrel": {
+        "evidence_level": "1A",
+        "sources": [
+          "AHA",
+          "CPIC",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of AHA Clinical Guideline for clopidogrel and CYP2C19",
+        "verified": false
+      },
+      "carbamazepine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "opioids": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "nevirapine": {
+        "evidence_level": "2A",
+        "sources": [],
+        "verified": false
+      },
+      "methadone": {
+        "evidence_level": "2A",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for methadone, oxycodone and COMT, CYP2D6, OPRM1",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Standard dosing, titration, and monitoring of methadone.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "ketamine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "3,4-methylenedioxymethamphetamine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "efavirenz": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of DPWG Clinical Guideline for efavirenz and CYP2B6",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider initiating efavirenz with decreased dose of 400 mg/daya,b.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "ethambutol": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "isoniazid": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "pyrazinamide": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "rifampin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "bupropion": {
+        "evidence_level": "2A",
+        "sources": [],
+        "verified": false
+      },
+      "cyclophosphamide": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "doxorubicin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "antivirals for treatment of hiv infections, combinations": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "drugs for treatment of tuberculosis": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "cotinine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "nicotine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "mirtazapine": {
+        "evidence_level": "2A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for mirtazapine and CYP2D6",
+        "verified": false
+      },
+      "propofol": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sertraline": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of DPWG Clinical Guideline for sertraline and CYP2D6",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation.",
+            "strength": ""
+          }
+        ]
+      },
+      "mitotane": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "tramadol": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for tramadol and CYP2D6",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Use tramadol label recommended age- or weight-specific dosing.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "artemether": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sulfonamides, urea derivatives": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "clobazam": {
+        "evidence_level": "2A",
+        "sources": [],
+        "verified": false
+      },
+      "warfarin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "CPNDS",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for acenocoumarol, fluindione, warfarin and CYP2C9, VKORC1",
+        "verified": true
+      },
+      "esomeprazole": {
+        "evidence_level": "3",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for esomeprazole, rabeprazole and CYP2C19",
+        "verified": false
+      },
+      "venlafaxine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for venlafaxine and CYP2D6",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No action recommended based on genotype for venlafaxine because of minimal evidence regarding the impact on efficacy ...",
+            "strength": ""
+          }
+        ]
+      },
+      "mephenytoin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "fluorouracil": {
+        "evidence_level": "1A",
+        "sources": [
+          "AIOM",
+          "CPIC",
+          "DPWG",
+          "RNPGx",
+          "SEFF/SEOM"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of AIOM Clinical Guideline for capecitabine, fluorouracil, tegafur and DPYD"
+      },
+      "tacrolimus": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for tacrolimus and CYP3A4, CYP3A5",
+        "verified": true
+      },
+      "rabeprazole": {
+        "evidence_level": "2A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for esomeprazole, rabeprazole and CYP2C19",
+        "verified": false
+      },
+      "prasugrel": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for prasugrel and CYP2C19",
+        "verified": false
+      },
+      "diazepam": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "omeprazole": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for lansoprazole, omeprazole, pantoprazole and CYP2C19",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation.",
+            "strength": ""
+          }
+        ]
+      },
+      "nelfinavir": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "methylphenobarbital": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "etravirine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "doxepin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for doxepin and CYP2C19, CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting dose.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "amitriptyline": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for amitriptyline and CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting dose.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "carisoprodol": {
+        "evidence_level": "4",
+        "sources": [],
+        "verified": false
+      },
+      "busulfan": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "citalopram": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for citalopram, escitalopram and CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation.",
+            "strength": ""
+          }
+        ]
+      },
+      "phenazepam": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "icotinib": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "brivaracetam": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "clomipramine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for clomipramine and CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting dose.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "pantoprazole": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for lansoprazole, omeprazole, pantoprazole and CYP2C19",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation.",
+            "strength": ""
+          }
+        ]
+      },
+      "lansoprazole": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for lansoprazole, omeprazole, pantoprazole and CYP2C19",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation.",
+            "strength": ""
+          }
+        ]
+      },
+      "voriconazole": {
+        "evidence_level": "1A",
+        "sources": [
+          "AusNZ",
+          "CPIC",
+          "DPWG"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of DPWG Clinical Guideline for voriconazole and CYP2C19"
+      },
+      "imipramine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for imipramine and CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting dose.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "tamoxifen": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "CPNDS",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for tamoxifen and CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider hormonal therapy such as an aromatase inhibitor for postmenopausal women or aromatase inhibitor along with o...",
+            "strength": "Optional"
+          },
+          {
+            "source": "CPNDS",
+            "rec": "Grade B\u2014moderate.",
+            "strength": ""
+          }
+        ]
+      },
+      "phenytoin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of DPWG Clinical Guideline for phenytoin and CYP2C9",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting maintenance dose d.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "valproic acid": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "progesterone": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "dipyrone": {
+        "evidence_level": "3",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "verified": false
+      },
+      "dexlansoprazole": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for dexlansoprazole and CYP2C19",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation.",
+            "strength": ""
+          }
+        ]
+      },
+      "trimipramine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for trimipramine and CYP2C19, CYP2D6",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting dose.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "norclobazam": {
+        "evidence_level": "2A",
+        "sources": [],
+        "verified": false
+      },
+      "ticagrelor": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for ticagrelor and CYP2C19",
+        "evidence_level": "3",
+        "verified": false
+      },
+      "fluvoxamine": {
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for fluvoxamine and CYP2D6",
+        "evidence_level": "1A",
+        "verified": true
+      },
+      "moclobemide": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for moclobemide and CYP2C19",
+        "verified": false
+      },
+      "antidepressants": {
+        "sources": [
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for antidepressants and CYP2C19, CYP2D6",
+        "verified": false
+      },
+      "mavacamten": {
+        "sources": [
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for mavacamten and CYP2C19",
+        "verified": false
+      },
+      "tolbutamide": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for tolbutamide and CYP2C9",
+        "verified": false
+      },
+      "losartan": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "indomethacin": {
+        "evidence_level": "3",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "verified": false
+      },
+      "antiinflammatory agents, non-steroids": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "celecoxib": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for celecoxib, flurbiprofen, ibuprofen, lornoxicam and CYP2C9",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Initiate therapy with recommended starting dose.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "diclofenac": {
+        "evidence_level": "3",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "verified": false
+      },
+      "naproxen": {
+        "evidence_level": "3",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "verified": false
+      },
+      "acenocoumarol": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for acenocoumarol, fluindione, warfarin and CYP2C9, VKORC1",
+        "verified": false
+      },
+      "ketoprofen": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "hormonal contraceptives for systemic use": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "irbesartan": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "phenprocoumon": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for phenprocoumon and VKORC1",
+        "verified": false
+      },
+      "fluvastatin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for fluvastatin and CYP2C9, SLCO1B1"
+      },
+      "zafirlukast": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "flurbiprofen": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for celecoxib, flurbiprofen, ibuprofen, lornoxicam and CYP2C9",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Initiate therapy with recommended starting dose.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "ketorolac": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "lornoxicam": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for celecoxib, flurbiprofen, ibuprofen, lornoxicam and CYP2C9"
+      },
+      "ibuprofen": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for celecoxib, flurbiprofen, ibuprofen, lornoxicam and CYP2C9",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Initiate therapy with recommended starting dose.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "tenoxicam": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for tenoxicam and CYP2C9",
+        "verified": false
+      },
+      "piroxicam": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for piroxicam and CYP2C9",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Initiate therapy with recommended starting dose.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "meloxicam": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for meloxicam and CYP2C9",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Initiate therapy with recommended starting dose.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "siponimod": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for siponimod and CYP2C9",
+        "verified": false
+      },
+      "gliclazide": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for gliclazide and CYP2C9",
+        "verified": false
+      },
+      "glimepiride": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for glimepiride and CYP2C9",
+        "verified": false
+      },
+      "glyburide": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for glyburide and CYP2C9",
+        "verified": false
+      },
+      "fosphenytoin": {
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for fosphenytoin, phenytoin and CYP2C9, HLA-B"
+      },
+      "aceclofenac": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "verified": false
+      },
+      "aspirin": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "evidence_level": "3",
+        "verified": false
+      },
+      "lumiracoxib": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "verified": false
+      },
+      "nabumetone": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for aceclofenac, aspirin, diclofenac, dipyrone, indomethacin, lumiracoxib, nabumetone, naproxen and CYP2C9",
+        "verified": false
+      },
+      "fluindione": {
+        "sources": [
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for acenocoumarol, fluindione, warfarin and CYP2C9, VKORC1",
+        "evidence_level": "3",
+        "verified": false
+      },
+      "propranolol": {
+        "evidence_level": "4",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for acebutolol, betaxolol, bisoprolol, carvedilol, nebivolol, propranolol and CYP2D6",
+        "verified": false
+      },
+      "selective serotonin reuptake inhibitors": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "propafenone": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for propafenone and CYP2D6",
+        "verified": false
+      },
+      "atomoxetine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for atomoxetine and CYP2D6",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Initiate with a dose of 0.5 mg/kg and increase to 1.2 mg/kg/day after 3 days If no clinical response and in the absen...",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "bufuralol": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "dextromethorphan": {
+        "evidence_level": "1B",
+        "sources": [],
+        "verified": false
+      },
+      "donepezil": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "dolasetron": {
+        "evidence_level": "4",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for dolasetron, palonosetron, ramosetron and CYP2D6",
+        "verified": false
+      },
+      "granisetron": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sparteine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "oxycodone": {
+        "evidence_level": "2A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for methadone, oxycodone and COMT, CYP2D6, OPRM1",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No recommendation for oxycodone therapy because of weak evidence regarding adverse events or analgesia.",
+            "strength": ""
+          }
+        ]
+      },
+      "codeine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "CPNDS",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for codeine and CYP2D6",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Use codeine label recommended age- or weight-specific dosing.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "hydrocodone": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for hydrocodone and CYP2D6",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Use hydrocodone label recommended age- or weight-specific dosing.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "dapoxetine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "lovastatin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for lovastatin and SLCO1B1",
+        "verified": true
+      },
+      "debrisoquine": {
+        "evidence_level": "2A",
+        "sources": [],
+        "verified": false
+      },
+      "tolperisone": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "iloperidone": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "galantamine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "metoprolol": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for metoprolol and CYP2D6",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Initiate standard dosing.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "timolol": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "ondansetron": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for ondansetron and CYP2D6",
+        "verified": false
+      },
+      "vortioxetine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for vortioxetine and CYP2D6"
+      },
+      "atorvastatin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for atorvastatin and SLCO1B1",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Prescribe desired starting dose and adjust doses based on disease-specific guidelines.",
+            "strength": "Strong"
+          }
+        ]
+      },
+      "rosuvastatin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for rosuvastatin and SLCO1B1",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Prescribe desired starting dose and adjust doses based on disease-specific guidelines.",
+            "strength": "Strong"
+          }
+        ]
+      },
+      "simvastatin": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for hmg coa reductase inhibitors, simvastatin and SLCO1B1",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Prescribe desired starting dose and adjust doses based on disease-specific guidelines.",
+            "strength": "Strong"
+          }
+        ]
+      },
+      "carvedilol": {
+        "evidence_level": "3",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for acebutolol, betaxolol, bisoprolol, carvedilol, nebivolol, propranolol and CYP2D6",
+        "verified": false
+      },
+      "fluoxetine": {
+        "evidence_level": "3",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for fluoxetine and CYP2D6",
+        "verified": false,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "No action recommended based on genotype for fluoxetine because of minimal evidence regarding the impact on efficacy o...",
+            "strength": ""
+          }
+        ]
+      },
+      "gefitinib": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for gefitinib and CYP2D6",
+        "verified": false
+      },
+      "methylphenidate": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for methylphenidate and CYP2D6",
+        "verified": false
+      },
+      "mianserin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "nortriptyline": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of DPWG Clinical Guideline for nortriptyline and CYP2D6",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting dose.",
+            "strength": "Moderate"
+          }
+        ]
+      },
+      "thioridazine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "flecainide": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for flecainide and CYP2D6",
+        "verified": false
+      },
+      "risperidone": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for risperidone and CYP2D6",
+        "verified": false
+      },
+      "maprotiline": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "opipramol": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "berberine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "coptisine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "aripiprazole": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for aripiprazole and CYP2D6",
+        "verified": false
+      },
+      "haloperidol": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for haloperidol and CYP2D6",
+        "verified": false
+      },
+      "zuclopenthixol": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for zuclopenthixol and CYP2D6",
+        "verified": false
+      },
+      "tolterodine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "fentanyl": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "ethylmorphine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "dihydrocodeine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "tropisetron": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for tropisetron and CYP2D6",
+        "verified": false
+      },
+      "desipramine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of CPIC Clinical Guideline for desipramine and CYP2D6",
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Consider 25% reduction of recommended starting dose.",
+            "strength": "Optional"
+          }
+        ]
+      },
+      "n-desmethyltamoxifen": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "brexpiprazole": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for brexpiprazole and CYP2D6",
+        "verified": false
+      },
+      "primaquine": {
+        "evidence_level": "1A",
+        "sources": [],
+        "verified": false
+      },
+      "duloxetine": {
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for duloxetine and CYP2D6",
+        "verified": false
+      },
+      "flupenthixol": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for flupenthixol and CYP2D6",
+        "verified": false
+      },
+      "quinidine": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for quinidine and CYP2D6",
+        "verified": false
+      },
+      "disopyramide": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for disopyramide and CYP2D6",
+        "verified": false
+      },
+      "fluphenazine": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for fluphenazine and CYP2D6",
+        "verified": false
+      },
+      "amiodarone": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for amiodarone and CYP2D6",
+        "verified": false
+      },
+      "bisoprolol": {
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for acebutolol, betaxolol, bisoprolol, carvedilol, nebivolol, propranolol and CYP2D6",
+        "verified": false
+      },
+      "clonidine": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for clonidine and CYP2D6",
+        "verified": false
+      },
+      "pimozide": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for pimozide and CYP2D6",
+        "verified": false
+      },
+      "atenolol": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for atenolol and CYP2D6",
+        "verified": false
+      },
+      "eliglustat": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for eliglustat and CYP2D6",
+        "verified": false
+      },
+      "quetiapine": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for quetiapine and CYP2D6",
+        "evidence_level": "3",
+        "verified": false
+      },
+      "sotalol": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for sotalol and CYP2D6",
+        "verified": false
+      },
+      "acebutolol": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for acebutolol, betaxolol, bisoprolol, carvedilol, nebivolol, propranolol and CYP2D6",
+        "verified": false
+      },
+      "betaxolol": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for acebutolol, betaxolol, bisoprolol, carvedilol, nebivolol, propranolol and CYP2D6",
+        "verified": false
+      },
+      "nebivolol": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for acebutolol, betaxolol, bisoprolol, carvedilol, nebivolol, propranolol and CYP2D6",
+        "verified": false
+      },
+      "palonosetron": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for dolasetron, palonosetron, ramosetron and CYP2D6",
+        "verified": false
+      },
+      "ramosetron": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for dolasetron, palonosetron, ramosetron and CYP2D6",
+        "verified": false
+      },
+      "cyclosporine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "carboplatin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "paclitaxel": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sunitinib": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "cilostazol": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "lumefantrine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "midazolam": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "nimodipine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "atazanavir": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for atazanavir and UGT1A1",
+        "verified": false
+      },
+      "ritonavir": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sirolimus": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "everolimus": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "dextropropoxyphene": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "nifedipine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "vardenafil": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "maraviroc": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "apixaban": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "lopinavir": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sufentanil": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "amlodipine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "dabigatran": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "pitavastatin": {
+        "sources": [
+          "CPIC"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for pitavastatin and SLCO1B1",
+        "evidence_level": "1A",
+        "verified": true
+      },
+      "pravastatin": {
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for pravastatin and SLCO1B1",
+        "evidence_level": "1A",
+        "verified": true,
+        "source_recs": [
+          {
+            "source": "CPIC",
+            "rec": "Prescribe desired starting dose and adjust doses based on disease-specific guidelines.",
+            "strength": "Strong"
+          }
+        ]
+      },
+      "capecitabine": {
+        "evidence_level": "1A",
+        "sources": [
+          "AIOM",
+          "CPIC",
+          "DPWG",
+          "RNPGx",
+          "SEFF/SEOM"
+        ],
+        "verified": true,
+        "guideline_name": "Annotation of AIOM Clinical Guideline for capecitabine, fluorouracil, tegafur and DPYD"
+      },
+      "tegafur": {
+        "evidence_level": "1A",
+        "sources": [
+          "AIOM",
+          "CPIC",
+          "DPWG",
+          "SEFF/SEOM"
+        ],
+        "guideline_name": "Annotation of AIOM Clinical Guideline for capecitabine, fluorouracil, tegafur and DPYD",
+        "verified": false
+      },
+      "antineoplastic agents": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "xelox": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "folfiri": {
+        "evidence_level": "1A",
+        "sources": [],
+        "verified": false
+      },
+      "folfirinox": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "folfox": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "flucytosine": {
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for flucytosine and DPYD",
+        "verified": false
+      },
+      "methotrexate": {
+        "evidence_level": "2A",
+        "sources": [
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for methotrexate and ABCB1, MTHFR, SLC19A1, SLCO1B1",
+        "verified": false
+      },
+      "disulfiram": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "cisplatin": {
+        "evidence_level": "3",
+        "sources": [
+          "CPNDS"
+        ],
+        "guideline_name": "Annotation of CPNDS Clinical Guideline for cisplatin and TPMT",
+        "verified": false
+      },
+      "leucovorin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "oxaliplatin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "mercaptopurine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for mercaptopurine and TPMT",
+        "verified": true
+      },
+      "benazepril": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "nitrous oxide": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "folic acid": {
+        "evidence_level": "3",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for folic acid and MTHFR",
+        "verified": false
+      },
+      "vitamin b-complex, plain": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "l-methylfolate": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "vitamin b-complex, incl. combinations": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "platinum compounds": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "bevacizumab": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "cyanocobalamin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "pemetrexed": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "phenobarbital": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "hmg-coa reductase inhibitors": {
+        "evidence_level": "2A",
+        "sources": [
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of RNPGx Clinical Guideline for hmg coa reductase inhibitors, simvastatin and SLCO1B1",
+        "verified": false
+      },
+      "lovastatin acid": {
+        "evidence_level": "1A",
+        "sources": [],
+        "verified": false
+      },
+      "cytarabine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "fludarabine": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "gemtuzumab ozogamicin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "idarubicin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sorafenib": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "mycophenolate mofetil": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "rosiglitazone": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "irinotecan": {
+        "evidence_level": "1A",
+        "sources": [
+          "AIOM",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of AIOM Clinical Guideline for irinotecan and UGT1A1",
+        "verified": false
+      },
+      "docetaxel": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "epirubicin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "cerivastatin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "glucarpidase": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "repaglinide": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "mycophenolic acid": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "daunorubicin": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "etoposide": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "mitoxantrone": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "simvastatin acid": {
+        "evidence_level": "1A",
+        "sources": [],
+        "verified": false
+      },
+      "sn-38": {
+        "evidence_level": "1B",
+        "sources": [],
+        "verified": false
+      },
+      "olmesartan": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "atrasentan": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "enalapril": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "rocuronium": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "letermovir": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "amprenavir": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "azathioprine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG",
+          "RNPGx"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for azathioprine and NUDT15, TPMT",
+        "verified": true
+      },
+      "thioguanine": {
+        "evidence_level": "1A",
+        "sources": [
+          "CPIC",
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of CPIC Clinical Guideline for thioguanine and NUDT15, TPMT",
+        "verified": true
+      },
+      "indinavir": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "allopurinol": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "febuxostat": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "pazopanib": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "sacituzumab govitecan": {
+        "evidence_level": "1A",
+        "sources": [
+          "DPWG"
+        ],
+        "guideline_name": "Annotation of DPWG Clinical Guideline for sacituzumab govitecan and UGT1A1",
+        "verified": false
+      },
+      "raloxifene": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "tranilast": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "nilotinib": {
+        "evidence_level": "3",
+        "sources": [],
+        "verified": false
+      },
+      "atazanavir / ritonavir": {
+        "evidence_level": "1A",
+        "sources": [],
+        "verified": false
+      }
+    }
+  }
+}
