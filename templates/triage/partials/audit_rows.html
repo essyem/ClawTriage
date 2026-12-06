@@ -1,0 +1,11 @@
+{% for log in logs %}
+  <tr>
+    <td>{{ log.created_at|date:"Y-m-d H:i:s" }}</td>
+    <td>{{ log.user.username|default:"system" }}</td>
+    <td><span class="badge bg-dark">{{ log.action }}</span></td>
+    <td>{{ log.resource }}</td>
+    <td><code>{{ log.input_sha256|slice:":16" }}</code></td>
+  </tr>
+{% empty %}
+  <tr><td colspan="5" class="text-center text-muted py-3">No audit events yet.</td></tr>
+{% endfor %}

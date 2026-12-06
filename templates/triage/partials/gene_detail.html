@@ -1,0 +1,55 @@
+{% if gene %}
+<div class="card shadow-sm det-sticky">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-baseline mb-1">
+      <h3 class="mb-0">{{ gene.gene }}</h3>
+      <span class="badge bg-{% if gene.verdict == 'pos' %}danger{% elif gene.verdict == 'car' %}primary{% elif gene.bucket == 'cant' %}warning text-dark{% elif gene.bucket == 'na' %}secondary{% else %}dark{% endif %}">
+        {{ gene.verdict_label }}
+      </span>
+    </div>
+    <p class="text-muted small mb-3">
+      {{ gene.about }}
+      {% if gene.section == 'nbs' %} &middot; {{ gene.inheritance }} &middot; Confirm: {{ gene.confirm_test }}{% endif %}
+      {% if gene.diplotype %} &middot; {{ gene.diplotype }} ({{ gene.phenotype }}){% endif %}
+    </p>
+
+    <h6 class="text-muted text-uppercase small fw-bold">What we can say</h6>
+    {% if gene.can_say %}
+      <ul class="small mb-3">
+        {% for s in gene.can_say %}<li>{{ s }}</li>{% endfor %}
+      </ul>
+    {% else %}
+      <p class="small text-muted mb-3">Nothing definitive from this data.</p>
+    {% endif %}
+
+    <h6 class="text-muted text-uppercase small fw-bold">What we cannot conclude</h6>
+    {% for q in gene.open_questions %}
+      <div class="border-start border-3 border-warning ps-2 py-1 mb-2 bg-light small">
+        <span class="badge bg-warning text-dark mb-1">{{ q.type }}</span>
+        <div class="fw-semibold">{{ q.what }}</div>
+        <div class="text-muted">{{ q.why }}</div>
+        <div><em>Next: {{ q.next }}</em></div>
+      </div>
+    {% empty %}
+      <p class="small text-muted mb-0">No gene-specific open questions.</p>
+    {% endfor %}
+
+    {% if gene.variants.all %}
+      <h6 class="text-muted text-uppercase small fw-bold mt-3">Variant Calls</h6>
+      <table class="table table-sm small mb-0">
+        <thead><tr><th>Variant</th><th>GT</th><th>DP/GQ</th><th>Class</th></tr></thead>
+        <tbody>
+          {% for v in gene.variants.all %}
+            <tr>
+              <td>{{ v.hgvsc|default:v.pos }}</td>
+              <td><code>{{ v.gt }}</code></td>
+              <td>{{ v.dp|default:"-" }}/{{ v.gq|default:"-" }}</td>
+              <td>{{ v.clnsig }}{% if not v.qc_ok %} <span class="text-danger fw-bold">QC fail</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

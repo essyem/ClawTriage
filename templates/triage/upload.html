@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Upload Case | Newborn Gene Triage{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="mb-2">Upload Newborn VCF &amp; ClawBio PharmGx</h3>
+        <p class="text-muted small mb-3">Upload a newborn panel <code>.vcf</code> and/or a ClawBio PharmGx <code>report.md</code>.</p>
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Newborn Panel VCF (.vcf)</label>
+            <input type="file" name="vcf_file" class="form-control" accept=".vcf,.txt">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">ClawBio PharmGx Report (.md)</label>
+            <input type="file" name="pgx_file" class="form-control" accept=".md,.txt">
+          </div>
+          <button type="submit" class="btn btn-dark">Run Triage</button>
+          <a href="{% url 'triage:dashboard' %}" class="btn btn-link">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

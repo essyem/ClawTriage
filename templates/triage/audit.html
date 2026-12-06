@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Audit Log | Newborn Gene Triage{% endblock %}
+{% block content %}
+<h2 class="mb-3">Live Audit Log</h2>
+<form class="row g-2 mb-3" hx-get="{% url 'triage:audit' %}" hx-target="#audit-rows" hx-trigger="keyup changed delay:250ms, submit">
+  <div class="col-md-4"><input type="text" name="action" value="{{ action_q }}" class="form-control" placeholder="Filter by action (e.g. UPLOAD_CASE)"></div>
+  <div class="col-md-4"><input type="text" name="resource" value="{{ resource_q }}" class="form-control" placeholder="Filter by sample ID"></div>
+  <div class="col-md-2"><button type="submit" class="btn btn-dark w-100">Filter</button></div>
+</form>
+<div class="table-responsive">
+  <table class="table table-sm small">
+    <thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Resource</th><th>SHA-256</th></tr></thead>
+    <tbody id="audit-rows">
+      {% include "triage/partials/audit_rows.html" %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

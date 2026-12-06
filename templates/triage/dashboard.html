@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}{{ case.sample_id|default:"Newborn Gene Triage" }}{% endblock %}
+{% block content %}
+{% if not case %}
+  <div class="alert alert-info">No cases loaded yet. <a href="{% url 'triage:upload' %}">Upload a VCF or PharmGx report</a> or run <code>seed_demo_case</code>.</div>
+{% else %}
+
+<!-- Top Answer + Meter -->
+<div class="row g-4 mb-4 align-items-start">
+  <div class="col-lg-6">
+    <p class="text-muted small mb-1">
+      Sample <strong>{{ case.sample_id }}</strong> &middot; {{ case.sample_type }} &middot; Sex {{ case.reported_sex|default:"not stated" }}
+    </p>
+    <h1 class="display-6 fw-bold mb-2">{{ cant_count|add:na_count }} of {{ total_genes }} gene results cannot be concluded</h1>
+    <p class="text-muted">Every gene gets a verdict. Anything we cannot conclude is logged with the reason and the test that settles it.</p>
+    <div class="small text-muted">
+      <div><strong>VCF SHA-256:</strong> <code>{{ case.vcf_sha256|slice:":16"|default:"-" }}</code></div>
+      <div><strong>PGx SHA-256:</strong> <code>{{ case.pgx_sha256|slice:":16"|default:"-" }}</code></div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="meter mb-2">
+      {% if can_count %}<span class="m-can" style="width:{{ can_pct }}%">{{ can_count }}</span>{% endif %}
+      {% if cant_count %}<span class="m-cant" style="width:{{ cant_pct }}%">{{ cant_count }}</span>{% endif %}
+      {% if na_count %}<span class="m-na" style="width:{{ na_pct }}%">{{ na_count }}</span>{% endif %}
+    </div>
+    <div class="row g-2 small mb-3">
+      <div class="col-4"><strong>Can conclude ({{ can_count }})</strong><br><span class="text-muted">Clear verdict</span></div>
+      <div class="col-4"><strong>Cannot conclude ({{ cant_count }})</strong><br><span class="text-muted">Needs follow-up</span></div>
+      <div class="col-4"><strong>Not assessed ({{ na_count }})</strong><br><span class="text-muted">Method/coverage limit</span></div>
+    </div>
+    <h6 class="fw-bold small text-uppercase text-muted">Why things cannot be concluded</h6>
+    {% for reason, cnt in reason_counts %}
+      <div class="d-flex justify-content-between small border-bottom py-1">
+        <span>{{ reason }}</span><strong>{{ cnt }}</strong>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Filter Chips -->
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a href="?case={{ case.pk }}" class="btn btn-sm btn-{% if not bucket_filter %}dark{% else %}outline-secondary{% endif %} rounded-pill">All {{ total_genes }}</a>
+  <a href="?case={{ case.pk }}&bucket=can" class="btn btn-sm btn-{% if bucket_filter == 'can' %}dark{% else %}outline-secondary{% endif %} rounded-pill">Can conclude {{ can_count }}</a>
+  <a href="?case={{ case.pk }}&bucket=cant" class="btn btn-sm btn-{% if bucket_filter == 'cant' %}warning{% else %}outline-secondary{% endif %} rounded-pill">Cannot conclude {{ cant_count }}</a>
+  <a href="?case={{ case.pk }}&bucket=na" class="btn btn-sm btn-{% if bucket_filter == 'na' %}secondary{% else %}outline-secondary{% endif %} rounded-pill">Not assessed {{ na_count }}</a>
+</div>
+
+<!-- Gene Board + Sticky Detail -->
+<div class="row g-4 mb-5">
+  <div class="col-lg-7">
+    {% if nbs_genes %}
+      <h5 class="sg border-bottom border-dark pb-1 mb-2">Newborn Screening Genes ({{ nbs_genes|length }})</h5>
+      {% for g in nbs_genes %}
+        <div class="gene-row d-flex justify-content-between align-items-center py-2 px-2 border-bottom"
+             hx-get="{% url 'triage:gene_detail' g.pk %}"
+             hx-target="#gene-detail-pane">
+          <div>
+            <strong class="sg">{{ g.gene }}</strong>
+            <span class="text-muted small ms-2">{{ g.about }}</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="small text-muted">{% if g.pct_20x != None %}{{ g.pct_20x }}% &ge;20&times;{% else %}no cov{% endif %}</span>
+            <span class="badge bg-{% if g.verdict == 'pos' %}danger{% elif g.verdict == 'car' %}primary{% elif g.bucket == 'cant' %}warning text-dark{% elif g.bucket == 'na' %}secondary{% else %}dark{% endif %}">
+              {{ g.verdict_label }}
+            </span>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if pgx_genes %}
+      <h5 class="sg border-bottom border-dark pb-1 mt-4 mb-2">Medication Safety Genes — ClawBio PharmGx ({{ pgx_genes|length }})</h5>
+      {% for g in pgx_genes %}
+        <div class="gene-row d-flex justify-content-between align-items-center py-2 px-2 border-bottom"
+             hx-get="{% url 'triage:gene_detail' g.pk %}"
+             hx-target="#gene-detail-pane">
+          <div>
+            <strong class="sg">{{ g.gene }}</strong>
+            <span class="text-muted small ms-2">{{ g.diplotype }}</span>
+          </div>
+          <span class="badge bg-{% if g.bucket == 'cant' %}warning text-dark{% elif g.bucket == 'na' %}secondary{% else %}dark{% endif %}">
+            {{ g.verdict_label }}
+          </span>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="col-lg-5" id="gene-detail-pane">
+    {% include "triage/partials/gene_detail.html" with gene=selected_gene %}
+  </div>
+</div>
+
+<!-- What Cannot Be Concluded Register -->
+<h3 class="mb-2">What cannot be concluded ({{ open_register|length }})</h3>
+<div class="table-responsive mb-5">
+  <table class="table table-sm small">
+    <thead><tr><th>Gene</th><th>Reason</th><th>Cannot conclude</th><th>Why</th><th>Next step</th></tr></thead>
+    <tbody>
+      {% for r in open_register %}
+        <tr>
+          <td><strong>{{ r.gene }}</strong></td>
+          <td><span class="badge bg-warning text-dark">{{ r.type }}</span></td>
+          <td>{{ r.what }}</td>
+          <td class="text-muted">{{ r.why }}</td>
+          <td>{{ r.next }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Drug-by-Drug Audit -->
+{% if drugs %}
+  <h3 class="mb-2">Medication Safety: Drug-by-Drug Audit</h3>
+  <div class="table-responsive">
+    <table class="table table-sm small">
+      <thead><tr><th>Drug</th><th>Gene</th><th>Report</th><th>Audit</th><th>Why</th></tr></thead>
+      <tbody>
+        {% for d in drugs %}
+          <tr>
+            <td><strong>{{ d.drug_name }}</strong> <span class="text-muted">{{ d.brand_names }}</span></td>
+            <td><code>{{ d.gene }}</code></td>
+            <td>{{ d.report_status }}</td>
+            <td><span class="badge bg-{% if d.audit_verdict == 'over' %}danger{% elif d.audit_verdict == 'cant' %}warning text-dark{% else %}dark{% endif %}">{{ d.audit_verdict }}</span></td>
+            <td class="text-muted">{{ d.why }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+{% endif %}
+{% endblock %}
